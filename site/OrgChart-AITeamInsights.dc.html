@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:#fff;color:#1f2733;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  a{color:#0e7a82;text-decoration:none}
+  a:hover{color:#0a6169}
+  @keyframes tblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+</style>
+</helmet>
+<div data-screen-label="Organization chart, AI Team Insights" style="height:100vh;display:flex;flex-direction:column;background:#fff;overflow:hidden">
+
+  <!-- ===== Top header bar (preserved) ===== -->
+  <div style="height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #e8eaed;background:#fff">
+    <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:25px;color:#3c4650">Organization chart</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;border-radius:999px;background:#f1f3f5;display:flex;align-items:center;justify-content:center;color:#5b6472;font-size:15px;cursor:pointer">?</div>
+      <div style="width:36px;height:36px;border-radius:999px;background:#f1f3f5;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5b6472" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main row ===== -->
+  <div style="flex:1;display:flex;min-height:0">
+
+    <!-- ---- Chart canvas (preserved) ---- -->
+    <div style="flex:1;position:relative;background:#f4f5f7;overflow:hidden;min-width:0">
+
+      <!-- search -->
+      <div style="position:absolute;top:20px;left:24px;z-index:5;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dfe2e6;border-radius:999px;padding:9px 16px;width:236px;box-shadow:0 1px 2px rgba(20,30,50,.04)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#98a1ad" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <span style="font-size:13.5px;color:#98a1ad">Search people</span>
+      </div>
+
+      <!-- stage -->
+      <div style="position:absolute;left:50%;top:74px;transform:translateX(-50%) scale(.94);transform-origin:top center;width:860px;height:470px">
+
+        <!-- plus above manager -->
+        <div style="position:absolute;left:415px;top:-30px;width:30px;height:30px;border-radius:999px;background:#cfeef0;display:flex;align-items:center;justify-content:center;color:#0b7a82;font-size:18px;font-weight:500">+</div>
+
+        <!-- manager card (selected) -->
+        <div style="position:absolute;left:305px;top:0;width:250px;min-height:96px;background:#fff;border:1.5px solid #6b6fce;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(107,111,206,.18)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:44px;height:44px;border-radius:999px;background:#6b3fa0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0">EP</div>
+            <div style="min-width:0">
+              <div style="font-size:15px;font-weight:700;color:#1f2733">Ellie Peregrine</div>
+              <div style="font-size:12.5px;color:#737d88">Director, Digital Marketing</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+            <div style="font-size:11.5px;color:#8a929c">Total reports: 6</div>
+            <div style="display:inline-flex;align-items:center;gap:5px;background:#e3f5f2;border:1px solid #c5eae6;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;color:#0b7a82">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#0aa2ac"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>Insights
+            </div>
+          </div>
+        </div>
+
+        <!-- count chip under manager -->
+        <div style="position:absolute;left:405px;top:83px;display:inline-flex;align-items:center;gap:5px;background:#d5f1f1;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:#0b7a82;z-index:2">6
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#0b7a82" stroke-width="1.7"><path d="M2.5 7.5L6 4l3.5 3.5"/></svg>
+        </div>
+
+        <!-- connectors -->
+        <div style="position:absolute;left:429px;top:110px;width:2px;height:29px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:124px;top:139px;width:611px;height:2px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:124px;top:139px;width:2px;height:23px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:429px;top:139px;width:2px;height:23px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:734px;top:139px;width:2px;height:23px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:124px;top:240px;width:2px;height:38px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:429px;top:240px;width:2px;height:38px;background:#c3c9ee"></div>
+        <div style="position:absolute;left:734px;top:240px;width:2px;height:38px;background:#c3c9ee"></div>
+
+        <!-- row1 -->
+        <div style="position:absolute;left:0;top:162px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#8a3a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">RP</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">Robert Peric</div><div style="font-size:12px;color:#737d88">Digital Marketing Manager</div></div>
+          </div>
+          <div style="font-size:11px;color:#8a929c;margin-top:7px">Total reports: 4</div>
+        </div>
+        <div style="position:absolute;left:114px;top:242px;display:inline-flex;align-items:center;gap:4px;background:#d5f1f1;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#0b7a82;z-index:2">4
+          <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="#0b7a82" stroke-width="1.7"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </div>
+
+        <div style="position:absolute;left:305px;top:162px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#3d6f52;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">MM</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">Mateo Myer</div><div style="font-size:12px;color:#737d88">Brand Manager</div></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:610px;top:162px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#1f7a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">AW</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">Allison Watts</div><div style="font-size:12px;color:#737d88">Marketing Assistant</div></div>
+          </div>
+        </div>
+
+        <!-- row2 -->
+        <div style="position:absolute;left:0;top:278px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#2e3a6e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">MD</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">May Dong</div><div style="font-size:12px;color:#737d88">Content Writer</div></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:305px;top:278px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#55606e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">MM</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">Maureen McInerney</div><div style="font-size:12px;color:#737d88">Marketing Specialist</div></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:610px;top:278px;width:250px;height:78px;background:#fff;border:1px solid #e6e7ea;border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(20,30,50,.05)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:999px;background:#6e6e1f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">YP</div>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:700;color:#1f2733">Yamini Polisetty</div><div style="font-size:12px;color:#737d88">Director of Advertising</div></div>
+          </div>
+          <div style="font-size:11px;color:#8a929c;margin-top:7px">Total reports: 8</div>
+        </div>
+        <div style="position:absolute;left:724px;top:358px;display:inline-flex;align-items:center;gap:4px;background:#d5f1f1;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#0b7a82;z-index:2">8
+          <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="#0b7a82" stroke-width="1.7"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </div>
+      </div>
+
+      <!-- zoom controls -->
+      <div style="position:absolute;bottom:24px;right:24px;display:flex;flex-direction:column;gap:8px;z-index:5">
+        <div style="width:40px;height:40px;background:#fff;border:1px solid #e0e3e7;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5b6472;font-size:20px;box-shadow:0 1px 3px rgba(20,30,50,.08);cursor:pointer">+</div>
+        <div style="width:40px;height:40px;background:#fff;border:1px solid #e0e3e7;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5b6472;font-size:20px;box-shadow:0 1px 3px rgba(20,30,50,.08);cursor:pointer">−</div>
+      </div>
+      <!-- drag handle -->
+      <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:56px;height:6px;border-radius:999px;background:#3c4650"></div>
+    </div>
+
+    <!-- ---- Right rail (existing panel + new Insights tab) ---- -->
+    <div data-screen-label="AI Team Insights panel" style="width:452px;flex:none;border-left:1px solid #e8eaed;background:#fff;display:flex;flex-direction:column;position:relative;min-height:0">
+
+      <!-- top strip: segmented tabs + close -->
+      <div style="height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #eef0f2">
+        <div style="display:flex;background:#f1f3f5;border-radius:999px;padding:3px;gap:2px">
+          <button onClick="{{ tabProfile }}" style="{{ profileTabStyle }}" style-hover="opacity:.85">Profile</button>
+          <button onClick="{{ tabInsights }}" style="{{ insightsTabStyle }}" style-hover="opacity:.92">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#0aa2ac"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>Team Insights
+          </button>
+        </div>
+        <div style="width:32px;height:32px;border-radius:999px;background:#f1f3f5;display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5b6472" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </div>
+      </div>
+
+      <!-- scroll body -->
+      <div ref="{{ scrollerRef }}" style="flex:1;overflow-y:auto;min-height:0">
+
+        <!-- ===== INSIGHTS TAB ===== -->
+        <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:16px 16px 8px">
+            <!-- context header -->
+            <div style="display:flex;align-items:flex-start;gap:11px">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e3f5f2;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="#0aa2ac"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-size:16px;font-weight:700;color:#1f2733">AI Team Insights</span>
+                  <span style="font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#0b7a82;background:#e3f5f2;border:1px solid #c5eae6;border-radius:5px;padding:2px 6px">BETA</span>
+                </div>
+                <div style="font-size:12.5px;color:#737d88;margin-top:2px">Ellie Peregrine's team · 6 people</div>
+              </div>
+            </div>
+            <!-- trust line -->
+            <div style="display:flex;gap:7px;align-items:flex-start;margin-top:12px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a0a8b0" stroke-width="1.7" style="flex-shrink:0;margin-top:1px"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>
+              <span style="font-size:11.5px;color:#8a929c;line-height:1.45">Suggestions are generated from performance, skills, mobility and engagement signals. Nothing changes until you act.</span>
+            </div>
+            <div style="font-size:10.5px;color:#aeb5bf;margin-top:7px;padding-left:21px">Signals updated 2 days ago · follows your org's talent-AI policy</div>
+          </div>
+
+          <div style="height:1px;background:#eef0f2;margin:4px 16px 0"></div>
+
+          <!-- suggested questions -->
+          <div style="padding:16px 16px 4px">
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#9aa3af;margin-bottom:10px">TRY ASKING</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5">
+                <button onClick="{{ chip.onClick }}" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e2e5e9;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#3c4650;cursor:pointer;font-family:inherit;line-height:1.2" style-hover="background:#f7f8fa;border-color:#d3d8de">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#0aa2ac" style="flex-shrink:0"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>
+                  {{ chip.label }}
+                  <sc-if value="{{ chip.asked }}" hint-placeholder-val="{{ false }}"><span style="color:#12a884;font-weight:700">✓</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- conversation thread -->
+          <div style="padding:8px 16px 20px">
+            <sc-for list="{{ items }}" as="item" hint-placeholder-count="1">
+              <div style="margin-top:18px">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+                  <div style="{{ userBubbleStyle }}">{{ item.q }}</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                  <div style="{{ sparkleAvatarStyle }}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#0aa2ac"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:13.5px;line-height:1.55;color:#3c4650">{{ item.summary }}</div>
+
+                    <sc-for list="{{ item.cards }}" as="card" hint-placeholder-count="1">
+                      <div style="border:1px solid #e6e9ec;border-radius:14px;padding:14px;background:#fff;box-shadow:0 1px 2px rgba(20,30,50,.05);margin-top:12px">
+                        <!-- header -->
+                        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+                          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                            <sc-if value="{{ card.isTeam }}" hint-placeholder-val="{{ false }}">
+                              <div style="width:34px;height:34px;border-radius:9px;background:#eef1f4;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"/><circle cx="17" cy="8.4" r="2.4"/><path d="M15.6 14.4c2.5.2 4.4 1.9 4.4 4.6"/></svg>
+                              </div>
+                            </sc-if>
+                            <sc-if value="{{ card.isPerson }}" hint-placeholder-val="{{ true }}">
+                              <div style="{{ card.avatarStyle }}">{{ card.initials }}</div>
+                            </sc-if>
+                            <div style="min-width:0">
+                              <div style="font-size:14px;font-weight:700;color:#26303b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ card.nameText }}</div>
+                              <div style="font-size:12px;color:#737d88">{{ card.roleText }}</div>
+                            </div>
+                          </div>
+                          <span style="{{ card.pillStyle }}"><span style="{{ card.dotStyle }}"></span>{{ card.pillText }}</span>
+                        </div>
+                        <!-- headline -->
+                        <div style="font-size:14.5px;font-weight:700;color:#1f2733;line-height:1.35;margin-top:12px">{{ card.headline }}</div>
+                        <!-- confidence meter -->
+                        <div style="margin-top:9px">
+                          <div style="display:flex;align-items:center;gap:5px;margin-bottom:5px">
+                            <span style="font-size:10.5px;color:#9aa3af;font-weight:600">{{ card.confWordText }}</span>
+                            <span onClick="{{ card.onConfInfo }}" style="width:14px;height:14px;border-radius:999px;border:1px solid #cfd4da;color:#9aa3af;font-size:9px;font-weight:700;font-style:italic;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">i</span>
+                          </div>
+                          <div style="height:5px;border-radius:999px;background:#eef0f3;overflow:hidden"><div style="{{ card.meterFill }}"></div></div>
+                        </div>
+
+                        <!-- FULL body -->
+                        <sc-if value="{{ card.full }}" hint-placeholder-val="{{ true }}">
+                          <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9aa3af;text-transform:uppercase;margin-top:14px;margin-bottom:6px">Why I'm suggesting this</div>
+                          <div style="font-size:13px;color:#4a545f;line-height:1.55">{{ card.why }}</div>
+
+                          <sc-if value="{{ card.hasEvidence }}" hint-placeholder-val="{{ true }}">
+                            <button onClick="{{ card.toggleEv }}" style="display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0;margin-top:14px;cursor:pointer;font-family:inherit" style-hover="opacity:.8">
+                              <span style="font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9aa3af;text-transform:uppercase">{{ card.evLabel }}</span>
+                              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#9aa3af">{{ card.evToggleWord }}<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#9aa3af" stroke-width="1.6" style="{{ card.chevStyle }}"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span>
+                            </button>
+                            <div style="font-size:11px;color:#a7aeb8;margin-top:5px;line-height:1.4">{{ card.provenance }}</div>
+                            <sc-if value="{{ card.evOpen }}" hint-placeholder-val="{{ true }}">
+                            <sc-for list="{{ card.evidence }}" as="ev" hint-placeholder-count="3">
+                              <div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #f1f3f5">
+                                <div style="display:flex;align-items:center;gap:8px">
+                                  <svg width="16" height="16" viewBox="0 0 20 20" style="flex-shrink:0"><circle cx="10" cy="10" r="9" fill="#e3f5f0"/><path d="M6 10.4l2.6 2.6 5-5.6" fill="none" stroke="#12a884" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                  <span style="flex:1;font-size:12.5px;color:#3c4650">{{ ev.text }}</span>
+                                  <span style="font-size:11px;font-weight:600;color:#6b7280;background:#f1f3f5;border-radius:6px;padding:2px 8px;white-space:nowrap">{{ ev.tag }}</span>
+                                </div>
+                                <sc-if value="{{ ev.hasBar }}" hint-placeholder-val="{{ false }}">
+                                  <div style="height:5px;border-radius:999px;background:#eef0f3;overflow:hidden;margin-left:24px"><div style="{{ ev.barFill }}"></div></div>
+                                </sc-if>
+                              </div>
+                            </sc-for>
+                            </sc-if>
+                          </sc-if>
+
+                          <sc-if value="{{ card.note }}" hint-placeholder-val="{{ false }}">
+                            <div style="display:flex;gap:7px;align-items:flex-start;background:#f7f8fa;border-radius:9px;padding:8px 10px;margin-top:12px">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a0a8b0" stroke-width="1.7" style="flex-shrink:0;margin-top:1px"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>
+                              <span style="font-size:11.5px;color:#8a929c;line-height:1.45">{{ card.note }}</span>
+                            </div>
+                          </sc-if>
+
+                          <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9aa3af;text-transform:uppercase;margin-top:14px;margin-bottom:8px">Recommended next action</div>
+                          <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <button onClick="{{ card.onPrimary }}" style="{{ card.primaryBtnStyle }}" style-hover="filter:brightness(1.07)">{{ card.primary }}</button>
+                            <sc-if value="{{ card.hasSecondary }}" hint-placeholder-val="{{ true }}">
+                              <button onClick="{{ card.onSecondary }}" style="background:#fff;color:#3c4650;border:1px solid #d3d8de;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit" style-hover="background:#f6f7f9">{{ card.secondary }}</button>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+
+                        <!-- COMPACT body -->
+                        <sc-if value="{{ card.compact }}" hint-placeholder-val="{{ false }}">
+                          <div style="font-size:12.5px;color:#4a545f;line-height:1.55;margin-top:11px">{{ card.why }}</div>
+                          <div style="margin-top:11px"><button onClick="{{ card.onPrimary }}" style="{{ card.primaryBtnStyle }}" style-hover="filter:brightness(1.07)">{{ card.primary }}</button></div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+
+                    <!-- feedback -->
+                    <sc-if value="{{ item.hasCards }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:center;gap:8px;margin-top:14px">
+                        <span style="font-size:11.5px;color:#9aa3af">Was this helpful?</span>
+                        <button onClick="{{ item.onUp }}" style="background:#fff;border:1px solid #e2e5e9;border-radius:999px;padding:4px 10px;font-size:11.5px;color:#5b6472;cursor:pointer;font-family:inherit" style-hover="background:#f6f7f9">Helpful</button>
+                        <button onClick="{{ item.onDown }}" style="background:#fff;border:1px solid #e2e5e9;border-radius:999px;padding:4px 10px;font-size:11.5px;color:#5b6472;cursor:pointer;font-family:inherit" style-hover="background:#f6f7f9">Not quite</button>
+                        <span style="flex:1"></span>
+                        <a onClick="{{ item.onSources }}" style="font-size:11.5px;color:#0e7a82;cursor:pointer">Data sources</a>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+
+            <!-- loading -->
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;align-items:center;margin-top:18px">
+                <div style="{{ sparkleAvatarStyle }}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#0aa2ac"><path d="M12 2l1.9 6.4 6.1 1.6-6.1 1.6L12 18l-1.9-6.4L4 10l6.1-1.6z"/></svg>
+                </div>
+                <span style="font-size:13px;color:#8a929c">Reviewing team signals</span>
+                <span style="display:inline-flex;gap:3px">
+                  <span style="width:5px;height:5px;border-radius:999px;background:#0aa2ac;animation:tblink 1.2s infinite 0s"></span>
+                  <span style="width:5px;height:5px;border-radius:999px;background:#0aa2ac;animation:tblink 1.2s infinite .2s"></span>
+                  <span style="width:5px;height:5px;border-radius:999px;background:#0aa2ac;animation:tblink 1.2s infinite .4s"></span>
+                </span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== PROFILE TAB (preserved mini profile) ===== -->
+        <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative">
+            <div style="height:96px;background:linear-gradient(115deg,#2f6cae 0%,#3f82c2 55%,#8fc0e8 100%);position:relative;overflow:hidden">
+              <div style="position:absolute;inset:0;background:linear-gradient(300deg,transparent 58%,rgba(255,255,255,.16) 58%)"></div>
+            </div>
+            <div style="padding:0 18px 20px">
+              <div style="margin-top:-42px;position:relative">
+                <div style="width:84px;height:84px;border-radius:999px;background:#6b3fa0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15)">EP</div>
+                <div style="font-size:22px;font-weight:700;color:#1f2733;margin-top:10px">Ellie Peregrine</div>
+                <div style="font-size:14px;color:#5b6472;margin-top:1px">Director, Digital Marketing</div>
+                <div style="display:flex;align-items:center;gap:5px;font-size:13px;color:#737d88;margin-top:4px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#98a1ad" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+                  San Francisco, CA
+                </div>
+                <div style="display:flex;gap:8px;margin-top:14px">
+                  <button style="display:inline-flex;align-items:center;gap:6px;background:#e0f5f5;color:#0b7a82;border:1px solid #bfeaea;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0b7a82" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Request</button>
+                  <button style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#3c4650;border:1px solid #d3d8de;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b6472" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save</button>
+                </div>
+              </div>
+
+              <div style="background:#fbfbe7;border:1px solid #ececc9;border-radius:12px;padding:14px;margin-top:18px">
+                <div style="font-size:14px;font-weight:700;color:#1f2733;margin-bottom:8px">Highlights</div>
+                <div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#6b6b1f;line-height:1.45">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a8a1f" stroke-width="1.7" style="flex-shrink:0;margin-top:1px"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                  Posted a project: Development Programs, GE Healthcare, RFP · Social campaign "Stop Asian Hate"
+                </div>
+              </div>
+
+              <div style="background:#f4f5f7;border-radius:12px;padding:14px;margin-top:12px">
+                <div style="font-size:14px;font-weight:700;color:#1f2733;margin-bottom:10px">Contact &amp; Links</div>
+                <div style="display:flex;align-items:center;gap:9px;font-size:13px;margin-bottom:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#98a1ad" stroke-width="1.8"><path d="M4 5a2 2 0 012-2h2l2 5-2 1a12 12 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 014 5z"/></svg><a>(408) 555-0621</a></div>
+                <div style="display:flex;align-items:center;gap:9px;font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#98a1ad" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a>eperegrine7@eightfolddemo-t2-golden-demo.com</a></div>
+              </div>
+
+              <div style="background:#f4f5f7;border-radius:12px;padding:14px;margin-top:12px">
+                <div style="font-size:14px;font-weight:700;color:#1f2733;margin-bottom:10px">At a glance</div>
+                <div style="font-size:11.5px;color:#8a929c">Manager</div>
+                <div style="display:flex;align-items:center;gap:9px;margin-top:5px;margin-bottom:12px">
+                  <div style="width:30px;height:30px;border-radius:999px;background:#3a6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">VC</div>
+                  <div><div style="font-size:13px;font-weight:600;color:#1f2733">Valerie Cote</div><div style="font-size:11.5px;color:#737d88">CMO</div></div>
+                </div>
+                <div style="font-size:11.5px;color:#8a929c">Business unit</div>
+                <div style="font-size:13px;color:#1f2733;margin-top:2px;margin-bottom:12px">Marketing</div>
+                <div style="font-size:11.5px;color:#8a929c">Current tenure</div>
+                <div style="font-size:13px;color:#1f2733;margin-top:2px">4 years 1 month</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- input bar (insights only) -->
+      <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;border-top:1px solid #eef0f2;padding:12px 14px;display:flex;align-items:center;gap:8px;background:#fff">
+          <input value="{{ input }}" onInput="{{ setInput }}" onKeyDown="{{ onKey }}" placeholder="Ask about promotions, retention, mentoring, skills…" style="flex:1;border:1px solid #dfe2e6;border-radius:999px;padding:10px 15px;font-size:13px;font-family:inherit;color:#1f2733;outline:none" />
+          <button onClick="{{ submit }}" style="{{ sendBtnStyle }}" style-hover="filter:brightness(1.07)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </sc-if>
+
+      <!-- toast -->
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;bottom:78px;left:50%;transform:translateX(-50%);background:#1f2733;color:#fff;font-size:12.5px;font-weight:500;padding:9px 15px;border-radius:999px;box-shadow:0 4px 14px rgba(20,30,50,.25);max-width:320px;text-align:center;line-height:1.4;z-index:20">{{ toast }}</div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#0e7490&quot;,&quot;#0aa2ac&quot;,&quot;#12b3bd&quot;,&quot;#008a94&quot;],&quot;default&quot;:&quot;#0e7490&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;confidenceStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;label&quot;,&quot;percent&quot;],&quot;default&quot;:&quot;label&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;panelTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;insights&quot;,&quot;profile&quot;],&quot;default&quot;:&quot;insights&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
+class Component extends DCLogic {
+  state = { userTab: null, thread: [{ key: 'promotion' }], loading: false, input: '', toast: null, evOpen: {} };
+
+  CHIPS = [
+    { key: 'promotion', label: 'Who is ready for promotion?' },
+    { key: 'flight', label: 'Who might need a retention check-in?' },
+    { key: 'mentor', label: 'Who can mentor May Dong?' },
+    { key: 'skills', label: 'What skills are missing?' },
+    { key: 'succession', label: 'Who could step into my role?' },
+  ];
+
+  ANSWERS = {
+    promotion: {
+      q: 'Who is ready for promotion?',
+      summary: 'One person on your team is a strong candidate now. A second is close, with two gaps to close first.',
+      cards: [
+        { subject: 'person', initials: 'RP', color: '#8a3a44', name: 'Robert Peric', role: 'Digital Marketing Manager',
+          level: 'High', pct: 88,
+          headline: 'Ready to promote → Senior Digital Marketing Manager',
+          why: 'Robert has performed above target for three straight quarters while owning scope usually held a level up, he led the Q2 rebrand launch and is mentoring two teammates. His skills are a 92% match to the senior-role benchmark.',
+          evidence: [
+            { text: 'Exceeded goals 3 quarters running', tag: 'Performance' },
+            { text: '92% skill match to target role', tag: 'Skills' },
+            { text: 'Mentoring 2 teammates', tag: 'Collaboration' },
+            { text: '3 yr 2 mo in current role', tag: 'Tenure' },
+          ],
+          primary: 'Draft promotion nomination', secondary: 'Open development plan' },
+        { subject: 'person', initials: 'MM', color: '#3d6f52', name: 'Mateo Myer', role: 'Brand Manager', compact: true,
+          level: 'Medium', pct: 61,
+          headline: 'Approaching readiness, 2 skill gaps',
+          why: 'Strong trajectory, but below benchmark on Budget Ownership and Stakeholder Management. Likely ready in ~2 quarters with a focused plan.',
+          primary: 'Open development plan' },
+      ],
+    },
+    flight: {
+      q: 'Who might need a retention check-in?',
+      summary: 'One teammate shows an elevated pattern. Treat this as a prompt for a conversation, not a conclusion.',
+      cards: [
+        { subject: 'person', initials: 'AW', color: '#1f7a7a', name: 'Allison Watts', role: 'Marketing Assistant',
+          level: 'Medium', pct: 64,
+          headline: 'Worth a retention check-in this quarter',
+          why: "Allison's signals resemble patterns that preceded voluntary exits on similar teams: no internal move in 18 months and a dip in the latest engagement pulse. A pay-band factor was also weighted, review it with HR rather than acting on it directly.",
+          evidence: [
+            { text: 'No internal application in 18 months', tag: 'Mobility' },
+            { text: 'Engagement pulse down 22% vs last cycle', tag: 'Engagement' },
+            { text: 'Compensation may be below market for role & tenure', tag: 'Compensation' },
+            { text: 'Declined 2 stretch projects', tag: 'Growth' },
+          ],
+          note: 'Based on aggregated signals only, no message content or private data is used. Compensation details are visible to HR, not shown here.',
+          primary: 'Set up a 1:1', secondary: 'Flag for HR comp review' },
+      ],
+    },
+    mentor: {
+      q: 'Who can mentor May Dong?',
+      summary: 'For May Dong (Content Writer), two teammates are strong mentor matches.',
+      cards: [
+        { subject: 'person', initials: 'MM', color: '#3d6f52', name: 'Mateo Myer', role: 'Brand Manager',
+          level: 'High', pct: 90,
+          headline: 'Best mentor match for May Dong',
+          why: 'Mateo has both skills May is actively developing, Brand Storytelling and Campaign Strategy, has mentored three people well, and has marked himself open to mentoring.',
+          evidence: [
+            { text: 'Shares 2 skills May is developing', tag: 'Skills' },
+            { text: 'Mentored 3 people · high ratings', tag: 'History' },
+            { text: 'Marked "Open to mentoring"', tag: 'Availability' },
+            { text: 'Same site, Los Angeles', tag: 'Logistics' },
+          ],
+          primary: 'Draft mentorship intro', secondary: 'See other matches' },
+        { subject: 'person', initials: 'RP', color: '#8a3a44', name: 'Robert Peric', role: 'Digital Marketing Manager', compact: true,
+          level: 'Medium', pct: 72,
+          headline: 'Alternate match, strong on strategy, remote',
+          why: 'Overlaps on Campaign Strategy and is open to mentoring, but sits in a different time zone (Bangalore).',
+          primary: 'Draft mentorship intro' },
+      ],
+    },
+    skills: {
+      q: 'What skills are missing on this team?',
+      summary: 'Your team is strong on content and brand, but thin in three areas your H2 roadmap will need.',
+      cards: [
+        { subject: 'team', teamName: 'Whole team', teamMeta: '6 people',
+          level: 'High', pct: 84, confWord: 'Coverage confidence',
+          headline: '3 under-covered skills vs. benchmark',
+          why: 'Compared with similar marketing teams and your planned H2 initiatives (marketing-mix modeling and lifecycle automation), these skills are under-represented relative to benchmark.',
+          evidence: [
+            { text: 'Marketing Analytics', tag: '1 of 6', bar: 17 },
+            { text: 'SEO / SEM', tag: '0 of 6', bar: 4 },
+            { text: 'Marketing Automation', tag: '1 of 6', bar: 17 },
+          ],
+          primary: 'Open reskilling plan', secondary: 'Find internal candidates' },
+      ],
+    },
+    succession: {
+      q: 'Who could step into my role?',
+      summary: 'One direct report could act as interim now; full readiness is roughly 9–12 months out.',
+      cards: [
+        { subject: 'person', initials: 'RP', color: '#8a3a44', name: 'Robert Peric', role: 'Digital Marketing Manager',
+          level: 'Medium', pct: 70,
+          headline: 'Primary successor · interim-ready',
+          why: "Robert already covers most of your role's scope and leads a sub-team of four. Main gaps are budget ownership and cross-functional stakeholder management.",
+          evidence: [
+            { text: 'Leads a sub-team of 4', tag: 'Scope' },
+            { text: '78% skill coverage of your role', tag: 'Skills' },
+            { text: 'Strong peer & report feedback', tag: '360 review' },
+            { text: 'Gap: budget ownership', tag: 'Development' },
+          ],
+          primary: 'Add to succession shortlist', secondary: 'Open development plan' },
+        { subject: 'person', initials: 'MM', color: '#3d6f52', name: 'Mateo Myer', role: 'Brand Manager', compact: true,
+          level: 'Low', pct: 41,
+          headline: 'Longer-term option (12–18 months)',
+          why: 'High potential but limited people-leadership experience today.',
+          primary: 'Open development plan' },
+      ],
+    },
+    fallback: {
+      q: '',
+      summary: 'I can help with promotions, flight risk, mentorship, skill gaps and succession for this team. Try one of the suggested questions above.',
+      cards: [],
+    },
+  };
+
+  levelStyle(level) {
+    if (level === 'High') return { bg: '#e3f5f0', fg: '#0b7a63', dot: '#12a884', meter: '#12a884' };
+    if (level === 'Medium') return { bg: '#fdf1dc', fg: '#9a6812', dot: '#d99a1c', meter: '#e0a92a' };
+    return { bg: '#eef0f3', fg: '#5b6472', dot: '#9aa3af', meter: '#aab2bd' };
+  }
+
+  bandWord(level) { return level === 'High' ? 'Strong signal' : level === 'Medium' ? 'Moderate signal' : 'Emerging signal'; }
+
+  buildCard(c, accent, evOpen, cardId) {
+    const s = this.levelStyle(c.level);
+    const cs = this.props.confidenceStyle || 'label';
+    const band = this.bandWord(c.level);
+    const pillText = cs === 'percent' ? (band + ' · ' + c.pct + '%') : band;
+    const evidence = (c.evidence || []).map((e) => ({
+      text: e.text, tag: e.tag, hasBar: e.bar != null,
+      barFill: { width: (e.bar || 0) + '%', height: '100%', background: '#12a884', borderRadius: '999px' },
+    }));
+    const evCount = evidence.length;
+    const isTeam = c.subject === 'team';
+    return {
+      isTeam, isPerson: !isTeam, initials: c.initials,
+      nameText: isTeam ? c.teamName : c.name,
+      roleText: isTeam ? c.teamMeta : c.role,
+      avatarStyle: { background: c.color, width: '34px', height: '34px', borderRadius: '999px', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12.5px', fontWeight: 700, flexShrink: 0 },
+      pillText,
+      pillStyle: { background: s.bg, color: s.fg, display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 700, borderRadius: '999px', padding: '4px 10px', whiteSpace: 'nowrap', flexShrink: 0 },
+      dotStyle: { background: s.dot, width: '7px', height: '7px', borderRadius: '999px', flexShrink: 0 },
+      meterFill: { width: c.pct + '%', height: '100%', background: s.meter, borderRadius: '999px' },
+      confWordText: evCount ? ('Confidence · ' + evCount + ' agreeing signals') : 'Confidence · limited data',
+      onConfInfo: this.confInfo,
+      headline: c.headline, why: c.why, note: c.note || '',
+      full: !c.compact, compact: !!c.compact,
+      evidence, hasEvidence: evCount > 0,
+      evOpen: !!evOpen, toggleEv: () => this.toggleEv(cardId),
+      evLabel: 'Evidence · ' + evCount + ' signals',
+      evToggleWord: evOpen ? 'Hide' : 'Show',
+      chevStyle: { transform: evOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' },
+      provenance: 'From performance, skills, mobility & engagement · updated 2 days ago',
+      primary: c.primary, secondary: c.secondary || '', hasSecondary: !!c.secondary,
+      primaryBtnStyle: { background: accent, color: '#fff', border: 'none', borderRadius: '999px', padding: '9px 15px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
+      onPrimary: () => this.toast('Opening “' + c.primary + '”, nothing is shared until you confirm.'),
+      onSecondary: () => this.toast('Opening “' + (c.secondary || '') + '”, nothing is shared until you confirm.'),
+    };
+  }
+
+  confInfo = () => this.toast('Confidence reflects how strongly the underlying signals agree, it is a prompt to look closer, not a guarantee.');
+  toggleEv = (id) => this.setState((st) => {
+    const cur = st.evOpen[id] !== undefined ? st.evOpen[id] : (id === '0-0');
+    return { evOpen: { ...st.evOpen, [id]: !cur } };
+  });
+
+  ask = (key, customQ) => {
+    if (!key || this.state.loading) return;
+    if ((this.state.userTab || this.props.panelTab || 'insights') !== 'insights') this.setState({ userTab: 'insights' });
+    this.setState({ loading: true, input: '' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => {
+      this.setState((st) => ({ loading: false, thread: [...st.thread, { key, q: customQ }] }), () => this.scrollBottom());
+    }, 1050);
+  };
+
+  submit = () => {
+    const raw = (this.state.input || '').trim();
+    if (!raw) return;
+    const t = raw.toLowerCase();
+    let key = 'fallback';
+    if (/promot|ready|advance|grow into|next level/.test(t)) key = 'promotion';
+    else if (/flight|risk|leav|attrit|quit|churn|retain/.test(t)) key = 'flight';
+    else if (/mentor|coach/.test(t)) key = 'mentor';
+    else if (/skill|gap|missing|cover|capab/.test(t)) key = 'skills';
+    else if (/replac|success|backfill|step up|cover for/.test(t)) key = 'succession';
+    this.ask(key, raw);
+  };
+
+  toast = (msg) => {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 2200);
+  };
+
+  scrollBottom = () => { if (this.scroller) this.scroller.scrollTop = this.scroller.scrollHeight; };
+  scrollerRef = (el) => { this.scroller = el; };
+  tabInsights = () => this.setState({ userTab: 'insights' });
+  tabProfile = () => this.setState({ userTab: 'profile' });
+  setInput = (e) => this.setState({ input: e.target.value });
+  onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); this.submit(); } };
+
+  segStyle(active) {
+    return active
+      ? { display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fff', color: '#1f2733', border: 'none', borderRadius: '999px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 1px 2px rgba(20,30,50,.12)' }
+      : { display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'transparent', color: '#737d88', border: 'none', borderRadius: '999px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' };
+  }
+
+  renderVals() {
+    const accent = this.props.accent || '#0aa2ac';
+    const tab = this.state.userTab || this.props.panelTab || 'insights';
+    const isInsights = tab === 'insights';
+    return {
+      isInsights, isProfile: tab === 'profile',
+      profileTabStyle: this.segStyle(!isInsights),
+      insightsTabStyle: this.segStyle(isInsights),
+      tabInsights: this.tabInsights, tabProfile: this.tabProfile,
+      scrollerRef: this.scrollerRef,
+      loading: this.state.loading,
+      input: this.state.input, setInput: this.setInput, onKey: this.onKey, submit: this.submit,
+      toast: this.state.toast,
+      chips: this.CHIPS.map((c) => ({ label: c.label, asked: this.state.thread.some((t) => t.key === c.key), onClick: () => this.ask(c.key) })),
+      items: this.state.thread.map((t, ti) => {
+        const a = this.ANSWERS[t.key];
+        const cards = a.cards.map((c, ci) => {
+          const id = ti + '-' + ci;
+          const open = this.state.evOpen[id] !== undefined ? this.state.evOpen[id] : (id === '0-0');
+          return this.buildCard(c, accent, open, id);
+        });
+        return {
+          q: t.q || a.q, summary: a.summary, cards, hasCards: cards.length > 0,
+          onUp: () => this.toast('Thanks, this feedback improves future suggestions.'),
+          onDown: () => this.toast("Thanks, I'll factor that in. You stay the decision-maker."),
+          onSources: () => this.toast('Data sources: performance reviews, skills graph, internal mobility history & engagement pulse.'),
+        };
+      }),
+      userBubbleStyle: { background: accent, color: '#fff', fontSize: '13px', lineHeight: 1.42, padding: '9px 13px', borderRadius: '14px 14px 4px 14px', maxWidth: '82%' },
+      sparkleAvatarStyle: { width: '28px', height: '28px', borderRadius: '999px', background: '#e3f5f2', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+      sendBtnStyle: { background: accent, color: '#fff', border: 'none', width: '34px', height: '34px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 },
+    };
+  }
+}
+</script>
+<script src="/me.js" defer></script>
+</body>
+</html>

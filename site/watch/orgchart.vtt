@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.401
+This is the story of an org chart that almost nobody used,
+
+00:00:04.401 --> 00:00:08.282
+and how it became the most used feature in Career Hub.
+
+00:00:08.782 --> 00:00:11.418
+Career Hub is part of Eightfold AI.
+
+00:00:11.508 --> 00:00:14.339
+It helps employees find jobs, projects,
+
+00:00:14.339 --> 00:00:17.929
+courses and mentors, inside their own company.
+
+00:00:18.429 --> 00:00:22.286
+The old org chart was a small link that opened a popup.
+
+00:00:22.376 --> 00:00:25.465
+Every click reloaded it, and you lost your place.
+
+00:00:25.555 --> 00:00:28.781
+Less than 5% of people used it in a month.
+
+00:00:29.281 --> 00:00:32.502
+When we spoke to users, we learned something simple.
+
+00:00:32.592 --> 00:00:35.408
+People were not asking, who reports to whom?
+
+00:00:35.498 --> 00:00:38.842
+They were asking, who can help me? And who is hiring?
+
+00:00:39.342 --> 00:00:42.079
+So I tried the same chart in four ways.
+
+00:00:42.169 --> 00:00:45.503
+A bigger popup. One wrong click, and it closes.
+
+00:00:45.593 --> 00:00:48.476
+A sliding panel. Too narrow for a team.
+
+00:00:48.566 --> 00:00:52.123
+A bigger side panel, which opens from the home page.
+
+00:00:52.123 --> 00:00:55.519
+Better, but wide teams still ran off the edge.
+
+00:00:55.609 --> 00:00:58.332
+And full screen, where the whole team fits.
+
+00:00:58.832 --> 00:01:00.527
+We went with full screen.
+
+00:01:00.617 --> 00:01:03.588
+You see your manager, your peers and your team.
+
+00:01:03.678 --> 00:01:07.759
+Click a person, and a mini profile opens beside the chart.
+
+00:01:08.259 --> 00:01:09.872
+You can search for anyone,
+
+00:01:09.872 --> 00:01:12.418
+and the chart opens the path to them.
+
+00:01:12.508 --> 00:01:13.991
+And if a team is hiring,
+
+00:01:13.991 --> 00:01:16.588
+you can go straight to the open roles.
+
+00:01:17.088 --> 00:01:20.040
+The hardest part was showing more about a person,
+
+00:01:20.040 --> 00:01:21.736
+without losing the team.
+
+00:01:21.826 --> 00:01:24.876
+Rich cards were slow with 12,000 people.
+
+00:01:24.966 --> 00:01:26.745
+So we kept the cards light,
+
+00:01:26.745 --> 00:01:28.787
+moved the details into a panel,
+
+00:01:28.787 --> 00:01:31.475
+and stacked the peers in two columns.
+
+00:01:31.565 --> 00:01:32.732
+It was not perfect.
+
+00:01:32.732 --> 00:01:36.299
+Two people in our sessions misread the stacked layout.
+
+00:01:36.799 --> 00:01:38.425
+This is what was built.
+
+00:01:38.515 --> 00:01:41.807
+It kept the full screen, the search, and the two columns.
+
+00:01:41.897 --> 00:01:43.553
+But some cards look empty.
+
+00:01:43.553 --> 00:01:46.543
+They hold a name, a title, and little else.
+
+00:01:46.633 --> 00:01:49.800
+Today, I would let each card fit what is inside it.
+
+00:01:50.300 --> 00:01:54.398
+Six weeks after launch, visits were up 500%.
+
+00:01:54.488 --> 00:01:59.315
+The click rate went from 9.1% to 29.4%.
+
+00:01:59.405 --> 00:02:02.441
+And people stayed for 1 minute 15 seconds,
+
+00:02:02.441 --> 00:02:04.281
+instead of 28 seconds.
+
+00:02:04.781 --> 00:02:08.256
+So what comes next? You could ask the chart a question.
+
+00:02:08.346 --> 00:02:12.084
+Who can mentor this person? Who could step into my role?
+
+00:02:12.174 --> 00:02:15.180
+This part is a concept. It is not built.
+
+00:02:15.680 --> 00:02:17.247
+What I learned is this.
+
+00:02:17.337 --> 00:02:20.020
+People did not need a better looking chart.
+
+00:02:20.020 --> 00:02:23.453
+They needed an easier way to find the right person.
+
+00:02:23.543 --> 00:02:25.065
+Thank you for watching.

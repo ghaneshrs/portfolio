@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:01.959
+This is Kaasu.
+
+00:00:02.049 --> 00:00:03.890
+It means money in Tamil.
+
+00:00:03.980 --> 00:00:06.548
+It is a spending diary that you talk to.
+
+00:00:07.048 --> 00:00:09.095
+It started with a cup of chai.
+
+00:00:09.185 --> 00:00:14.012
+I paid ₹60 in cash, and told myself I would log it later.
+
+00:00:14.102 --> 00:00:15.449
+I never did.
+
+00:00:15.949 --> 00:00:19.350
+Cash is still more than half of what Indian homes spend.
+
+00:00:19.440 --> 00:00:22.311
+Apps that read bank messages miss all of it.
+
+00:00:22.401 --> 00:00:25.588
+And the other apps give you a form, with five fields.
+
+00:00:25.678 --> 00:00:28.530
+Nobody does that for a ₹60 chai.
+
+00:00:29.030 --> 00:00:30.887
+So I thought, what if you could say it,
+
+00:00:30.887 --> 00:00:32.517
+like you would tell a friend?
+
+00:00:32.607 --> 00:00:34.874
+"700 for auto, cash."
+
+00:00:34.964 --> 00:00:37.017
+The form fills in while you speak.
+
+00:00:37.017 --> 00:00:38.898
+And that's it, it is saved.
+
+00:00:39.398 --> 00:00:42.605
+If something is wrong, you can undo it, or edit it.
+
+00:00:42.695 --> 00:00:46.388
+And if you cannot speak, you can type, or tap a few tags.
+
+00:00:46.888 --> 00:00:48.109
+Then my dad tried it,
+
+00:00:48.109 --> 00:00:51.035
+and the mic cut him off while he was thinking.
+
+00:00:51.125 --> 00:00:54.068
+So now, it keeps listening until you tap Done.
+
+00:00:54.158 --> 00:00:57.113
+It also understands Tamil and Hindi numbers.
+
+00:00:57.613 --> 00:01:00.406
+One time, I forgot to log for two days.
+
+00:01:00.496 --> 00:01:02.377
+So I made an Android app.
+
+00:01:02.467 --> 00:01:04.961
+It reads the bank message on the phone,
+
+00:01:04.961 --> 00:01:06.943
+and asks if you want to log it.
+
+00:01:06.943 --> 00:01:08.727
+One tap, and it is done.
+
+00:01:09.227 --> 00:01:10.473
+Wallets were harder,
+
+00:01:10.473 --> 00:01:13.465
+because many small payments send no message.
+
+00:01:13.555 --> 00:01:16.807
+So now, money you add to a wallet counts as spent.
+
+00:01:16.897 --> 00:01:20.687
+And when I was in the US, my dollars stayed in dollars.
+
+00:01:21.187 --> 00:01:22.502
+At the end of the week,
+
+00:01:22.502 --> 00:01:25.668
+it tells you where your money went, in plain words.
+
+00:01:25.758 --> 00:01:29.261
+There is no account, and your entries stay on your phone.
+
+00:01:29.761 --> 00:01:32.240
+I designed it, and built it with Claude.
+
+00:01:32.240 --> 00:01:33.915
+And I use it every day.
+
+00:01:34.005 --> 00:01:36.522
+Next, I will watch five people use it,
+
+00:01:36.522 --> 00:01:38.825
+and then run a seven day diary.
+
+00:01:38.915 --> 00:01:40.437
+Thank you for watching.
