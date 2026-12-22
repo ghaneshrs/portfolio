@@ -170,7 +170,10 @@
     clearTimeout(dotT); dotT = setTimeout(hideRing, 3000);
   }
   function hideRing(){ if (dot) dot.style.opacity = 0; }
-  function media(m, t){ var v = t.video || (t.doc && deepVideo(t.doc)); if (!v) return; if (m.a === 'play') { if (v.paused) v.play().catch(function(){ say('Chrome blocked play. Click once in the presentation window, then try again.'); }); else v.pause(); } else if (m.a === 'start') v.currentTime = 0; else v.currentTime = Math.max(0, v.currentTime + m.a); }
+  function media(m, t){ var v = t.video || (t.doc && deepVideo(t.doc)); if (!v) return; if (m.a === 'play') { if (v.paused) v.play().catch(function(e){ if (e.name !== 'NotAllowedError') { say('The video could not play: ' + e.message); return; }
+      /* Chrome allows sound only after a click or key in the presentation window. Play silently, and bring the sound back on the first one. */
+      v.muted = true; v.play().catch(function(){}); say('Playing without sound. Click once in the presentation window to turn the sound on.');
+      ['pointerdown', 'keydown'].forEach(function(t){ v.ownerDocument.addEventListener(t, function(){ v.muted = false; }, { once: true, capture: true }); }); }); else v.pause(); } else if (m.a === 'start') v.currentTime = 0; else v.currentTime = Math.max(0, v.currentTime + m.a); }
   function remote(m){
     var t = target();
     if (m.k === 'leave') { hideRing(); unhover(); down = null; return; }

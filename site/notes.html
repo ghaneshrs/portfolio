@@ -49,7 +49,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
   </div>
   <div class="body" id="body"><div class="wait">Open a deck in the other window. This window follows it.</div></div>
   <div>
-    <div class="ctl" id="ctl" style="margin-bottom:10px"><button class="big" id="back">← Back</button><button class="big" id="fwd">Next →</button><span class="hint">← → or Space to move · R to restart · Esc to close · click a slide to jump</span></div>
+    <div class="ctl" id="ctl" style="margin-bottom:10px"><button class="big" id="back">← Back</button><button class="big" id="fwd">Next →</button><span class="hint">← → or Space to move · R to restart · P to play a video · Esc to close · click a slide to jump</span></div>
     <div class="strip" id="strip" aria-label="All slides"></div>
   </div>
 </main>
@@ -126,8 +126,9 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
     function still(){
       var f = $('view').querySelector('.frame'); if (!f) return; var p = document.createElement('div'); p.className = 'pt'; p.title = 'Point here and they see a yellow ring'; f.appendChild(p);
       var go = function(e, tap){ var r = p.getBoundingClientRect(); if (ringOn) coalesce({ k: 'point', x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, tap: tap }, tap); };
-      p.onpointermove = function(e){ go(e, false); }; p.onpointerdown = function(e){ go(e, true); }; p.onpointerleave = function(){ pend = null; rc({ k: 'leave' }); };
+      p.onpointermove = function(e){ go(e, false); }; p.onpointerdown = function(e){ go(e, true); if (kind === 'video') play(); }; p.onpointerleave = function(){ pend = null; rc({ k: 'leave' }); };
     }
+    function play(){ rc({ k: 'media', a: 'play' }); }
     function coalesce(m, now){ if (now) { flush(); rc(m); return; } pend = m; if (!queued) queued = requestAnimationFrame(flush); }
     function flush(){ if (queued) cancelAnimationFrame(queued); queued = null; if (pend) { var m = pend; pend = null; rc(m); } }
     function build(){
@@ -179,7 +180,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
       waiting = 0; if (!$('view')) return;
       var live = m.kind === 'frame' || m.kind === 'page';
       if (m.kind !== kind) { kind = m.kind; if (live && !box) build(); else if (!live && box && kind !== 'loading') { bodyKey = ''; render(); return; } }
-      $('nowl').textContent = live ? (m.kind === 'page' ? 'Their screen. Scroll, click and type here' : 'Live app. Click and type here, they see it') : m.kind === 'video' ? 'Now on screen. Use the buttons below' : 'Now on screen. Move over it to point';
+      $('nowl').textContent = live ? (m.kind === 'page' ? 'Their screen. Scroll, click and type here' : 'Live app. Click and type here, they see it') : m.kind === 'video' ? 'Now on screen. Click the picture to play or pause' : 'Now on screen. Move over it to point';
       $('cov').hidden = !m.hidden; $('med').hidden = !m.video; if (m.video) $('mp').textContent = m.video.paused ? 'Play' : 'Pause';
       if (!live || !box) return;
       if (m.snap) { fresh = false; if (W !== m.w || H !== m.h || !fr.style.width) size(m.w, m.h); paint(fr, m.snap); }
@@ -187,7 +188,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
     }
     addEventListener('resize', function(){ if (box && W) size(W, H); });
     setInterval(pull, 120);
-    return { reset: reset, view: view, rc: rc, live: function(){ return !!box; }, padFocus: function(){ return pad && document.activeElement === pad; }, say: function(t){ var e = $('msg'); if (!e) return; e.textContent = t; e.hidden = false; clearTimeout(msgT); msgT = setTimeout(function(){ e.hidden = true; }, 6000); } };
+    return { play: function(){ if ($('med') && !$('med').hidden) play(); }, reset: reset, view: view, rc: rc, live: function(){ return !!box; }, padFocus: function(){ return pad && document.activeElement === pad; }, say: function(t){ var e = $('msg'); if (!e) return; e.textContent = t; e.hidden = false; clearTimeout(msgT); msgT = setTimeout(function(){ e.hidden = true; }, 6000); } };
   })();
   function tick(){
     if (st && !st.idle && st.startedAt) {
@@ -208,6 +209,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
   addEventListener('keydown', function(e){
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
     if (R.padFocus() && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); R.rc({ k: 'key', key: e.key }); return; }
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); R.play(); return; }
     if (st && st.page) { var H = innerHeight * .8, d = { ArrowDown: 90, ArrowUp: -90, PageDown: H, ' ': H, PageUp: -H, Home: -1e6, End: 1e6 }[e.key]; if (d) { e.preventDefault(); R.rc({ k: 'wheel', x: 5, y: 200, dx: 0, dy: d }); } else if (e.key === 'Escape') window.close(); return; }
     if (['ArrowRight','PageDown',' '].indexOf(e.key) > -1) { e.preventDefault(); nav(1); }
     else if (['ArrowLeft','PageUp'].indexOf(e.key) > -1) { e.preventDefault(); nav(-1); }
