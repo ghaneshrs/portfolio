@@ -34,11 +34,6 @@
       "permanent": true
     },
     {
-      "source": "/kaasu",
-      "destination": "/kaasu.html",
-      "permanent": true
-    },
-    {
       "source": "/kural2",
       "destination": "/kural2/",
       "permanent": true
@@ -61,6 +56,31 @@
     {
       "source": "/hub/",
       "destination": "/present.html",
+      "permanent": false
+    },
+    {
+      "source": "/kaasu",
+      "destination": "/saycost.html",
+      "permanent": false
+    },
+    {
+      "source": "/kaasu.html",
+      "destination": "/saycost.html",
+      "permanent": false
+    },
+    {
+      "source": "/saycost",
+      "destination": "/saycost.html",
+      "permanent": false
+    },
+    {
+      "source": "/watch/kaasu.html",
+      "destination": "/watch/saycost.html",
+      "permanent": false
+    },
+    {
+      "source": "/spend/kaasu.apk",
+      "destination": "/spend/saycost.apk",
       "permanent": false
     }
   ]

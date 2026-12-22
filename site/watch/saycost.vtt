@@ -1,115 +1,100 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:01.959
-This is Kaasu.
-
-00:00:02.049 --> 00:00:03.890
-It means money in Tamil.
-
-00:00:03.980 --> 00:00:06.548
+00:00:01.100 --> 00:00:03.668
 It is a spending diary that you talk to.
 
-00:00:07.048 --> 00:00:09.095
+00:00:04.168 --> 00:00:06.215
 It started with a cup of chai.
 
-00:00:09.185 --> 00:00:14.012
+00:00:06.305 --> 00:00:11.132
 I paid ₹60 in cash, and told myself I would log it later.
 
-00:00:14.102 --> 00:00:15.449
+00:00:11.222 --> 00:00:12.569
 I never did.
 
-00:00:15.949 --> 00:00:19.350
+00:00:13.069 --> 00:00:16.470
 Cash is still more than half of what Indian homes spend.
 
-00:00:19.440 --> 00:00:22.311
+00:00:16.560 --> 00:00:19.431
 Apps that read bank messages miss all of it.
 
-00:00:22.401 --> 00:00:25.588
-And the other apps give you a form, with five fields.
-
-00:00:25.678 --> 00:00:28.530
-Nobody does that for a ₹60 chai.
-
-00:00:29.030 --> 00:00:30.887
+00:00:19.931 --> 00:00:21.788
 So I thought, what if you could say it,
 
-00:00:30.887 --> 00:00:32.517
+00:00:21.788 --> 00:00:23.418
 like you would tell a friend?
 
-00:00:32.607 --> 00:00:34.874
+00:00:23.508 --> 00:00:25.775
 "700 for auto, cash."
 
-00:00:34.964 --> 00:00:37.017
+00:00:25.865 --> 00:00:27.918
 The form fills in while you speak.
 
-00:00:37.017 --> 00:00:38.898
+00:00:27.918 --> 00:00:29.799
 And that's it, it is saved.
 
-00:00:39.398 --> 00:00:42.605
+00:00:30.299 --> 00:00:33.506
 If something is wrong, you can undo it, or edit it.
 
-00:00:42.695 --> 00:00:46.388
+00:00:33.596 --> 00:00:37.289
 And if you cannot speak, you can type, or tap a few tags.
 
-00:00:46.888 --> 00:00:48.109
+00:00:37.789 --> 00:00:39.010
 Then my dad tried it,
 
-00:00:48.109 --> 00:00:51.035
+00:00:39.010 --> 00:00:41.936
 and the mic cut him off while he was thinking.
 
-00:00:51.125 --> 00:00:54.068
+00:00:42.026 --> 00:00:44.969
 So now, it keeps listening until you tap Done.
 
-00:00:54.158 --> 00:00:57.113
+00:00:45.059 --> 00:00:48.014
 It also understands Tamil and Hindi numbers.
 
-00:00:57.613 --> 00:01:00.406
+00:00:48.514 --> 00:00:51.307
 One time, I forgot to log for two days.
 
-00:01:00.496 --> 00:01:02.377
+00:00:51.397 --> 00:00:53.278
 So I made an Android app.
 
-00:01:02.467 --> 00:01:04.961
+00:00:53.368 --> 00:00:55.862
 It reads the bank message on the phone,
 
-00:01:04.961 --> 00:01:06.943
+00:00:55.862 --> 00:00:57.844
 and asks if you want to log it.
 
-00:01:06.943 --> 00:01:08.727
+00:00:57.844 --> 00:00:59.628
 One tap, and it is done.
 
-00:01:09.227 --> 00:01:10.473
+00:01:00.128 --> 00:01:01.374
 Wallets were harder,
 
-00:01:10.473 --> 00:01:13.465
+00:01:01.374 --> 00:01:04.366
 because many small payments send no message.
 
-00:01:13.555 --> 00:01:16.807
+00:01:04.456 --> 00:01:07.708
 So now, money you add to a wallet counts as spent.
 
-00:01:16.897 --> 00:01:20.687
+00:01:08.458 --> 00:01:12.248
 And when I was in the US, my dollars stayed in dollars.
 
-00:01:21.187 --> 00:01:22.502
+00:01:12.748 --> 00:01:14.063
 At the end of the week,
 
-00:01:22.502 --> 00:01:25.668
+00:01:14.063 --> 00:01:17.229
 it tells you where your money went, in plain words.
 
-00:01:25.758 --> 00:01:29.261
+00:01:17.319 --> 00:01:20.822
 There is no account, and your entries stay on your phone.
 
-00:01:29.761 --> 00:01:32.240
+00:01:21.322 --> 00:01:23.811
 I designed it, and built it with Claude.
 
-00:01:32.240 --> 00:01:33.915
-And I use it every day.
-
-00:01:34.005 --> 00:01:36.522
+00:01:23.901 --> 00:01:26.418
 Next, I will watch five people use it,
 
-00:01:36.522 --> 00:01:38.825
+00:01:26.418 --> 00:01:28.721
 and then run a seven day diary.
 
-00:01:38.915 --> 00:01:40.437
+00:01:28.811 --> 00:01:30.333
 Thank you for watching.

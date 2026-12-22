@@ -1,0 +1,12 @@
+Saycost
+Copyright (c) 2026 Ghanesh RS. All rights reserved.
+
+Saycost, its source code, design, name and content are the original work of Ghanesh RS
+(ghanesh.com, ghanesh.rs@gmail.com). The only official version is published at
+https://www.ghanesh.com/spend/.
+
+You may use the official app for personal use. You may not copy, modify, redistribute,
+republish, sell or present this software or its design as your own work without prior
+written permission from the author.
+
+Saycost was first released as Kaasu in October 2026.

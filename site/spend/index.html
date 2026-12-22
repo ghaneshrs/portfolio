@@ -1,0 +1,1085 @@
+<!-- Saycost · © 2026 Ghanesh RS · All rights reserved -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(window.self===window.top&&innerWidth>=820&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!/[?&](embed|full)=1/.test(location.search)&&!matchMedia('(display-mode: standalone)').matches){location.replace('/spend/desktop.html')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saycost · Say it. It's counted.</title>
+<meta name="description" content="Saycost: track spending by voice. Say what you spent in English, Tamil or Hindi, or share a bank SMS. Private to your phone. By Ghanesh RS.">
+<meta name="author" content="Ghanesh RS">
+<meta name="copyright" content="© 2026 Ghanesh RS. All rights reserved.">
+<meta name="theme-color" content="#2f45a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Saycost: a spending diary you talk to">
+<meta property="og:description" content="Say “700 for groceries on Zepto” or “ezhunooru auto, cash”. Saycost files it. Built by Ghanesh RS.">
+<meta property="og:image" content="https://www.ghanesh.com/assets/cs/kaasu/hero.jpg">
+<link rel="canonical" href="https://www.ghanesh.com/spend/">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: one-thumb money diary. Summary on top, insights, day-grouped activity, and a dock with a big mic in the thumb zone. */
+:root{
+  --bg:#f3f1ec; --card:#ffffff; --ink:#17161a; --muted:#6d6a63; --line:rgba(23,22,26,.10);
+  --accent:#2f45a8; --accent-soft:#e6eafb; --good:#11845a; --good-soft:#e1f3ea; --bad:#c2410c; --bad-soft:#fde9df;
+  --dock:#17161a; --on-dock:#ffffff; --on-accent:#ffffff;
+  --shadow:0 1px 2px rgba(23,22,26,.06),0 12px 30px rgba(23,22,26,.10);
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f0f12;--card:#1b1b20;--ink:#eeece6;--muted:#a19d95;--line:rgba(238,236,230,.12);--accent:#9aabf2;--accent-soft:#242b48;--good:#5fcf98;--good-soft:#173326;--bad:#f39a6c;--bad-soft:#3a2418;--dock:#eeece6;--on-dock:#0f0f12;--on-accent:#0f0f12;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f12;--card:#1b1b20;--ink:#eeece6;--muted:#a19d95;--line:rgba(238,236,230,.12);--accent:#9aabf2;--accent-soft:#242b48;--good:#5fcf98;--good-soft:#173326;--bad:#f39a6c;--bad-soft:#3a2418;--dock:#eeece6;--on-dock:#0f0f12;--on-accent:#0f0f12;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.5);color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.app{max-width:520px;margin:0 auto;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 130px;display:grid;gap:14px;align-content:start}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font:800 22px/1 var(--f);letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:10px 10px 10px 3px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 16px/1 var(--f);font-style:normal}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{border:0;background:transparent;padding:10px 4px;border-radius:10px;font:600 14px/1.1 var(--f);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}.seg button svg{flex:none}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.sum{display:grid;gap:12px}
+.sumtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}.sumtop>*{min-width:0}
+.lbl{font:600 12px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.big{font:800 40px/1 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px}
+.delta{font:700 12.5px/1.3 var(--f);padding:6px 9px;border-radius:14px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.delta.up{background:var(--bad-soft);color:var(--bad)} .delta.down{background:var(--good-soft);color:var(--good)} .delta.flat{background:var(--accent-soft);color:var(--accent)}
+.minis{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)} .minis b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}
+.stack i{display:block;height:100%}
+.legend{display:grid;gap:7px}
+.lg{display:grid;grid-template-columns:12px 1fr auto auto;gap:9px;align-items:center;font-size:14px}
+.lg .dot{width:10px;height:10px;border-radius:3px}
+.lg .pc{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;width:38px;text-align:right}
+.lg b{font-variant-numeric:tabular-nums;font-weight:700}
+.habit{display:grid;gap:12px}
+.hb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}.hb-top span{color:var(--muted);font-size:13px}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dd i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto;border-radius:50%;border:2px dashed var(--line);font-style:normal;font-weight:800;font-size:14px;color:#fff}
+.dd.on i{background:var(--good);border:2px solid var(--good)}.dd.t i{border-color:var(--accent);border-style:solid}.dd.t.on i{border-color:var(--good)}
+.dd small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.hb-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.hb-row .bs{display:flex;gap:6px;flex-wrap:wrap}
+.hb-row button,.hb-row a{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1.2 var(--f);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.hb-row .p{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}
+.insights{display:grid;gap:8px}
+.ins{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.4}
+.ins .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 15px/1 var(--f)}
+.ins b{font-weight:700}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.hd h2{margin:0;font:800 18px/1.2 var(--f)}
+.day{display:grid;gap:2px}
+.dayh{display:flex;justify-content:space-between;font:600 12px/1 var(--f);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:12px 4px 6px}
+.tx{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%}
+.tx .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 15px/1 var(--f)}
+.tx .m{min-width:0} .tx .m b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .m span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .amt{font:700 15.5px/1 var(--f);font-variant-numeric:tabular-nums;text-align:right}
+.tx .amt.in{color:var(--good)}
+.tx .amt small{display:block;font:500 11px/1.4 var(--f);color:var(--muted)}
+.empty{display:grid;gap:12px;text-align:center;justify-items:center;padding:26px 18px}
+.empty h3{margin:0;font:800 22px/1.2 var(--f)}
+.empty p{margin:0;color:var(--muted);max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{padding:7px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:600 13px/1.2 var(--f);border:0}
+.sample{font-size:12px;color:var(--muted);text-align:center} .sample button{border:0;background:none;color:var(--accent);font-weight:700;padding:4px}
+.btn{border:0;border-radius:14px;padding:13px 18px;background:var(--ink);color:var(--bg);font:700 15px/1 var(--f)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.acc{background:var(--accent);color:var(--on-accent)}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
+.dockin{max-width:360px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:var(--dock);color:var(--on-dock);border-radius:28px;padding:10px 14px;box-shadow:0 14px 34px rgba(0,0,0,.28);pointer-events:auto}
+.dockbtn{border:0;background:transparent;color:inherit;display:grid;justify-items:center;gap:3px;font:600 11.5px/1 var(--f);opacity:.85}
+.dockbtn svg{width:22px;height:22px}
+.mic{width:66px;height:66px;margin-top:-30px;border-radius:50%;border:5px solid var(--bg);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 10px 22px rgba(47,69,168,.45);transition:transform .15s}
+.mic:active{transform:scale(.94)} .mic svg{width:28px;height:28px}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,10,14,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:520px;background:var(--card);border-radius:24px 24px 0 0;padding:18px max(18px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;animation:up .25s cubic-bezier(.2,.9,.3,1);max-height:92vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:.6}}
+.sheet h3{margin:0;font:800 20px/1.2 var(--f)}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);justify-self:center}
+textarea,input,select{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+#liveform label{font-size:13px;font-weight:600;color:#fff;display:grid;gap:6px;min-width:0}#liveform input,#liveform select{height:48px;margin:0;color:#1a1712;background:#fff;border:0;border-radius:12px;padding:0 14px;font:500 16px/1 var(--f);width:100%;min-width:0;box-sizing:border-box;box-shadow:0 1px 0 rgba(0,0,0,.08)}#liveform input:focus,#liveform select:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:grid;gap:5px} .field span{font:600 12px/1 var(--f);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.typesw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.typesw button[aria-pressed="true"].mv{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.amt.mv{color:var(--muted)}
+.typesw button{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:700}
+.typesw button[aria-pressed="true"].ex{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.typesw button[aria-pressed="true"].in{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.row{display:flex;gap:10px} .row .btn{flex:1}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pnav b{font-size:15px}.pnav .plbl{flex:1;border:0;background:transparent;color:inherit;font:700 15px/1.2 var(--f);cursor:pointer;width:auto;height:44px;font-size:15px}
+.mlist{display:grid;gap:6px;max-height:52vh;overflow:auto}.myr{font:700 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 2px 2px}
+.mrowb{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.mrowb b{font-size:15px}.mrowb span{font-size:12.5px;color:var(--muted)}.mrowb em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2}
+.mrowb.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.mrowb.zero{opacity:.55}
+.med select{height:42px;border:1px solid #dcdbe2;border-radius:10px;padding:0 10px;font:inherit;font-size:15px;color:#17161a;background:#fff;width:100%}
+select,#liveform select,.med select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2355545c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:38px;cursor:pointer;text-overflow:ellipsis}
+.insbox{display:grid;gap:0;padding:14px 16px 6px}.insbox>.lbl{margin-bottom:4px}.insbox .ins{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:11px 0;grid-template-columns:30px 1fr;font-size:14px}.insbox>.lbl+.ins{border-top:0}.insbox .ins .ic{width:30px;height:30px;border-radius:9px;font-size:14px}
+.insbox details{border-top:1px solid var(--line)}.insbox summary{list-style:none;cursor:pointer;padding:12px 0;font:700 13px/1 var(--f);color:var(--accent)}.insbox summary::-webkit-details-marker{display:none}.insbox details[open] summary{padding-bottom:4px}
+.nudge{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:18px;padding:12px 12px 12px 14px;animation:fade .25s}
+.nudge .ni{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.nudge b{display:block;font-size:15.5px}.nudge span.s{font-size:13px;color:var(--muted)}
+.nudge .na{display:flex;gap:6px;align-items:center}.nudge .na .btn{min-height:40px;padding:8px 14px;width:auto}
+.nudge .nx{border:0;background:transparent;color:var(--muted);font-size:20px;width:34px;height:34px;border-radius:10px}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.bell.ring svg{animation:ring .9s ease 2;transform-origin:50% 10%}
+.bell{position:relative}.bell .badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--bad);color:#fff;font:800 11.5px/20px inherit;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.kpend-old{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:30;border:0;border-radius:999px;background:var(--accent);color:#fff;font:800 14.5px/1 inherit;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.22);white-space:nowrap}.pend{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}.pend b{display:block;font-size:15px}.pend span{font-size:12.5px;color:var(--muted)}.pend .btn{padding:9px 12px;font-size:13px}
+.cursw{display:flex;gap:6px;margin:0 0 10px}.cursw button{border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:99px;padding:7px 14px;font:700 13.5px/1 inherit;color:inherit}.cursw button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.altcur{display:block;border:0;background:none;padding:0;margin:4px 0 2px;font:500 14px/1.3 inherit;color:var(--muted);text-align:left}.altcur b{color:var(--ink)}
+.capraw{font-size:13px;line-height:1.45;color:var(--muted);background:var(--bg);border-radius:12px;padding:10px 12px;max-height:96px;overflow:auto;word-break:break-word}.capamt{font:800 38px/1 var(--f);letter-spacing:-.02em}.capdup{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--bad-soft);color:var(--bad)}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.5}.steps code{font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:6px;word-break:break-all}
+.pnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.pnav button:disabled{opacity:.35;cursor:default}
+.multi{width:100%;max-width:480px;display:grid;gap:8px;text-align:left}
+.multi .mhd{font-size:13px;opacity:.85;text-align:center}
+.mc{background:#fff;color:#17161a;border-radius:14px;overflow:hidden}
+.mtop{display:flex;align-items:center}
+.mrow{flex:1;display:flex;gap:10px;align-items:baseline;border:0;background:none;color:inherit;text-align:left;padding:12px 14px;font:inherit;cursor:pointer;min-height:48px}
+.mrow b{font-size:17px;white-space:nowrap}.mrow span{font-size:13.5px;color:#55545c}
+.mx{width:48px;height:48px;border:0;background:none;color:#8a8990;font-size:22px;cursor:pointer}
+.med{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.med label{display:grid;gap:4px;font-size:12px;color:#55545c}
+.med input{min-height:40px;border:1px solid #dcdbe2;border-radius:10px;padding:0 10px;font:inherit;font-size:15px;color:#17161a;background:#fff}
+.mline{width:100%;padding:8px 10px;border-radius:9px;background:var(--bg);font-size:13.5px}
+.preview{display:flex;flex-wrap:wrap;gap:6px}
+.preview span{padding:6px 10px;border-radius:9px;background:var(--bg);font:600 13px/1.2 var(--f)}
+.preview span b{font-weight:800}
+
+.tags{display:grid;gap:10px}
+.tg{display:grid;gap:6px}
+.tg .tl{font:600 11.5px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tg .tr{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tg .tr::-webkit-scrollbar{display:none}
+.tag{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 12px;font:600 13.5px/1 var(--f)}
+.tag[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.confirm{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--bad-soft)}
+.confirm b{color:var(--bad)}
+.btn.danger{background:var(--bad);color:#fff}
+/* listening */
+.listen{position:fixed;inset:0;z-index:50;background:#2f45a8;color:#fff;display:grid;grid-template-columns:min(100%,420px);justify-content:center;align-content:center;align-content:safe center;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable both-edges;justify-items:stretch;gap:14px;padding:calc(68px + env(safe-area-inset-top,0px)) 20px calc(32px + env(safe-area-inset-bottom,0px));text-align:center;animation:fade .2s}
+.listen.many .orb{width:84px;height:84px;margin:20px 0}.listen.many .orb svg{width:34px;height:34px}.listen.many{gap:14px}
+.orb{justify-self:center;margin:14px 0;width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;transition:background .2s,box-shadow .2s;box-shadow:0 0 0 10px rgba(255,255,255,.12)}
+.orb svg{stroke:#2f45a8}.orb .slash{display:none;stroke:#2f45a8}
+.listen.paused .orb{background:rgba(255,255,255,.1);box-shadow:none;outline:2px dashed rgba(255,255,255,.6);outline-offset:-2px}
+.listen.paused .orb svg{stroke:#fff}.listen.paused .orb .slash{display:inline;stroke:#fff}
+.listen.paused .orb::before,.listen.paused .orb::after{animation:none;opacity:0}
+.lstat{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font:700 14.5px/1.2 var(--f)}
+.lstat i{width:10px;height:10px;border-radius:50%;background:#ff5a5f;box-shadow:0 0 0 0 rgba(255,90,95,.6);animation:rec 1.2s ease-out infinite}
+.listen.paused .lstat{background:#fff;color:#1f2a7a}.listen.paused .lstat i{background:#9aa3c7;animation:none}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(255,90,95,.6)}100%{box-shadow:0 0 0 10px rgba(255,90,95,0)}}
+#liveform,.listen .multi,#lhint{width:100%;box-sizing:border-box}
+@media (max-height:780px){.orb{width:104px;height:104px;margin:10px 0}.orb svg{width:44px;height:44px}.listen{gap:12px}}#liveform input{width:100%;box-sizing:border-box;min-width:0}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:ring 1.6s ease-out infinite}
+.orb::after{animation-delay:.8s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.orb svg{width:54px;height:54px}
+.heard{font:700 22px/1.35 var(--f);width:100%;box-sizing:border-box;min-height:3.2em;max-height:45vh;overflow-y:auto;resize:none;border:0;border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.12);color:#fff;text-align:center;outline:none}.heard::placeholder{color:rgba(255,255,255,.7)}.heard:focus{background:#fff;color:#17161a;text-align:left}
+.listen p{margin:0;opacity:.8;font-size:14.5px}
+.listen .btn{background:#fff;color:#17161a}
+.listen .x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;border:0;background:rgba(255,255,255,.18);color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px}
+
+.toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:min(92vw,420px);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:up .25s}
+.toast .t{flex:1;min-width:0;font-size:14px;line-height:1.35} .toast .t b{font-weight:800}
+.toast button{border:0;background:rgba(255,255,255,.14);color:inherit;border-radius:9px;padding:8px 10px;font-weight:700;font-size:13px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .toast button{background:rgba(0,0,0,.1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="logo"><i>₹</i>Saycost</div>
+    <div style="display:flex;gap:8px"><button class="iconbtn bell" id="kpend" aria-label="Payments to log" title="Payments to log" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="badge"></b></button><button class="iconbtn" id="installBtn" aria-label="Install app" title="Install app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><button class="iconbtn" id="menuBtn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </header>
+  <div class="seg" role="group" aria-label="Period"><button data-p="day" aria-pressed="true">Today</button><button data-p="week" aria-pressed="false" aria-label="This week">Week</button><button data-p="month" aria-pressed="false" aria-label="This month">Month</button><button data-p="pick" aria-pressed="false" aria-label="Pick a month, all time or a day"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick</button></div>
+  <div id="nudges" style="display:grid;gap:10px"></div>
+  <main id="main" style="display:grid;gap:14px"></main>
+  <p style="margin:6px 0 0;text-align:center;font-size:11.5px;color:var(--muted)">Saycost by <a href="https://www.ghanesh.com" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Ghanesh RS</a> · © 2026</p>
+</div>
+
+<nav class="dock" aria-label="Add a transaction"><div class="dockin">
+  <button class="dockbtn" id="typeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Type</button>
+  <button class="mic" id="micBtn" aria-label="Speak a transaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+  <button class="dockbtn" id="smsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Paste SMS</button>
+</div></nav>
+
+<script src="parse.js?v=27"></script>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* v1.43: totals show one currency at a time (CURV, picked with the ₹ / $ switch). Entries keep their own currency. */
+let CURV="INR";
+const inr=n=>CURV==="INR"?"₹"+Math.round(n).toLocaleString("en-IN"):(({USD:"$",EUR:"€",GBP:"£",JPY:"¥"})[CURV]||CURV+" ")+(Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
+const curOf=t=>t&&t.cur&&t.cur!=="INR"&&t.orig==null?t.cur:"INR";
+const inV=t=>curOf(t)===CURV;
+/* v1.23: your own categories, kept in S.cats. Removed ones stay on old entries. */
+const XCOL=["#c0392b","#1f7a8c","#9b5de5","#d97706","#2d6a4f","#b5179e","#4361ee","#6c757d"];
+/* v1.40: A to Z, Other last. */
+const az=l=>l.filter(c=>c!=="Other").sort((a,b)=>a.localeCompare(b,"en",{sensitivity:"base"}));
+function allCats(){ const B=BoloParse.CATEGORIES, mine=(S.cats||[]).filter(c=>!B.includes(c)); return az(B.concat(mine)).concat("Other"); }
+function catCol(c){ const i=(S.cats||[]).indexOf(c); return COL[c]||(i>=0?XCOL[i%XCOL.length]:COL.Other); }
+function newCat(sel){ const prev=sel.dataset.prev||"Other";
+  const sc=sheet(`<h3>New category</h3><label class="field"><span>Name</span><input id="nc-n" maxlength="24" placeholder="Like Pets, Gifts, Temple"></label>
+    <div style="font-size:13px;color:var(--muted)">Say the name when you log, like “300 for pets”, and Saycost picks it.</div>
+    <div class="row"><button class="btn line" id="nc-x">Cancel</button><button class="btn acc" id="nc-s">Add</button></div>`);
+  const inp=$("#nc-n",sc); setTimeout(()=>inp.focus(),50);
+  $("#nc-x",sc).onclick=()=>{ sel.value=prev; sc.remove(); };
+  $("#nc-s",sc).onclick=()=>{ let v=inp.value.replace(/\s+/g," ").trim(); if(!v) return inp.focus();
+    const hit=allCats().find(c=>c.toLowerCase()===v.toLowerCase()); if(hit) v=hit; else { S.cats=(S.cats||[]).concat(v); stat("cats"); save(); }
+    if(![...sel.options].some(o=>o.value===v||o.text===v)){ const o=document.createElement("option"); o.text=v; sel.insertBefore(o,sel.querySelector('option[value="__new"]')); }
+    sel.value=v; sel.dispatchEvent(new Event("change",{bubbles:true})); sc.remove(); toast(`Added <b>${esc(v)}</b>.`,[]); }; }
+document.addEventListener("focusin",e=>{ if(e.target.tagName==="SELECT") e.target.dataset.prev=e.target.value; });
+document.addEventListener("change",e=>{ const t=e.target; if(t.tagName==="SELECT"&&t.value==="__new"){ e.stopImmediatePropagation(); newCat(t); } },true);
+function catsSheet(){ const mine=S.cats||[];
+  const sc=sheet(`<h3>Your categories</h3><div style="color:var(--muted);font-size:14px">Add your own. Removing one keeps it on old entries.</div>
+    ${mine.length?`<div style="display:grid;gap:8px">${mine.map((c,i)=>`<div class="pend"><span><b><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:${catCol(c)}"></span>${esc(c)}</b></span><span style="display:flex;gap:6px"><button class="btn line" data-rn="${i}">Rename</button><button class="btn line" data-rm="${i}">Remove</button></span></div>`).join("")}</div>`:`<div class="card" style="text-align:center;color:var(--muted)">None yet.</div>`}
+    <label class="field"><span>New category</span><input id="cs-n" maxlength="24" placeholder="Like Pets, Gifts, Temple"></label>
+    <button class="btn acc" id="cs-a">Add</button><button class="btn line" id="cs-x">Close</button>`);
+  sc.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ S.cats=mine.filter((_,i)=>i!==+b.dataset.rm); save(); sc.remove(); catsSheet(); render(); });
+  /* Rename changes the category on every entry and budget that uses it. */
+  sc.querySelectorAll("[data-rn]").forEach(b=>b.onclick=()=>{ const old=mine[+b.dataset.rn]; sc.remove();
+    const r=sheet(`<h3>Rename “${esc(old)}”</h3><label class="field"><span>New name</span><input id="rn-n" maxlength="24" value="${esc(old)}"></label>
+      <div style="font-size:13px;color:var(--muted)">Every entry in ${esc(old)} moves to the new name.</div>
+      <div class="row"><button class="btn line" id="rn-x">Cancel</button><button class="btn acc" id="rn-s">Rename</button></div>`);
+    $("#rn-x",r).onclick=()=>{ r.remove(); catsSheet(); };
+    $("#rn-s",r).onclick=()=>{ const v=$("#rn-n",r).value.replace(/\s+/g," ").trim(); if(!v||v===old){ r.remove(); catsSheet(); return; }
+      if(allCats().some(c=>c!==old&&c.toLowerCase()===v.toLowerCase())){ toast(`${esc(v)} already exists.`,[]); return; }
+      S.cats=(S.cats||[]).map(c=>c===old?v:c); let n=0; S.tx.forEach(t=>{ if(t.category===old){ t.category=v; n++; } }); (S.trash||[]).forEach(t=>{ if(t.category===old) t.category=v; });
+      if(S.budgets&&S.budgets[old]!=null){ S.budgets[v]=S.budgets[old]; delete S.budgets[old]; }
+      save(); r.remove(); render(); catsSheet(); toast(`Renamed to <b>${esc(v)}</b>. ${n} entr${n===1?"y":"ies"} moved.`,[]); }; });
+  $("#cs-a",sc).onclick=()=>{ const v=$("#cs-n",sc).value.replace(/\s+/g," ").trim(); if(!v) return;
+    if(!allCats().some(c=>c.toLowerCase()===v.toLowerCase())){ S.cats=mine.concat(v); stat("cats"); save(); } sc.remove(); catsSheet(); };
+  $("#cs-x",sc).onclick=()=>sc.remove(); }
+/* v1.34: one Paid by list on every screen. */
+const MODES=["UPI","Cash","Card","Wallet","Bank","Online","Not said"];
+const COL={Groceries:"#16865a",Food:"#e0662a",Transport:"#3a6fd8",Shopping:"#b0379b",Bills:"#7a5c2e",Rent:"#5b5a63",Health:"#d23b4c",Fun:"#8a3fb8",Subscriptions:"#2b8aa8","IT & software":"#5a4fcf",Travel:"#0f8f8a",Family:"#c98a12",Investments:"#3f7d2b",Other:"#8b877f",Salary:"#11845a",Refund:"#11845a",Income:"#11845a"};
+/* Bump both with every change. KBUILD shows in the Menu footer so you can tell same-day deploys apart. */
+const KVER="1.44", KBUILD="23 Dec 2026, 03:00 IST";
+const KEY="bolo.v1";
+let S={tx:[],period:"day"};
+/* v1.23: say your own category name ("300 for pets") and Saycost picks it. Plural or singular both match. */
+(function(){ const P=BoloParse.parse; BoloParse.parse=function(t){ const r=P.apply(this,arguments);
+  try{ const t0=String(t||"");
+    if(r&&/\bwallet\b|\bpay balance\b/i.test(t0)){ r.mode="Wallet"; if(/^(amazon|paytm|phonepe)$/i.test(r.merchant||"")) r.merchant=null; }
+    const who=!window._alertParse&&t0.match(/\bto\s+(my\s+)?(dad|daddy|appa|mom|mummy|amma|mother|father|wife|husband|son|daughter|brother|sister|anna|akka|thambi|thangachi|paati|thatha|bhaiya|didi|papa|maa)\b/i);
+    if(r&&who) r.merchant=who[2][0].toUpperCase()+who[2].slice(1).toLowerCase(); }catch(_){}
+  try{ if(window._alertParse) return r; const txt=String(t||""); const c=(S.cats||[]).find(c=>{ const b=c.replace(/s$/i,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return new RegExp("(^|[^\\p{L}])"+b+"s?($|[^\\p{L}])","iu").test(txt); }); if(c&&r) r.category=c; }catch(_){} return r; }; })();
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d&&Array.isArray(d.tx)) S=Object.assign(S,d);}catch(_){}
+S.period="day"; /* always open on Today */
+S.trash=Array.isArray(S.trash)?S.trash.filter(t=>Date.now()-(t.deletedAt||0)<30*864e5):[]; /* Recently deleted, kept 30 days */
+S.stats=Object.assign({voice:0,typed:0,sms:0,edits:0,deletes:0,restores:0,first:0},S.stats||{});
+function stat(k,n=1){ S.stats[k]=(S.stats[k]||0)+n; if(!S.stats.first) S.stats.first=Date.now(); }
+function trashIt(list){ const now=Date.now(); list.forEach(t=>S.tx=S.tx.filter(x=>x.id!==t.id)); S.trash=list.filter(t=>!t.sample).map(t=>Object.assign({},t,{deletedAt:now})).concat(S.trash).slice(0,300); stat("deletes",list.length); save(); }
+function restore(ids){ const back=S.trash.filter(t=>ids.includes(t.id)); S.trash=S.trash.filter(t=>!ids.includes(t.id)); back.forEach(t=>{delete t.deletedAt; if(!S.tx.some(x=>x.id===t.id)) S.tx.push(t);}); stat("restores",back.length); save(); render(); return back.length; }
+const save=()=>{try{settleTopups();}catch(_){} try{fxSettle();}catch(_){} try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}};
+/* v1.42: other currencies. An entry in USD keeps cur + orig ($50) and its amount becomes rupees at your saved
+   rate, so every total stays in ₹. Without a rate yet, Saycost asks once (and tries to fetch today's rate). */
+const FXSYM={USD:"$",EUR:"€",GBP:"£",JPY:"¥"};
+const fxShow=(c,v)=>{ v=+v; return (FXSYM[c]||c+" ")+v.toLocaleString("en-US",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); };
+const fxRate=c=>{ const f=(S.fx||{})[c]; return f&&f.r>0?f.r:0; };
+function fxSettle(){ let miss=null;
+  S.tx.forEach(t=>{ if(!t.cur||t.cur==="INR") return;
+    if(!t.cv){ t.cv=1; if(!t.sample&&Date.now()-new Date(t.date)<3*864e5) S.viewCur=t.cur; } /* a new USD entry shows the USD totals */
+    if(!S.fxConvert){ if(t.orig!=null){ t.amount=t.orig; delete t.orig; delete t.rate; } delete t.fxWait; return; }
+    if(t.orig!=null) return; const r=fxRate(t.cur);
+    if(!r){ t.fxWait=1; miss=miss||t.cur; return; } t.orig=t.amount; t.rate=r; t.amount=Math.round(t.amount*r*100)/100; delete t.fxWait; });
+  if(!S.fxConvert||!S.tx.some(t=>curOf(t)===S.viewCur)) { if(S.viewCur&&S.viewCur!=="INR"&&!S.tx.some(t=>curOf(t)===S.viewCur)) S.viewCur="INR"; }
+  CURV=S.viewCur||"INR";
+  if(miss&&!window._fxAsk){ window._fxAsk=1; setTimeout(()=>{ window._fxAsk=0; rateSheet(miss); },300); } }
+async function fxFetch(c){ const urls=[`https://open.er-api.com/v6/latest/${c}`,`https://api.frankfurter.app/latest?from=${c}&to=INR`];
+  for(const u of urls){ try{ const ac=new AbortController(); setTimeout(()=>ac.abort(),5000); const j=await (await fetch(u,{signal:ac.signal})).json(); const r=j&&j.rates&&+j.rates.INR; if(r>0) return Math.round(r*100)/100; }catch(_){} } return 0; }
+function setRate(c,r){ S.fx=S.fx||{}; S.fx[c]={r:+r,at:Date.now()}; }
+function rateSheet(c,after){ if(document.getElementById("fx-r")) return; const have=fxRate(c), n=S.tx.filter(t=>t.cur===c&&t.fxWait).length;
+  const sc=sheet(`<h3>1 ${esc(c)} = how many ₹?</h3>
+    <div style="font-size:14.5px;line-height:1.5;color:var(--muted)">${n?`${n} ${n===1?"entry is":"entries are"} in ${esc(c)}. `:""}Saycost keeps the ${esc(c)} amount and shows totals in ₹ at this rate. Use the rate your bank or card charged if you know it.</div>
+    <label class="field"><span>₹ for 1 ${esc(c)}</span><input id="fx-r" inputmode="decimal" value="${have||""}" placeholder="Checking today's rate…" style="font-size:20px;font-weight:800"></label>
+    <div id="fx-h" style="font-size:13px;color:var(--muted)"></div>
+    <button class="btn acc" id="fx-s">Save rate</button><button class="btn line" id="fx-x">Later</button>`);
+  if(!have) fxFetch(c).then(r=>{ const i=$("#fx-r",sc); if(r&&i&&!i.value){ i.value=r; $("#fx-h",sc).textContent="Today's market rate. Change it if your bank charged a different one."; } else if(i&&!i.value){ i.placeholder="Type the rate, like 88.5"; $("#fx-h",sc).textContent="Couldn't fetch the rate. Type it from your bank SMS or app."; } });
+  $("#fx-s",sc).onclick=()=>{ const r=parseFloat(($("#fx-r",sc).value||"").replace(/[^0-9.]/g,"")); if(!(r>0)) return; setRate(c,r); save(); sc.remove(); render(); toast(`Saved: 1 ${esc(c)} = ₹${r}.`,[]); if(after) after(); };
+  $("#fx-x",sc).onclick=()=>sc.remove(); }
+function ratesSheet(){ const L=Object.keys(S.fx||{}); const sc=sheet(`<h3>Currencies</h3>
+    <div style="font-size:14px;line-height:1.5;color:var(--muted)">${S.fxConvert?"Other currencies are counted in ₹ at the rates below. Old entries keep the rate they were saved with.":"Each currency keeps its own totals. Switch between them with ₹ / $ above the total."}</div>
+    <button class="btn ${S.fxConvert?"acc":"line"}" id="rs-cv">Count other currencies in ₹: ${S.fxConvert?"On":"Off"}</button>
+    ${L.length?L.map(c=>`<label class="field"><span>₹ for 1 ${esc(c)} · set ${new Date(S.fx[c].at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span><input data-fx="${esc(c)}" inputmode="decimal" value="${S.fx[c].r}"></label>`).join(""):`<div class="card" style="text-align:center;color:var(--muted)">No other currency yet. Say “50 dollars lunch” or get a card SMS in USD.</div>`}
+    ${L.length?`<button class="btn acc" id="rs-s">Save</button>`:""}<button class="btn line" id="rs-x">Close</button>`);
+  if($("#rs-s",sc)) $("#rs-s",sc).onclick=()=>{ sc.querySelectorAll("[data-fx]").forEach(i=>{ const r=parseFloat(i.value); if(r>0&&r!==S.fx[i.dataset.fx].r) setRate(i.dataset.fx,r); }); save(); sc.remove(); toast("Rates saved.",[]); };
+  $("#rs-x",sc).onclick=()=>sc.remove();
+  $("#rs-cv",sc).onclick=()=>{ S.fxConvert=!S.fxConvert; if(S.fxConvert) S.viewCur="INR"; save(); sc.remove(); render(); toast(S.fxConvert?"Other currencies now count in ₹.":"Each currency keeps its own totals.",[]); }; }
+/* v1.40: money added to a wallet or UPI Lite counts as spent the day you add it (source "topup").
+   A wallet spend you log later (by voice, SMS or by hand) moves its amount out of the top-up into its own
+   category, so the total never counts it twice. Recomputed on every save, so edits and deletes stay right. */
+const walKey=t=>{ const x=[t.merchant,t.note,t.category].join(" ").toLowerCase(); return t.lite||/\blite\b/.test(x)?"lite":/amazon|apay/.test(x)?"amazon":/paytm/.test(x)?"paytm":/phonepe/.test(x)?"phonepe":""; };
+function settleTopups(){ const tops=S.tx.filter(t=>t.source==="topup"&&t.type==="expense").sort((a,b)=>new Date(a.date)-new Date(b.date)); if(!tops.length) return;
+  tops.forEach(t=>{ t._full=Math.round((t.amount+(t.drawn||0))*100)/100; t._left=t._full; t._k=walKey(t); });
+  S.tx.filter(t=>!t.sample&&t.type==="expense"&&t.source!=="topup"&&(t.mode==="Wallet"||t.lite)&&curOf(t)==="INR").sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(sp=>{
+    const k=walKey(sp), when=new Date(sp.date); let need=sp.amount;
+    tops.forEach(t=>{ if(need<=0||t._left<=0||new Date(t.date)>when) return; if(k&&t._k&&k!==t._k&&!(k==="paytm"&&t._k==="lite")&&!(k==="lite"&&t._k==="paytm")) return;
+      const take=Math.min(t._left,need); t._left-=take; need-=take; }); });
+  tops.forEach(t=>{ t.drawn=Math.round((t._full-t._left)*100)/100; t.amount=Math.round(t._left*100)/100; delete t._full; delete t._left; delete t._k; }); }
+function walletCat(){ let c=(S.cats||[]).find(x=>/wallet/i.test(x)); if(!c){ c="Wallet"; S.cats=(S.cats||[]).concat(c); } return c; }
+function topupEntry(a,date,wal,raw){ const t={id:uid(),date:date||new Date().toISOString(),amount:a,type:"expense",category:walletCat(),merchant:wal,mode:"Wallet",note:(raw||"").slice(0,160),source:"topup",drawn:0};
+  if(/lite/i.test(wal)) t.lite=true; S.tx.push(t); stat("topup"); return t; }
+function topupToast(t){ toast(`<b>${inr(t.amount)}</b> into ${esc(t.merchant)} · counted as spent. Wallet spends you log later move out of it into their category.`,[["Undo",()=>{S.tx=S.tx.filter(x=>x.id!==t.id);save();render();}]]); }
+/* One time: wallet top-ups saved as Moved before v1.40 now count as spent too. */
+if(!S.mig140){ S.tx.forEach(t=>{ if(t.type==="transfer"&&/wallet/i.test(t.category||"")){ t.type="expense"; t.mode="Wallet"; t.source="topup"; t.drawn=0; } }); S.mig140=1; }
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ---------- periods ---------- */
+function range(p,off=0){const n=new Date(); let a,b;
+  if(p==="day"){a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-off);b=new Date(a);b.setDate(a.getDate()+1);}
+  else if(p==="week"){const dow=(n.getDay()+6)%7; a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow-7*off); b=new Date(a);b.setDate(a.getDate()+7);}
+  else if(p==="all"){const f=firstDay(); a=new Date(f.getFullYear(),f.getMonth(),f.getDate()); b=new Date(2100,0,1);}
+  else {a=new Date(n.getFullYear(),n.getMonth()-off,1); b=new Date(n.getFullYear(),n.getMonth()-off+1,1);}
+  return [a,b];}
+/* The first day with an entry (v1.16). "All time" and the month picker start here. */
+function firstDay(){ let m=null; S.tx.forEach(t=>{ const d=new Date(t.date); if(!m||d<m) m=d; }); return m||new Date(); }
+const monthOff=d=>{ const n=new Date(); return (n.getFullYear()*12+n.getMonth())-(d.getFullYear()*12+d.getMonth()); };
+const inR=(t,[a,b])=>{const d=new Date(t.date);return d>=a&&d<b;};
+const spent=list=>list.filter(t=>t.type==="expense"&&inV(t)).reduce((s,t)=>s+t.amount,0);
+const earned=list=>list.filter(t=>t.type==="income"&&inV(t)).reduce((s,t)=>s+t.amount,0);
+/* One entry's own amount: ₹4,406 or $50. */
+const money=t=>{ const c=curOf(t); return c==="INR"?"₹"+Math.round(t.amount).toLocaleString("en-IN"):fxShow(c,t.amount); };
+const LBL={day:["today","yesterday"],week:["this week","last week"],month:["this month","last month"]};
+/* OFF = how many days, weeks or months back you are looking. ‹ › change it. */
+let OFF=0;
+const PL=o=>{ const p=S.period; if(p==="all") return "since "+firstDay().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); if(o===-1) return {day:"tomorrow",week:"next week",month:"next month"}[p]; if(o>=0&&o<2) return LBL[p][o]; const [a]=range(p,o);
+  if(p==="day") return a.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  if(p==="week") return "week of "+a.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  return a.toLocaleDateString("en-IN",{month:"long",year:"numeric"}); };
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* Header name: past months show the month itself ("October 2026"). */
+const MN=o=>range("month",o)[0].toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+const HL=o=>S.period==="month"&&o!==0?MN(o):cap(PL(o));
+const PX=o=>S.period==="month"&&o!==0?"in "+MN(o):PL(o);
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+const daysAgo=iso=>{const d=new Date(iso),n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);};
+const dayLbl=iso=>{const k=daysAgo(iso);return k===0?"Today":k===1?"Yesterday":k===-1?"Tomorrow":new Date(iso).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});};
+function viewDay(iso){ S.period="day"; OFF=daysAgo(iso); save(); render(); window.scrollTo(0,0); }
+
+/* ---------- habit: streak, catch-up, daily reminder (v1.11) ---------- */
+S.nil=Array.isArray(S.nil)?S.nil:[]; /* days marked "nothing spent" */
+function loggedDays(){ const s=new Set(S.nil); S.tx.forEach(t=>{ if(!t.sample) s.add(ymd(t.date)); }); return s; }
+function streak(){ const s=loggedDays(), d=new Date(); if(!s.has(ymd(d))) d.setDate(d.getDate()-1); let n=0; while(s.has(ymd(d))){ n++; d.setDate(d.getDate()-1); } return n; }
+function weekCount(){ const s=loggedDays(); let n=0; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); if(s.has(ymd(d))) n++; } return n; }
+function markNil(k){ if(!S.nil.includes(k)) S.nil.push(k); S.nil=S.nil.slice(-120); stat("nil"); save(); render(); const n=streak(); toast(`Marked: nothing spent${n>1?` · <b>${n} days in a row</b>`:""}`,[["Undo",()=>{S.nil=S.nil.filter(x=>x!==k);save();render();}]]); }
+function habitHTML(){
+  if(S.period!=="day"||OFF!==0||!S.tx.some(t=>!t.sample)) return "";
+  const s=loggedDays(), now=new Date(), tk=ymd(now), y=new Date(); y.setDate(y.getDate()-1); const yk=ymd(y);
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); return d; });
+  const n=streak(), wk=weekCount();
+  const startToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const usedBefore=S.tx.some(t=>!t.sample&&new Date(t.date)<startToday)||S.nil.some(k=>k<tk)||(S.stats.first&&S.stats.first<startToday-864e5);
+  const rows=[];
+  if(usedBefore&&!s.has(yk)) rows.push(`<div class="hb-row"><span><b>Yesterday is empty.</b> Missed something?</span><span class="bs"><button data-hb="nil-y">Nothing spent</button><button class="p" data-hb="add-y">Add yesterday</button></span></div>`);
+  else if(!s.has(tk)&&now.getHours()>=18) rows.push(`<div class="hb-row"><span>No spends today?</span><span class="bs"><button data-hb="nil-t">Mark today ✓</button></span></div>`);
+  if(!S.reminder&&!S.remNo&&loggedDays().size>=2) rows.push(`<div class="hb-row"><span>Want a nudge each evening?</span><span class="bs"><button data-hb="rem-no">No thanks</button><button class="p" data-hb="rem">Set a reminder</button></span></div>`);
+  return `<section class="card habit" aria-label="Your logging habit"><div class="hb-top"><div>${n?`🔥 <b>${n} day${n===1?"":"s"}</b> in a row`:`<b>Start a streak.</b> Log one spend today.`}</div><span>${wk} of 7 days</span></div>
+  <div class="dots">${days.map(d=>{ const k=ymd(d), on=s.has(k); return `<span class="dd${on?" on":""}${k===tk?" t":""}" title="${d.toDateString()}"><i>${on?"✓":""}</i><small>${k===tk?"Today":d.toLocaleDateString("en-IN",{weekday:"short"}).slice(0,2)}</small></span>`; }).join("")}</div>${rows.join("")}</section>`;
+}
+function wireHabit(main){
+  main.querySelectorAll("[data-hb]").forEach(b=>b.onclick=()=>{ const a=b.dataset.hb, y=new Date(); y.setDate(y.getDate()-1);
+    if(a==="nil-y") markNil(ymd(y)); else if(a==="nil-t") markNil(ymd(new Date()));
+    else if(a==="add-y") typeSheet("yesterday ");
+    else if(a==="rem") reminderSheet(); else if(a==="rem-no"){ S.remNo=true; save(); render(); toast("OK. Set one any time from the Menu.",[]); } });
+}
+const p2=n=>String(n).padStart(2,"0");
+function reminderSheet(){
+  const tm=(S.reminder&&S.reminder.time)||"21:00";
+  const sc=sheet(`<h3>Daily reminder</h3><div style="color:var(--muted);font-size:14px">Saycost has no server, so it can't ping you by itself. Your calendar can. Pick a time and add a daily event. Tap the reminder and Saycost opens straight into the mic.</div>
+    <label style="display:grid;gap:6px;font-weight:600">Remind me at<input type="time" id="r-t" value="${tm}" style="font-size:18px"></label>
+    <a class="btn acc" id="r-g" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Add to Google Calendar</a>
+    <button class="btn line" id="r-i">Other calendar (download .ics)</button>
+    <div style="font-size:12px;color:var(--muted)">Tip: install Saycost on your home screen too, so it opens in one tap.</div>
+    <button class="btn line" id="r-x">Close</button>`);
+  const when=()=>{ const [h,m]=($("#r-t",sc).value||"21:00").split(":").map(Number); const d=new Date(); d.setHours(h,m,0,0); if(d<new Date()) d.setDate(d.getDate()+1); return d; };
+  const stamp=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+  const url="https://www.ghanesh.com/spend/?mic=1&source=reminder";
+  const mark=()=>{ S.reminder={time:$("#r-t",sc).value,at:Date.now()}; stat("reminders"); save(); };
+  const g=$("#r-g",sc); const setG=()=>{ const d=when(), e=new Date(d.getTime()+5*6e4); let tz="Asia/Kolkata"; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(_){}
+    g.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Saycost: say today's spends")+"&details="+encodeURIComponent("10 seconds. Tap to open Saycost: "+url)+"&dates="+stamp(d)+"/"+stamp(e)+"&ctz="+encodeURIComponent(tz)+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY"); };
+  setG(); $("#r-t",sc).oninput=setG; g.onclick=()=>{ mark(); setTimeout(()=>{sc.remove();render();toast("Reminder added. Save the event in Google Calendar.",[]);},300); };
+  $("#r-i",sc).onclick=()=>{ const d=when();
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ghanesh RS//Saycost//EN","BEGIN:VEVENT","UID:kaasu-daily-"+Date.now()+"@ghanesh.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+stamp(d),"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:Saycost: say today's spends","DESCRIPTION:10 seconds. Open Saycost: "+url,"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Saycost: say today's spends","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="saycost-daily-reminder.ics"; a.click(); mark(); sc.remove(); render(); toast("Open the downloaded file to add the reminder.",[]); };
+  $("#r-x",sc).onclick=()=>sc.remove();
+}
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==="pick"?(S.period==="all"||(S.period==="month"&&OFF!==0)):b.dataset.p===S.period&&!(S.period==="month"&&OFF!==0)));
+  const main=$("#main");
+  if(!S.tx.length){ main.innerHTML=emptyHTML(); wireEmpty(); return; }
+  CURV=S.viewCur||"INR";
+  const all=S.tx.filter(t=>inR(t,range(S.period,OFF))&&!(t.source==="topup"&&!(t.amount>0)));
+  const cur=all.filter(inV);
+  const curs=[...new Set(S.tx.map(curOf))].sort((a,b)=>a==="INR"?-1:b==="INR"?1:a.localeCompare(b));
+  const alsoCur=curs.filter(c=>c!==CURV).map(c=>[c,all.filter(t=>curOf(t)===c&&t.type==="expense").reduce((x,t)=>x+t.amount,0)]).filter(x=>x[1]>0);
+  /* Compare like with like: this month so far vs the same days of last month. */
+  const [pa,pb]=range(S.period,OFF+1), part=OFF===0&&(S.period==="week"||S.period==="month");
+  const pcut=part?new Date(Math.min(+pb,+pa+(Date.now()-range(S.period,0)[0]))):pb;
+  const prev=S.period==="all"?[]:S.tx.filter(t=>inR(t,[pa,pcut])&&inV(t));
+  const cmpL=part?"same days "+PL(OFF+1):S.period==="month"?MN(OFF+1):PL(OFF+1), cmpT=(part?"the ":"")+cmpL;
+  const sp=spent(cur), pv=spent(prev), inc=earned(cur);
+  const byCat={}; cur.filter(t=>t.type==="expense").forEach(t=>byCat[t.category]=(byCat[t.category]||0)+t.amount);
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  let delta=""; if(pv>0&&sp>0){const d=Math.round((sp/pv-1)*100), cls=d>3?"up":d<-3?"down":"flat";
+    /* A tiny base gives silly numbers ("30271%"). Then show the rupee difference instead. */
+    delta=(pv<100||Math.abs(d)>300)?`<span class="delta ${cls}">${sp>pv?"▲ ":"▼ "}${inr(Math.abs(sp-pv))} vs ${cmpL}</span>`:`<span class="delta ${cls}">${d>0?"▲ ":d<0?"▼ ":""}${Math.abs(d)}% vs ${cmpL}</span>`;}
+  const cashN=cur.filter(t=>t.mode==="Cash").length;
+  main.innerHTML=`
+  <div class="pnav"><button id="pPrev" aria-label="Go back"${S.period==="all"||range(S.period,OFF)[0]<=firstDay()?" disabled":""}>‹</button><button class="plbl" id="pLbl" aria-label="Pick a month or day">${HL(OFF)} ▾</button><button id="pNext" aria-label="Go forward"${S.period!=="all"&&(OFF>0||S.tx.some(x=>new Date(x.date)>=range(S.period,OFF)[1]))?"":" disabled"}>›</button></div>
+  ${curs.length>1?`<div class="cursw" role="group" aria-label="Currency">${curs.map(c=>`<button data-cv="${c}" aria-pressed="${c===CURV}">${c==="INR"?"₹ INR":esc((FXSYM[c]?FXSYM[c]+" ":"")+c)}</button>`).join("")}</div>`:""}
+  <section class="card sum" aria-label="Summary">
+    <div class="sumtop"><div><div class="lbl">Spent ${S.period==="month"&&OFF!==0?"in "+MN(OFF):PL(OFF)}</div><div class="big">${inr(sp)}</div></div>${delta}</div>
+    ${alsoCur.map(([c,v])=>`<button class="altcur" data-cv="${c}">Also <b>${c==="INR"?"₹"+Math.round(v).toLocaleString("en-IN"):esc(fxShow(c,Math.round(v*100)/100))}</b> in ${esc(c)} ›</button>`).join("")}
+    <div class="minis"><span>In <b>${inr(inc)}</b></span><span>Entries <b>${cur.length}</b></span><span>Cash entries <b>${cashN}</b></span></div>
+    ${cats.length?`<div class="stack" aria-hidden="true">${cats.map(([c,v])=>`<i style="flex:${v};background:${catCol(c)}"></i>`).join("")}</div>
+    <div class="legend">${cats.slice(0,S.period==="day"?6:30).map(([c,v])=>`<div class="lg"><span class="dot" style="background:${catCol(c)}"></span><span>${esc(c)}</span><span class="pc">${Math.round(v/sp*100)}%</span><b>${inr(v)}</b></div>`).join("")}</div>`:`<div class="lbl" style="text-transform:none;letter-spacing:0">Nothing spent ${PL(OFF)} yet.</div>`}
+  </section>
+  ${habitHTML()}
+  ${OFF<0?"":insightsHTML(cur,prev,cats,sp,pv,cmpT)}
+  <div class="hd"><h2>Activity</h2><span class="lbl">${all.length} ${PX(OFF)}</span></div>
+  ${activityHTML(all)}
+  ${S.tx.some(t=>t.sample)?`<div class="sample">Showing a sample week. <button id="clearSample">Clear samples</button></div>`:""}`;
+  main.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>editSheet(S.tx.find(t=>t.id===b.dataset.tx)));
+  wireHabit(main); nudges();
+  main.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{ S.viewCur=b.dataset.cv; save(); render(); });
+  $("#pPrev").onclick=()=>{OFF++;render();}; $("#pNext").onclick=()=>{OFF--;render();}; $("#pLbl").onclick=pickSheet;
+  const cs=$("#clearSample"); if(cs) cs.onclick=()=>confirmSheet("Clear the sample week?",`This removes the ${S.tx.filter(t=>t.sample).length} sample entries. Your own entries stay.`,"Clear samples",()=>{S.tx=S.tx.filter(t=>!t.sample);save();render();});
+}
+
+function insightsHTML(cur,prev,cats,sp,pv,cmpT){
+  /* v1.17: one card, the 3 that matter most, the rest folded under "more". */
+  const top=[], more=[], ex=cur.filter(t=>t.type==="expense"), when=PX(OFF);
+  const hr=new Date().getHours(), today=range("day");
+  if(S.period==="day"&&OFF===0&&hr>=19&&!S.tx.some(t=>t.mode==="Cash"&&inR(t,today))) top.push(["₹","#2f45a8",`Evening check: <b>any cash spends today?</b> Tap the mic and say it.`]);
+  if(OFF===0&&S.period!=="all"&&CURV==="INR"){ const [mA,mB]=range("month"); const monthEx=S.tx.filter(t=>t.type==="expense"&&inV(t)&&inR(t,[mA,mB]));
+    Object.entries(S.budgets||{}).forEach(([c,b])=>{ if(!(b>0)) return; const u=monthEx.filter(t=>t.category===c).reduce((x,t)=>x+t.amount,0), r=u/b;
+      if(r>=1) top.push(["!","#c2410c",`<b>${esc(c)}</b> is over budget: ${inr(u)} of ${inr(b)} this month.`]);
+      else if(r>=.8) top.push(["!","#b7791f",`<b>${esc(c)}</b> is at ${Math.round(r*100)}% of its ${inr(b)} budget.`]); }); }
+  if(cats.length){ const [c,v]=cats[0], pc=Math.round(v/sp*100);
+    if(c==="Other"&&pc>=30){ top.push(["?",COL.Other,`<b>${inr(v)}</b> (${pc}%) has no category. Tap those entries below to sort them.`]); if(cats[1]) more.push(["%",catCol(cats[1][0]),`<b>${esc(cats[1][0])}</b> is ${Math.round(cats[1][1]/sp*100)}% of your spending ${when}.`]); }
+    else top.push(["%",catCol(c),`<b>${esc(c)}</b> is ${pc}% of your spending ${when}.`]); }
+  if(S.period!=="all"&&pv>0&&sp>0){ const d=Math.round((sp/pv-1)*100); if(Math.abs(d)>=5) top.push([d>0?"↑":"↓",d>0?"#c2410c":"#11845a",d>0?`<b>${inr(sp-pv)} more</b> than ${cmpT}.`:`<b>${inr(pv-sp)} less</b> than ${cmpT}. Nice.`]); }
+  if(S.period!=="day"&&ex.length){ const [a,b]=range(S.period,OFF), end=Math.min(Date.now(),+b), days=Math.max(1,Math.ceil((end-a)/864e5)), avg=sp/days;
+    top.push(["≈","#0f8f8a",`${OFF?"Averaged":"About"} <b>${inr(avg)} a day</b>${S.period==="month"&&OFF===0?`, heading for ${inr(avg*new Date(a.getFullYear(),a.getMonth()+1,0).getDate())} this month`:""}.`]); }
+  const big=ex.slice().sort((a,b)=>b.amount-a.amount)[0];
+  if(big&&ex.length>2) more.push(["★","#2f45a8",`Biggest spend: <b>${inr(big.amount)}</b> on ${esc(big.merchant||big.category)}.`]);
+  if(S.period!=="day"&&ex.length>2){ const byDay={}; ex.forEach(t=>{const k=ymd(t.date); byDay[k]=(byDay[k]||0)+t.amount;}); const td=Object.entries(byDay).sort((x,y)=>y[1]-x[1])[0];
+    if(td&&Object.keys(byDay).length>1) more.push(["📅","#5a4fcf",`Costliest day: <b>${inr(td[1])}</b> on ${new Date(td[0]+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}.`]);
+    more.push(["₹","#16865a",`UPI <b>${inr(spent(ex.filter(t=>t.mode==="UPI")))}</b> · Cash <b>${inr(spent(ex.filter(t=>t.mode==="Cash")))}</b> · Card <b>${inr(spent(ex.filter(t=>t.mode==="Card")))}</b>.`]); }
+  const delivery=ex.filter(t=>["Swiggy","Zomato","Zepto","Blinkit","Instamart"].includes(t.merchant));
+  if(delivery.length>=2) more.push(["⚡","#e0662a",`<b>${delivery.length} app orders</b> came to ${inr(spent(delivery))}.`]);
+  if(S.period==="all"){ const mm={}; ex.forEach(t=>{const d=new Date(t.date),k=d.getFullYear()*12+d.getMonth(); mm[k]=(mm[k]||0)+t.amount;}); const e=Object.entries(mm).sort((x,y)=>y[1]-x[1]);
+    if(e.length>1){ const k=+e[0][0]; more.unshift(["↑","#c2410c",`Biggest month: <b>${new Date(Math.floor(k/12),k%12,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b>, ${inr(e[0][1])}.`]); } }
+  let show=top.slice(0,3), rest=top.slice(3).concat(more); if(!show.length) show=rest.splice(0,2);
+  if(!show.length) return "";
+  const row=([i,c,t])=>`<div class="ins"><span class="ic" style="background:${c}1f;color:${c}">${i}</span><span>${t}</span></div>`;
+  return `<section class="card insbox" aria-label="Insights"><div class="lbl">Insights</div>${show.map(row).join("")}${rest.length?`<details><summary>${rest.length} more insight${rest.length>1?"s":""} ▾</summary>${rest.map(row).join("")}</details>`:""}</section>`;
+}
+
+function activityHTML(list){
+  if(!list.length) return `<div class="card" style="text-align:center;color:var(--muted)">No entries ${PL(OFF)}. Tap the mic and say one.</div>`;
+  const groups={}; list.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(t=>{const k=new Date(t.date).toDateString();(groups[k]=groups[k]||[]).push(t);});
+  const today=new Date().toDateString(), y=new Date(Date.now()-864e5).toDateString();
+  return Object.entries(groups).map(([k,ts])=>`<div class="day"><div class="dayh"><span>${k===today?"Today":k===y?"Yesterday":new Date(k).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</span><span>${[...new Set(ts.map(curOf))].map(c=>{ const v=ts.filter(t=>t.type==="expense"&&curOf(t)===c).reduce((x,t)=>x+t.amount,0); return v?(c==="INR"?"₹"+Math.round(v).toLocaleString("en-IN"):fxShow(c,Math.round(v*100)/100)):""; }).filter(Boolean).join(" + ")}</span></div>
+    ${ts.map(t=>`<button class="tx" data-tx="${t.id}"><span class="av" style="background:${catCol(t.category)}">${esc((t.merchant||t.category)[0])}</span>
+    <span class="m"><b>${esc(t.merchant||t.category)}</b><span>${esc(t.category)} · ${esc(t.mode)}${t.note&&!t.sample?` · “${esc(t.note.slice(0,40))}”`:""}</span></span>
+    <span class="amt ${t.type==="income"?"in":t.type==="transfer"?"mv":""}">${t.type==="income"?"+":t.type==="transfer"?"↔ ":""}${money(t)}<small>${t.cur&&t.orig!=null?fxShow(t.cur,t.orig)+" · ":""}${new Date(t.date).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}</small></span></button>`).join("")}</div>`).join("");
+}
+
+function emptyHTML(){
+  return `<section class="card empty"><div class="logo" style="font-size:16px"><i>₹</i></div><h3>Say it. It's counted.</h3>
+  <p>Tap the mic and say what you spent, the way you'd tell a friend.</p>
+  <div class="chips">${["700 for groceries on Zepto","250 cash for auto","Got salary 1.2 lakh","Swiggy 480 yesterday"].map(x=>`<button class="chip" data-try="${x}">“${x}”</button>`).join("")}</div>
+  <p style="font-size:13px">Paid by UPI or card? Paste the bank SMS instead. Saycost reads the amount and the shop.</p>
+  <button class="btn line" id="loadSample">Load a sample week</button></section>`;
+}
+function wireEmpty(){
+  document.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>addFromText(b.dataset.try));
+  $("#loadSample").onclick=()=>{ seed(); render(); };
+}
+function seed(){
+  const lines=[["700 for groceries on Zepto",0,"20:10"],["Swiggy 480 dinner",0,"21:30"],["250 cash for auto",0,"09:15"],["Uber 320",1,"18:40"],["chai and samosa 60 cash",1,"16:20"],["2.5k on shoes from Myntra using credit card",2,"22:05"],["electricity bill 1800 via phonepe",2,"11:00"],["Blinkit 640 groceries",3,"19:45"],["Zomato 390 lunch",3,"13:20"],["medicines 340 at Apollo",4,"10:30"],["got freelance payment 18000",4,"15:00"],["Swiggy 520",5,"21:10"],["petrol 1500 card",5,"08:40"],["coffee 220 at Third Wave",6,"17:00"],["Zepto 910 groceries",8,"20:00"],["Swiggy 610",9,"21:00"],["auto 180 cash",10,"09:00"],["Amazon 1299",11,"23:00"]];
+  const now=new Date();
+  lines.forEach(([s,ago,hm])=>{const d=new Date(now);d.setDate(d.getDate()-ago);const [h,m]=hm.split(":");d.setHours(+h,+m,0,0); if(d>now) d.setTime(now-60000*(ago+5));
+    const t=BoloParse.parse(s,d); S.tx.push(Object.assign(t,{id:uid(),date:d.toISOString(),sample:true}));});
+  save();
+}
+
+/* ---------- add / edit ---------- */
+let lastAdded=null;
+function saveMany(items){ items.forEach(x=>{ delete x._i; delete x._gone; x.id=uid(); S.tx.push(x); stat(x.source==="sms"?"sms":x.source==="typed"?"typed":"voice"); }); save(); render();
+  const past=items.find(x=>daysAgo(x.date)>0);
+  const sk=streak();
+  toast(`<b>${items.length} saved</b>${items.every(x=>!x.cur)?" · "+inr(items.reduce((s,x)=>s+(x.type==="income"?0:x.amount),0)):""}${sk>1?` · 🔥 ${sk} days`:""}`,[["Undo",()=>{const ids=items.map(x=>x.id);S.tx=S.tx.filter(x=>!ids.includes(x.id));save();render();}],...(past?[["View",()=>viewDay(past.date)]]:[])]); }
+function addFromText(text, opts={}){
+  const parts=BoloParse.splitMany(text,opts.source==="sms");
+  if(parts.length>=2){ const items=parts.map(p=>Object.assign(BoloParse.parse(p),{source:opts.source||"voice"})).filter(x=>x.amount>0); if(items.length){ saveMany(items); return; } }
+  const t=BoloParse.parse(text);
+  if(!t.amount){ toast(`Didn't catch an amount in “${esc(text.slice(0,60))}”.`,[["Type it",()=>typeSheet(text)]]); return; }
+  t.id=uid(); t.source=opts.source||"voice"; S.tx.push(t); stat(t.source==="sms"?"sms":t.source==="typed"?"typed":"voice"); save(); lastAdded=t.id; render();
+  const ago=daysAgo(t.date);
+  toast(`<b>${t.type==="income"?"+":""}${money(t)}</b> · ${esc(t.category)}${t.merchant?` · ${esc(t.merchant)}`:""} · ${esc(t.mode)}${ago?` · ${dayLbl(t.date)}`:""}`,[["Undo",()=>{S.tx=S.tx.filter(x=>x.id!==t.id);save();render();}],ago?["View",()=>viewDay(t.date)]:["Edit",()=>editSheet(t)]]);
+}
+function sheet(html){ document.querySelectorAll(".toast").forEach(x=>x.remove()); const sc=document.createElement("div"); sc.className="scrim"; sc.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  sc.addEventListener("click",e=>{if(e.target===sc) sc.remove();}); document.body.appendChild(sc); return sc; }
+const TAGS=[
+  ["Category","cat",[["Groceries","groceries"],["Food","food"],["Transport","transport"],["Shopping","shopping"],["Bills","bill"],["Health","health"],["Fun","fun"],["Family","family"],["Rent","rent"],["IT & software","software"]]],
+  ["Paid by","mode",[["Cash","cash"],["UPI","upi"],["Card","card"],["Wallet","wallet"]]],
+  ["Shop","mer",[["Zepto","on Zepto"],["Swiggy","on Swiggy"],["Zomato","on Zomato"],["Blinkit","on Blinkit"],["Amazon","on Amazon"],["Uber","Uber"]]],
+  ["When","when",[["Yesterday","yesterday"]]],
+  ["Money in","inc",[["Received","received"]]]];
+function tagActive(g,label,t,text){
+  if(g==="cat") return t.category===label; if(g==="mode") return t.mode===label; if(g==="mer") return t.merchant===label;
+  if(g==="when") return /yesterday/i.test(text); if(g==="inc") return t.type==="income"; return false; }
+function stripPhrase(text,ph){ return text.replace(new RegExp("\\s*\\b"+ph.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","ig"),"").replace(/\s{2,}/g," ").trim(); }
+function typeSheet(pre="",sms=false){
+  const sc=sheet(`<h3>${sms?"Paste a payment SMS":"Type a transaction"}</h3>
+    <textarea id="tin" placeholder="${sms?"Paste the bank or UPI message here":"e.g. 700 for groceries on Zepto"}">${esc(pre)}</textarea>
+    <div class="preview" id="pv"></div>
+    ${sms?"":`<div class="tags" id="tags"></div>`}
+    <div class="row"><button class="btn line" id="tc">Cancel</button><button class="btn acc" id="ta">Add</button></div>`);
+  const ta=$("#tin",sc), pv=$("#pv",sc), tg=$("#tags",sc);
+  const show=()=>{const v=ta.value.trim(); const t=BoloParse.parse(v||" "); const many=v?BoloParse.splitMany(v,sms):[];
+    $("#ta",sc).textContent=many.length>=2?`Add all ${many.length}`:"Add";
+    if(tg) tg.style.display=many.length>=2?"none":"";
+    pv.innerHTML=many.length>=2?many.map(p=>{const x=BoloParse.parse(p);return `<div class="mline"><b>${inr(x.amount||0)}</b> ${esc(x.category)}${x.merchant?` · ${esc(x.merchant)}`:""} · ${esc(x.mode)} · ${dayLbl(x.date)}</div>`;}).join(""):!v?"":t.amount?`<span><b>${t.type==="income"?"+":""}${inr(t.amount)}</b></span><span>${esc(t.category)}</span>${t.merchant?`<span>${esc(t.merchant)}</span>`:""}<span>${esc(t.mode)}</span>`:`<span>Add an amount, like 450</span>`;
+    const recent=[]; const seen=new Set(); S.tx.slice().sort((x,y)=>new Date(y.date)-new Date(x.date)).forEach(x=>{ if(x.type!=="expense"||recent.length>=5) return; const k=(x.merchant||x.category)+"|"+x.amount; if(seen.has(k)) return; seen.add(k); recent.push(x); });
+    if(tg) tg.innerHTML=(recent.length?`<div class="tg"><span class="tl">Recent · tap to repeat</span><div class="tr">${recent.map(x=>`<button class="tag" data-rep="${esc(`${x.amount} ${x.category.toLowerCase()}${x.merchant?` on ${x.merchant}`:""}${x.mode!=="Not said"?` ${x.mode.toLowerCase()}`:""}`)}">${esc(x.merchant||x.category)} ${inr(x.amount)}</button>`).join("")}</div></div>`:"")+TAGS.map(([name,g,items])=>`<div class="tg"><span class="tl">${name}</span><div class="tr">${items.map(([l,ph])=>`<button class="tag" data-g="${g}" data-l="${l}" data-ph="${esc(ph)}" aria-pressed="${!!v&&tagActive(g,l,t,v)}">${l}</button>`).join("")}</div></div>`).join("");
+  };
+  if(tg) tg.addEventListener("click",e=>{ const b=e.target.closest(".tag"); if(!b) return;
+    if(b.dataset.rep){ ta.value=b.dataset.rep; show(); return; }
+    let v=ta.value.trim(); const g=b.dataset.g, ph=b.dataset.ph, on=b.getAttribute("aria-pressed")==="true";
+    if(on){ v=stripPhrase(v,ph); if(g==="cat"||g==="mode") v=stripPhrase(v,b.dataset.l); }
+    else { if(g!=="when"&&g!=="inc") TAGS.find(x=>x[1]===g)[2].forEach(([,p])=>{ v=stripPhrase(v,p); });
+      v=(v+" "+ph).trim(); }
+    ta.value=v; show(); });
+  ta.oninput=show; show(); setTimeout(()=>ta.focus(),50);
+  $("#tc",sc).onclick=()=>sc.remove();
+  $("#ta",sc).onclick=()=>{const v=ta.value.trim(); if(!v) return; sc.remove(); addFromText(v,{source:sms?"sms":"typed"});};
+}
+function confirmSheet(title,body,yes,onYes){
+  const sc=sheet(`<h3>${title}</h3><div style="color:var(--muted);font-size:14.5px">${body}</div>
+    <div class="row"><button class="btn line" id="c-no">Keep it</button><button class="btn danger" id="c-yes">${yes}</button></div>`);
+  $("#c-no",sc).onclick=()=>sc.remove(); $("#c-yes",sc).onclick=()=>{sc.remove();onYes();}; setTimeout(()=>$("#c-no",sc).focus(),50);
+}
+function editSheet(t){
+  if(!t) return;
+  const d=new Date(t.date); const local=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  const sc=sheet(`<h3>Edit entry</h3>
+    <div class="typesw"><button class="ex" data-ty="expense" aria-pressed="${t.type==="expense"}">Spent</button><button class="in" data-ty="income" aria-pressed="${t.type==="income"}">Received</button><button class="mv" data-ty="transfer" aria-pressed="${t.type==="transfer"}">Moved</button></div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:-4px">Moved = money still yours, like your own other account. Not counted. Wallet and UPI Lite top-ups count as spent.</div>
+    ${t.cur&&t.orig!=null?`<div style="font-size:13px;color:var(--muted)">Paid ${fxShow(t.cur,t.orig)} at ₹${t.rate} per ${esc(t.cur)}. Amount below is in ₹.</div>`:""}
+    <div class="grid2"><label class="field"><span>Amount${curOf(t)!=="INR"?` (${esc(curOf(t))})`:""}</span><input id="e-amt" inputmode="decimal" value="${t.amount}"></label>
+    <label class="field"><span>Paid by</span><select id="e-mode">${MODES.map(m=>`<option ${m===t.mode?"selected":""}>${m}</option>`).join("")}</select></label></div>
+    <div class="grid2"><label class="field"><span>Category</span><select id="e-cat">${allCats().map(c=>`<option ${c===t.category?"selected":""}>${c}</option>`).join("")}<option value="__new">＋ New category…</option></select></label>
+    <label class="field"><span>Note</span><input id="e-mer" value="${esc(t.merchant||"")}" placeholder="Shop, person or anything"></label></div>
+    <label class="field"><span>When</span><input id="e-date" type="datetime-local" value="${local}"></label>
+    ${t.note?`<div style="font-size:13px;color:var(--muted)">${t.source==="auto"?"From the alert":"You said"}: “${esc(t.note)}”</div>`:""}
+    <div class="row"><button class="btn line" id="e-del" style="color:var(--bad)">Delete</button><button class="btn acc" id="e-save">Save</button></div>`);
+  let ty=t.type; sc.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{ty=b.dataset.ty; sc.querySelectorAll("[data-ty]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+  $("#e-del",sc).onclick=()=>{ sc.remove(); trashIt([t]); render();
+    toast(`Deleted <b>${t.type==="income"?"+":""}${money(t)}</b> · ${esc(t.merchant||t.category)}`,[["Undo",()=>{restore([t.id]);toast("Restored.",[]);}],["Deleted list",deletedSheet]]); };
+  $("#e-save",sc).onclick=()=>{const a=parseFloat($("#e-amt",sc).value); if(!(a>0)){ $("#e-amt",sc).focus(); return; }
+    Object.assign(t,{type:ty,amount:a,mode:$("#e-mode",sc).value,category:$("#e-cat",sc).value,merchant:$("#e-mer",sc).value.trim()||null,date:new Date($("#e-date",sc).value).toISOString()});
+    stat("edits"); save(); sc.remove(); render(); toast("Saved.",[]);};
+}
+let toastT=0;
+function toast(html,actions){ document.querySelectorAll(".toast").forEach(x=>x.remove()); clearTimeout(toastT);
+  const el=document.createElement("div"); el.className="toast"; el.setAttribute("role","status");
+  el.innerHTML=`<span class="t">${html}</span>${actions.map((a,i)=>`<button data-a="${i}">${a[0]}</button>`).join("")}`;
+  actions.forEach((a,i)=>el.querySelector(`[data-a="${i}"]`).onclick=()=>{el.remove();a[1]();});
+  document.body.appendChild(el); toastT=setTimeout(()=>el.remove(),6000); }
+
+/* ---------- voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(auto){
+  if(!SR){ toast("Voice isn't available in this browser. Type it instead.",[["Type",()=>typeSheet()]]); typeSheet(); return; }
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  const ov=document.createElement("div"); ov.className="listen"; ov.setAttribute("role","dialog");
+  const LN={"en-IN":"English","ta-IN":"தமிழ்","hi-IN":"हिंदी"};
+  const PH={"en-IN":"Listening… say it like “700 for auto, UPI”","ta-IN":"பேசுங்கள்… உதா: “ஐநூறு ஆட்டோ, கேஷ்”","hi-IN":"बोलिए… जैसे “दो सौ चाय, कैश”"};
+  const HINT={"en-IN":"Speaking Tamil or Hindi? Pick it above. Wrong word? Tap the text to fix it.","ta-IN":"தமிழில் பேசுங்கள். தவறு என்றால் எழுத்தைத் தொட்டு திருத்துங்கள்.","hi-IN":"हिंदी में बोलिए। गलत शब्द? टेक्स्ट छूकर ठीक करें।"};
+  const curLang=()=>S.lang||"en-IN";
+  ov.innerHTML=`<button class="x" aria-label="Cancel">×</button><div class="langs" role="group" aria-label="Voice language" style="display:flex;gap:6px;justify-content:center;margin:0">${Object.entries(LN).map(([k,n])=>`<button class="chip" data-vl="${k}" aria-pressed="${curLang()===k}" style="min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-weight:600;${curLang()===k?"background:#fff;color:#1f2a7a":"background:transparent;color:#fff"}">${n}</button>`).join("")}</div><div class="orb" role="button" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path class="slash" d="M4 3l16 18"/></svg></div><div class="lstat" id="lstat" aria-live="polite"><i></i><span></span></div>
+    <textarea class="heard" id="heard" rows="3" placeholder="${PH[curLang()]}" aria-label="What you said. Tap to edit."></textarea><p id="lhint">${HINT[curLang()]}</p>
+    <div class="preview" id="liveform" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left"></div>
+    <div style="display:flex;gap:10px"><button class="btn" id="lclear" style="background:rgba(255,255,255,.18);color:#fff">Clear</button><button class="btn" id="done">Done</button></div>`;
+  document.body.appendChild(ov);
+  /* Keeps listening across pauses until you tap Done. Each pause ends one recognition session; we start a new one and keep the text. */
+  /* Each pause starts a new phrase. Phrases are joined with commas, so a pause can separate two spends. */
+  const J=(...a)=>a.map(s=>(s||"").replace(/\s+/g," ").trim()).filter(Boolean).join(", ");
+  /* Android Chrome sends "474", "474 Amazon", "474 Amazon groceries" as separate final results. Keep only the longest of each growing run. */
+  const nrm=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const grow=list=>{ const out=[]; for(const f of list){ const a=nrm(f); if(!a) continue; const p=out.length?nrm(out[out.length-1]):""; if(p&&(a.startsWith(p)||p.startsWith(a))){ if(a.length>=p.length) out[out.length-1]=f; } else out.push(f); } return out; };
+  const tailJoin=(k,x)=>{ const a=nrm(x); if(!a) return k; const parts=String(k||"").split(/,\s*/); const last=nrm(parts[parts.length-1]); if(last&&(a.startsWith(last)||last.startsWith(a))){ if(a.length>=last.length) parts[parts.length-1]=x; return parts.join(", "); } return J(k,x); };
+  let kept="", sess="", live="", stopped=false, blocked=false, paused=false, rec=null, idle=0, started=Date.now(), formEdit={};
+  const ta=$("#heard",ov);
+  let parseTimer=0;
+  const lf=$("#liveform",ov);
+  lf.innerHTML=`<label>Amount<input data-live="amount" inputmode="decimal"></label><label>Category<select class="livesel" data-live="category"><option value="">Pick one</option>${allCats().map(c=>`<option>${esc(c)}</option>`).join("")}<option value="__new">＋ New category…</option></select></label><label>Paid by<select class="livesel" data-live="mode"><option value="">Pick one</option>${MODES.map(c=>`<option>${c}</option>`).join("")}</select></label><label>Note<input data-live="note" placeholder="Optional"></label><label style="grid-column:1/-1">Date<input data-live="date" type="date" value="${ymd(new Date())}"></label>`;
+  lf.querySelectorAll("[data-live]").forEach(x=>x.oninput=x.onchange=()=>formEdit[x.dataset.live]=x.value);
+  /* Several spends in one go: one small card each. Tap a card to fix it, × to drop it. */
+  const mf=document.createElement("div"); mf.className="multi"; lf.after(mf);
+  let multiEdits={}, openI=-1, pieces=[]; const pk=i=>(pieces[i]||"").trim().toLowerCase();
+  const multiItems=txt=>(pieces=BoloParse.splitMany(txt||"")).map((p,i)=>{ const x=BoloParse.parse(p), e=multiEdits[p.trim().toLowerCase()]||{}; if(e.amount) x.amount=Number(e.amount); if(e.category) x.category=e.category; if(e.mode) x.mode=e.mode; if(e.date) x.date=new Date(e.date+"T12:00:00").toISOString(); x.source="voice"; x._i=i; x._gone=!!e.gone; return x; });
+  const drawMulti=()=>{ const items=multiItems(ta.value), keep=items.filter(x=>!x._gone);
+    mf.innerHTML=`<div class="mhd">${keep.length} spends · tap one to fix it</div>`+items.map(x=>x._gone?"":`<div class="mc" data-i="${x._i}"><div class="mtop"><button class="mrow" data-open="${x._i}"><b>${inr(x.amount||0)}</b><span>${esc(x.category)}${x.merchant?` · ${esc(x.merchant)}`:""} · ${esc(x.mode)} · ${dayLbl(x.date)}</span></button><button class="mx" data-x="${x._i}" aria-label="Remove this one">×</button></div>${openI===x._i?`<div class="med"><label>Amount<input data-k="amount" inputmode="decimal" value="${x.amount||""}"></label><label>Category<select data-k="category">${allCats().map(c=>`<option${c===x.category?" selected":""}>${esc(c)}</option>`).join("")}<option value="__new">＋ New category…</option></select></label><label>Paid by<select data-k="mode">${MODES.map(c=>`<option${c===x.mode?" selected":""}>${c}</option>`).join("")}</select></label><label>Date<input data-k="date" type="date" value="${ymd(x.date)}"></label></div>`:""}</div>`).join("");
+    $("#done",ov).textContent=keep.length>1?`Save all ${keep.length}`:"Done";
+    mf.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ pause(); const i=+b.dataset.open; openI=openI===i?-1:i; drawMulti(); });
+    mf.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ pause(); const i=+b.dataset.x; multiEdits[pk(i)]=Object.assign(multiEdits[pk(i)]||{},{gone:true}); if(openI===i) openI=-1; drawMulti(); });
+    mf.querySelectorAll("[data-k]").forEach(inp=>{ inp.oninput=()=>{ const i=+inp.closest(".mc").dataset.i; (multiEdits[pk(i)]=multiEdits[pk(i)]||{})[inp.dataset.k]=inp.value; }; inp.onchange=drawMulti; }); };
+  /* Fills the form live from the text. Fields you edited yourself, or are typing in, stay as you left them. */
+  const fit=()=>{ ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight+4,innerHeight*.45)+"px"; };
+  const showForm=()=>{ fit(); if(BoloParse.splitMany(ta.value||"").length>=2){ ov.classList.add("many"); lf.style.display="none"; drawMulti(); return; } ov.classList.remove("many"); mf.innerHTML=""; lf.style.display="grid"; $("#done",ov).textContent="Done"; if(!ta.value.trim()){ lf.querySelectorAll("[data-live]").forEach(x=>{ if(!(x.dataset.live in formEdit)&&x.dataset.live!=="date") x.value=""; }); return; } const p=BoloParse.parse(ta.value||""); const v={amount:p.amount??"",category:p.category||"",mode:p.mode||"",note:ta.value.trim(),date:(p.date||new Date().toISOString()).slice(0,10)};
+    lf.querySelectorAll("[data-live]").forEach(x=>{ const k=x.dataset.live; if(k in formEdit||document.activeElement===x) return; x.value=v[k]; }); };
+  const show=()=>{ if(!paused) ta.value=J(kept,sess,live); clearTimeout(parseTimer);parseTimer=setTimeout(showForm,300); };
+  const ST={"en-IN":["Listening… speak now","Mic is off · tap the mic to speak"],"ta-IN":["கேட்கிறது… பேசுங்கள்","மைக் நிறுத்தம் · பேச மைக்கைத் தொடுங்கள்"],"hi-IN":["सुन रहा है… बोलिए","माइक बंद है · बोलने के लिए माइक दबाएँ"]};
+  const setStat=()=>{ const off=paused||blocked; ov.classList.toggle("paused",off); $("#lstat span",ov).textContent=(ST[curLang()]||ST["en-IN"])[off?1:0]; };
+  const pause=()=>{ if(paused) return; paused=true; try{rec&&rec.abort();}catch(_){} $("#lhint",ov).textContent="You're typing. Your voice is not being recorded."; setStat(); };
+  const resume=()=>{ kept=ta.value.trim(); sess=""; live=""; paused=false; setStat(); $("#lhint",ov).textContent=HINT[curLang()]; started=Date.now(); start(); };
+  const close=()=>{ stopped=true; try{rec&&rec.abort();}catch(_){} ov.remove(); };
+  const finish=()=>{ const t=(paused?ta.value:J(kept,sess,live)).replace(/\s+/g," ").trim();
+    if(BoloParse.splitMany(t).length>=2){ const items=multiItems(t).filter(x=>!x._gone&&x.amount>0); close(); if(items.length) saveMany(items); return; }
+    const parsed=BoloParse.parse(t); close(); if(t){ if(formEdit.amount) parsed.amount=Number(formEdit.amount); if(formEdit.category) parsed.category=formEdit.category; if(formEdit.mode) parsed.mode=formEdit.mode; if(formEdit.note) parsed.merchant=formEdit.note; if(formEdit.date) parsed.date=new Date(formEdit.date+"T12:00:00").toISOString(); if(parsed.amount>0){parsed.id=uid();parsed.source="voice";S.tx.push(parsed);stat("voice");save();render();const ago=daysAgo(parsed.date);toast(`<b>${money(parsed)}</b> · ${esc(parsed.category)} · ${esc(parsed.mode)}${ago?` · ${dayLbl(parsed.date)}`:""}`,[["Undo",()=>{S.tx=S.tx.filter(x=>x.id!==parsed.id);save();render();}],...(ago?[["View",()=>viewDay(parsed.date)]]:[])])} else addFromText(t); } };
+  function start(){
+    if(stopped||paused) return;
+    rec=new SR(); rec.lang=S.lang||"en-IN"; rec.interimResults=true; rec.maxAlternatives=5; rec.continuous=true;
+    /* Rebuild this session's text from all its results each time, so no phrase is counted twice. */
+    rec.onresult=e=>{ const fins=[]; let tmp=""; for(let k=0;k<e.results.length;k++){ const r=e.results[k]; let best=r[0].transcript; if(r.isFinal&&!(BoloParse.parse(best).amount>0)){ for(let a=1;a<r.length;a++){ if(BoloParse.parse(r[a].transcript).amount>0){ best=r[a].transcript; break; } } } if(r.isFinal) fins.push(best); else tmp+=best+" "; } const g=grow(fins); live=tmp.trim(); if(g.length&&live&&nrm(live).startsWith(nrm(g[g.length-1]))) g.pop(); sess=J(...g); idle=Date.now(); show(); };
+    rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+        if(auto&&!kept&&Date.now()-started<4000){ blocked=true; ta.placeholder="Tap the mic to start"; setStat(); return; }
+        close(); toast("Microphone is blocked. Allow it in your browser, or type instead.",[["Type",()=>typeSheet()]]); } };
+    rec.onend=()=>{ if(!paused){ kept=tailJoin(kept,J(sess,live)); } sess=""; live=""; if(stopped||blocked||paused) return;
+      if(Date.now()-started>120000){ $("#lhint",ov).textContent="Still there? Tap Done to save, or × to cancel."; return; }
+      setTimeout(start,150); };
+    try{ rec.start(); }catch(_){ setTimeout(start,400); }
+  }
+  $(".x",ov).onclick=close;
+  $("#done",ov).onclick=finish;
+  $("#lclear",ov).onclick=()=>{ if(rec) rec.onresult=null; kept=""; sess=""; live=""; ta.value=""; formEdit={}; multiEdits={}; openI=-1; lf.querySelectorAll("[data-live]").forEach(x=>x.value=""); showForm(); idle=Date.now(); if(paused){ resume(); } else { try{ rec&&rec.abort(); }catch(e){} } };
+  ta.addEventListener("focus",()=>{ pause(); fit(); }); ta.addEventListener("input",()=>{ pause(); clearTimeout(parseTimer); parseTimer=setTimeout(showForm,150); }); showForm();
+  ov.querySelectorAll("[data-vl]").forEach(b=>b.onclick=()=>{ S.lang=b.dataset.vl; save(); ov.querySelectorAll("[data-vl]").forEach(x=>{const on=x===b; x.setAttribute("aria-pressed",on); x.style.background=on?"#fff":"transparent"; x.style.color=on?"#1f2a7a":"#fff";}); ta.placeholder=PH[curLang()]; $("#lhint",ov).textContent=HINT[curLang()]; setStat(); if(!paused&&!blocked){ try{ rec&&rec.abort(); }catch(_){} } });
+  $(".orb",ov).style.cursor="pointer"; $(".orb",ov).onclick=()=>{ if(blocked){ blocked=false; auto=false; ta.placeholder=PH[curLang()]; setStat(); started=Date.now(); start(); } else if(paused){ ta.blur(); resume(); } };
+  setStat(); start();
+}
+
+/* ---------- menu, install ---------- */
+function menu(){
+  const sc=sheet(`<h3>Saycost</h3>
+    <div style="color:var(--muted);font-size:14px">Your entries stay on this phone. Nothing is sent anywhere.</div>
+    <button class="btn acc" id="m-auto">Auto-log payments</button>
+    <button class="btn line" id="m-fx">Currencies</button>
+    ${window.KaasuApp?`<button class="btn line" id="m-movein">Bring entries in</button>`:`<button class="btn line" id="m-moveout">Move entries to the Android app</button>`}
+
+    <button class="btn line" id="m-cats">Your categories</button>
+    <button class="btn line" id="m-budget">Monthly budgets</button>
+    <button class="btn line" id="m-help">How to use Saycost</button>
+    <button class="btn acc" id="m-fb">Share feedback</button>
+    <button class="btn line" id="m-rem">Daily reminder${S.reminder?`: ${S.reminder.time}`:""}</button>
+    <button class="btn line" id="m-trash">Recently deleted${S.trash.length?` (${S.trash.length})`:""}</button>
+    <button class="btn line" id="m-stats">Your usage numbers</button>
+    <button class="btn line" id="m-open">Open straight into the mic: ${S.micOnOpen===false?"Off":"On"}</button>
+    <div><div style="font-size:13px;color:var(--muted);margin:2px 0 6px">Voice language</div><div class="chips" id="m-langs" style="justify-content:flex-start">${[["en-IN","English + mixed"],["ta-IN","தமிழ்"],["hi-IN","हिंदी"]].map(([k,n])=>`<button class="chip" data-lang="${k}" aria-pressed="${(S.lang||"en-IN")===k}" style="${(S.lang||"en-IN")===k?"background:var(--accent);color:#fff":""}">${n}</button>`).join("")}</div><div style="font-size:12px;color:var(--muted);margin-top:6px">English + mixed works best for Tanglish and Hinglish, like “auto ku ezhunooru cash”.</div></div>
+    <button class="btn line" id="m-back">Back up everything</button>
+    <button class="btn line" id="m-csv">Export as CSV</button>
+    <button class="btn line" id="m-sample">Load a sample week</button>
+    <button class="btn line" id="m-clear" style="color:var(--bad)">Delete all entries</button>
+    <div style="font-size:12px;color:var(--muted);line-height:1.5">Saycost · v${KVER} · Updated ${KBUILD} · Designed and built by <a href="https://www.ghanesh.com" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Ghanesh RS</a>.<br>© 2026 Ghanesh RS. All rights reserved. The official version lives only at ghanesh.com/spend.</div>`);
+  $("#m-budget",sc).onclick=()=>{sc.remove();budgetSheet();};
+  $("#m-cats",sc).onclick=()=>{sc.remove();catsSheet();};
+
+  $("#m-rem",sc).onclick=()=>{sc.remove();reminderSheet();}; $("#m-auto",sc).onclick=()=>{sc.remove();autoSheet();}; $("#m-fx",sc).onclick=()=>{sc.remove();ratesSheet();};
+  if($("#m-movein",sc)) $("#m-movein",sc).onclick=()=>{sc.remove();moveInSheet();};
+  if($("#m-moveout",sc)) $("#m-moveout",sc).onclick=()=>{sc.remove();moveOutSheet();};
+  $("#m-trash",sc).onclick=()=>{sc.remove();deletedSheet();};
+  $("#m-stats",sc).onclick=()=>{sc.remove();statsSheet();};
+  $("#m-open",sc).onclick=()=>{ S.micOnOpen=S.micOnOpen===false; save(); sc.remove(); toast(S.micOnOpen===false?"The app now opens on your summary.":"The app now opens straight into the mic.",[]); };
+  sc.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ S.lang=b.dataset.lang; save(); sc.querySelectorAll("[data-lang]").forEach(x=>{const on=x===b; x.setAttribute("aria-pressed",on); x.style.background=on?"var(--accent)":""; x.style.color=on?"#fff":"";}); toast("Voice language saved.",[]); });
+  $("#m-help",sc).onclick=()=>{sc.remove();onboard(true);};
+  $("#m-fb",sc).onclick=()=>{sc.remove();feedbackSheet();};
+  $("#m-csv",sc).onclick=()=>{ const rows=[["date","type","amount","category","merchant","mode","note"]].concat(S.tx.map(t=>[t.date,t.type,t.amount,t.category,t.merchant||"",t.mode,(t.note||"").replace(/"/g,"'")]));
+    const csv=rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n"); saveAs("saycost-export.csv","text/csv","\ufeff"+csv); };
+  $("#m-back",sc).onclick=()=>{ sc.remove(); backupNow(); };
+  $("#m-sample",sc).onclick=()=>{seed();sc.remove();render();};
+  $("#m-clear",sc).onclick=()=>{ sc.remove(); confirmSheet("Delete all entries?",`All ${S.tx.length} entries on this phone will be erased. Export a CSV first if you want a copy. You can restore them from Recently deleted for 30 days.`,"Delete all",()=>{ const all=S.tx.slice(); trashIt(all); render(); toast(`${all.length} entries deleted.`,[["Undo",()=>{restore(all.map(t=>t.id));toast("Restored.",[]);}]]);}); };
+}
+function deletedSheet(){
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  const list=S.trash.slice().sort((a,b)=>b.deletedAt-a.deletedAt);
+  const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4); return m<1?"just now":m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;};
+  const sc=sheet(`<h3>Recently deleted</h3><div style="color:var(--muted);font-size:14px">Deleted entries stay here for 30 days. Tap Restore to put one back.</div>
+    ${list.length?`<div style="display:grid;gap:8px">${list.map(t=>`<div class="tx" style="cursor:default"><span class="av" style="background:${catCol(t.category)}">${esc((t.merchant||t.category)[0])}</span>
+      <span class="m"><b>${t.type==="income"?"+":""}${inr(t.amount)} · ${esc(t.merchant||t.category)}</b><span>${esc(t.category)} · deleted ${ago(t.deletedAt)}</span></span>
+      <button class="btn line" data-r="${t.id}" style="padding:9px 12px;font-size:13px">Restore</button></div>`).join("")}</div>
+    <div class="row"><button class="btn line" id="d-empty" style="color:var(--bad)">Empty now</button><button class="btn acc" id="d-all">Restore all</button></div>`
+    :`<div class="card" style="text-align:center;color:var(--muted)">Nothing deleted in the last 30 days.</div><button class="btn line" id="d-close">Close</button>`}`);
+  sc.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{restore([b.dataset.r]);sc.remove();deletedSheet();toast("Restored.",[]);});
+  if($("#d-all",sc)) $("#d-all",sc).onclick=()=>{const n=restore(list.map(t=>t.id));sc.remove();toast(`${n} restored.`,[]);};
+  if($("#d-empty",sc)) $("#d-empty",sc).onclick=()=>{sc.remove();confirmSheet("Empty Recently deleted?",`${list.length} entries will be gone for good. This can't be undone.`,"Empty",()=>{S.trash=[];save();toast("Emptied.",[]);});};
+  if($("#d-close",sc)) $("#d-close",sc).onclick=()=>sc.remove();
+}
+function statsText(){ const st=S.stats, days=st.first?Math.max(1,Math.ceil((Date.now()-st.first)/864e5)):0, total=st.voice+st.typed+st.sms;
+  return `Saycost usage on my phone (counts only, no amounts)\nDays since first entry: ${days}\nAdded by voice: ${st.voice}\nAdded by typing: ${st.typed}\nAdded from SMS: ${st.sms}\nTotal added: ${total}\nEdited after saving: ${st.edits}${total?` (${Math.round(st.edits/total*100)}%)`:""}\nDeleted: ${st.deletes} · Restored: ${st.restores}\nDays logged in the last 7: ${weekCount()} · Streak: ${streak()}\nNothing-spent days marked: ${st.nil||0}\nDaily reminder: ${S.reminder?"set for "+S.reminder.time:"not set"}\nOpened from reminder: ${st.fromRem||0}\nInstalled on home screen: ${matchMedia("(display-mode: standalone)").matches?"yes":"no"}`; }
+function statsSheet(){
+  const txt=statsText();
+  const sc=sheet(`<h3>Your usage numbers</h3><div style="color:var(--muted);font-size:14px">Counts stay on this phone. Nothing is sent unless you tap Send. No amounts or shop names are included.</div>
+    <pre style="margin:0;white-space:pre-wrap;font:500 14px/1.6 var(--f);background:var(--bg);border-radius:12px;padding:12px 14px">${esc(txt)}</pre>
+    <div class="row"><button class="btn line" id="s-x">Close</button><a class="btn acc" id="s-wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">Send to Ghanesh</a></div>`);
+  $("#s-wa",sc).href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(txt); $("#s-x",sc).onclick=()=>sc.remove();
+}
+function budgetSheet(){
+  const cats=az(["Groceries","Food","Transport","Shopping","Bills","Fun","Health","Subscriptions","IT & software"].concat(S.cats||[])); const B=S.budgets||{};
+  const sc=sheet(`<h3>Monthly budgets</h3><div style="color:var(--muted);font-size:14px">Set a limit for the categories you care about. Saycost warns you at 80%.</div>
+    <div style="display:grid;gap:8px">${cats.map(c=>`<label style="display:grid;grid-template-columns:12px 1fr 120px;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:${COL[c]}"></span><span style="font-weight:600">${c}</span><input inputmode="numeric" id="b-${cats.indexOf(c)}" placeholder="No limit" value="${B[c]||""}"></label>`).join("")}</div>
+    <div class="row"><button class="btn line" id="b-x">Cancel</button><button class="btn acc" id="b-s">Save budgets</button></div>`);
+  $("#b-x",sc).onclick=()=>sc.remove();
+  $("#b-s",sc).onclick=()=>{ const nb={}; cats.forEach(c=>{const v=parseFloat(($("#b-"+cats.indexOf(c),sc).value||"").replace(/[^0-9.]/g,"")); if(v>0) nb[c]=v;}); S.budgets=nb; save(); sc.remove(); render(); toast("Budgets saved.",[]); };
+}
+const OWNER_WA="919600089564", OWNER_MAIL="ghanesh.rs@gmail.com";
+function feedbackSheet(){
+  const sc=sheet(`<h3>Tell Ghanesh what you think</h3><div style="color:var(--muted);font-size:14px">What worked, what broke, what you'd add. Your entries are never shared.</div>
+    <textarea id="fb-t" placeholder="e.g. It didn't understand “rendu nooru auto”"></textarea>
+    <div class="row"><a class="btn acc" id="fb-wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn line" id="fb-mail" style="text-align:center;text-decoration:none">Email</a></div>
+    <div style="font-size:12.5px;color:var(--muted)">WhatsApp shares your number with Ghanesh so he can reply. Or email ${OWNER_MAIL}.</div>`);
+  const upd=()=>{ const t="Saycost feedback: "+$("#fb-t",sc).value.trim(); $("#fb-wa",sc).href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(t); $("#fb-mail",sc).href="mailto:"+OWNER_MAIL+"?subject=Saycost%20feedback&body="+encodeURIComponent(t); };
+  $("#fb-t",sc).oninput=upd; upd();
+}
+const STEPS=[
+  ["🎙️","Say it","Tap the mic and talk like you'd tell a friend.","“700 for groceries on Zepto” · “ezhunooru auto, cash” · “got salary 1.2 lakh”"],
+  ["💬","Paid by UPI or card? Share the SMS","Paste a bank message, or share it to Saycost from your SMS app. It reads the amount and the shop.","Rs.649 debited … to VPA blinkit@hdfc → ₹649 · Groceries · Blinkit"],
+  ["⚡","Saved instantly. Fix anything later","Watch it fill in as you talk. Undo or Edit anytime, or tap any entry.","Groceries · Cash · Zepto · Yesterday"],
+  ["📊","See where your money goes","Today, this week, this month. Plain-language insights and budget warnings at 80%.","“2 app orders came to ₹1,180.”"],
+  ["📲","Keep it one tap away","Chrome menu ⋮ → Install app. Long-press the icon for “Speak a spend”. Your data never leaves your phone.",""]];
+function onboard(again){
+  let i=0; const ov=document.createElement("div"); ov.className="scrim"; ov.style.alignItems="center";
+  const draw=()=>{ const [ic,h,p,ex]=STEPS[i]; ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="border-radius:24px;margin:16px;max-width:420px;text-align:center;justify-items:center">
+    <div style="font-size:44px;line-height:1">${ic}</div><div class="lbl">Step ${i+1} of ${STEPS.length}</div><h3 style="font-size:23px">${h}</h3><p style="margin:0;color:var(--muted)">${p}</p>
+    ${ex?`<div style="background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px">${ex}</div>`:""}
+    <div style="display:flex;gap:5px">${STEPS.map((_,k)=>`<i style="width:${k===i?18:6}px;height:6px;border-radius:9px;background:${k===i?"var(--accent)":"var(--line)"};transition:width .2s"></i>`).join("")}</div>
+    <div class="row" style="width:100%">${i<STEPS.length-1?`<button class="btn line" id="o-skip">Skip</button><button class="btn acc" id="o-next">Next</button>`:`${S.tx.length?"":`<button class="btn line" id="o-sample">Try a sample week</button>`}<button class="btn acc" id="o-go">Start logging</button>`}</div></div>`;
+    const done=()=>{ov.remove(); try{localStorage.setItem("kaasu.onboarded","1");}catch(_){} };
+    $("#o-skip",ov)&&($("#o-skip",ov).onclick=done); $("#o-next",ov)&&($("#o-next",ov).onclick=()=>{i++;draw();});
+    $("#o-go",ov)&&($("#o-go",ov).onclick=done); $("#o-sample",ov)&&($("#o-sample",ov).onclick=()=>{done();seed();render();}); };
+  draw(); document.body.appendChild(ov);
+}
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#installBtn").hidden=false;});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) $("#installBtn").hidden=true;
+addEventListener("appinstalled",()=>{ $("#installBtn").hidden=true; });
+$("#installBtn").onclick=async()=>{ if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; return; }
+  const ua=navigator.userAgent, and=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua), inApp=/\bwv\b|WhatsApp|Instagram|FBAN|FBAV/i.test(ua);
+  const msg=inApp&&and?`You're inside another app's browser. <a href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end" style="color:var(--accent);font-weight:700">Open in Chrome</a>, then tap ⋮ → Add to Home screen.`
+    :and?"Tap ⋮ at the top right of Chrome, then “Add to Home screen” or “Install app”.":ios?"In Safari, tap the Share button ⬆︎, then “Add to Home Screen”.":"Open <b>ghanesh.com/spend</b> on your phone in Chrome or Safari, then add it to your home screen.";
+  const sc=sheet(`<h3>Install Saycost</h3><div style="font-size:15px;line-height:1.5">${msg}</div><div style="font-size:13px;color:var(--muted)">Saycost then opens from its own icon, full screen, straight into the mic.</div><button class="btn acc" id="ins-x">OK</button>`); $("#ins-x",sc).onclick=()=>sc.remove(); };
+if("serviceWorker" in navigator && location.protocol==="https:" && !/claude|claudeusercontent/.test(location.host)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ if(b.dataset.p==="pick") return pickSheet(); S.period=b.dataset.p;OFF=0;save();render();});
+/* v1.16: pick any month since your first entry, all time, or one day. */
+function pickSheet(){
+  const f=firstDay(), n=new Date(); let last=n; S.tx.forEach(t=>{const d=new Date(t.date); if(d>last) last=d;});
+  const rows=[]; let y=-1;
+  for(let k=last.getFullYear()*12+last.getMonth(); k>=f.getFullYear()*12+f.getMonth(); k--){
+    const a=new Date(Math.floor(k/12),k%12,1), b=new Date(Math.floor(k/12),k%12+1,1), list=S.tx.filter(t=>inR(t,[a,b])), sp=spent(list), off=monthOff(a);
+    if(a.getFullYear()!==y){ y=a.getFullYear(); rows.push(`<div class="myr">${y}</div>`); }
+    rows.push(`<button class="mrowb${list.length?"":" zero"}${S.period==="month"&&OFF===off?" on":""}" data-m="${off}"><b>${a.toLocaleDateString("en-IN",{month:"long"})}${off===0?" · this month":""}</b><span>${list.length?`${list.length} entr${list.length===1?"y":"ies"}`:"No entries"}</span><em>${inr(sp)}</em></button>`); }
+  const all=S.tx;
+  const sc=sheet(`<h3>Pick a period</h3>
+    <button class="mrowb${S.period==="all"?" on":""}" data-all="1"><b>All time</b><span>Since ${f.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})} · ${all.length} entries</span><em>${inr(spent(all))}</em></button>
+    <div class="mlist">${rows.join("")}</div>
+    <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Or one day<input type="date" id="pk-d" max="${ymd(last)}" min="${ymd(f)}" value="${ymd(n)}" style="font-size:16px"></label>
+    <button class="btn line" id="pk-x">Close</button>`);
+  sc.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ S.period="month"; OFF=+b.dataset.m; sc.remove(); save(); render(); window.scrollTo(0,0); });
+  $("[data-all]",sc).onclick=()=>{ S.period="all"; OFF=0; sc.remove(); save(); render(); window.scrollTo(0,0); };
+  $("#pk-d",sc).onchange=e=>{ if(!e.target.value) return; sc.remove(); viewDay(e.target.value+"T12:00:00"); };
+  $("#pk-x",sc).onclick=()=>sc.remove();
+}
+$("#micBtn").onclick=listen; $("#typeBtn").onclick=()=>typeSheet(); $("#smsBtn").onclick=()=>typeSheet("",true); $("#menuBtn").onclick=menu;
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ document.querySelectorAll(".scrim").forEach(x=>x.remove()); const x=document.querySelector(".listen .x"); if(x) x.click(); } });
+
+render();
+try{ if(new URLSearchParams(location.search).get("source")==="reminder"){ stat("fromRem"); save(); } }catch(_){}
+try{ if(!localStorage.getItem("kaasu.onboarded") && !new URLSearchParams(location.search).toString()) setTimeout(()=>onboard(false),350); }catch(_){}
+/* v1.17 auto-capture: a phone automation opens ?pay=<notification or SMS text>. Nothing saves until you tap Save. */
+function capKey(t){ let h=0; for(const c of t.replace(/\s+/g," ").trim()) h=(h*31+c.charCodeAt(0))|0; return String(h); }
+function captureSheet(raw,fromUrl){
+  raw=String(raw||"").replace(/\s+/g," ").trim().slice(0,600); if(!raw) return;
+  S.capSeen=Array.isArray(S.capSeen)?S.capSeen:[]; const key=capKey(raw);
+  if(S.capSeen.includes(key)){ appDone(raw); toast("You already handled this payment.",[]); return; }
+  /* One SMS can fire the helper app several times, so several tabs open. Only the first shows the form. */
+  let lk={}; try{ lk=JSON.parse(localStorage.getItem("kaasu.capOpen")||"{}"); }catch(_){}
+  const nowT=Date.now(); Object.keys(lk).forEach(k=>{ if(nowT-lk[k]>180000) delete lk[k]; });
+  /* Only tabs opened by a helper app can pile up. In the Android app or from the list, always open. */
+  if(fromUrl&&!window.KaasuApp){
+    if(lk[key]){ toast("This payment is already open in another tab.",[]); try{ window.close(); }catch(_){} return; }
+    lk[key]=nowT; try{ localStorage.setItem("kaasu.capOpen",JSON.stringify(lk)); }catch(_){} }
+  if(/\botp\b|one time password|verification code|\bis your\b.*\bcode\b|do not share/i.test(raw)){ toast("Skipped an OTP message.",[]); return; }
+  if(/avl\.? ?bal|available bal|balance (?:is|in|as)|bal(?:ance)? enquiry|mini statement/i.test(raw)&&!/debited|credited|\bsent\b|\bpaid\b|\bspent\b|withdrawn|deposited|received/i.test(raw)){ toast("Balance update, not a spend. Skipped.",[]); return; }
+  if(/upi ?lite.*(?:top[- ]?up|added|load|refill)|(?:top[- ]?up|added|load|refill).*upi ?lite/i.test(raw)){ liteSheet(raw); return; }
+  if(/top[- ]?up|added to (?:your )?(?:\w+ ){0,2}(?:wallet|balance)|self transfer|to self\b|own account/i.test(raw)){ toast("Wallet top-up or self transfer, not a spend. Skipped.",[]); return; }
+  window._alertParse=true; const p=BoloParse.parse(raw); window._alertParse=false;
+  /* Alerts without ₹ / Rs / INR: the number is often an account tail ("HDFC Bank - 8805"). Ask instead of guessing. */
+  const noCur=!/(₹|\brs\.?|\binr|\busd|\$|\beur|€|\bgbp|£|\baed|\bsgd|\bcad|\baud|\bjpy|¥|\bchf|\bthb|\bmyr|\bsar|\bqar|\bhkd|\bnzd|\bcny)\s?[0-9]/i.test(raw); if(noCur) p.amount=0;
+  /* No amount and no payment words ("HDFC Bank Image", a chat, a promo): not a payment, close quietly. */
+  if(noCur&&!/debited|credited|\bsent\b|\bpaid\b|\bspent\b|payment|\btxn\b|transaction|purchase|withdrawn|deposited|received|transferred|\bupi\b/i.test(raw)){ toast("Not a payment alert. Skipped.",[]); return; }
+  if(!(p.amount>0)&&!noCur){ toast("No amount in that alert, so nothing to log.",[]); return; }
+  if(!p.merchant){ const m=raw.match(/\bto\s+([A-Za-z][A-Za-z .&']{1,30}?)(?:\s+(?:on|ref|via|from|using|upi)\b|\s*[(,!]|\.?\s*$)/i); if(m&&!/^(vpa|a\/?c|your|ac)\b/i.test(m[1])) p.merchant=m[1].trim().toLowerCase().replace(/(^|\s)[a-z]/g,c=>c.toUpperCase()); }
+  let mode=p.mode; if(/\b(apay|amazon pay|paytm|phonepe|mobikwik|freecharge)\s+(wallet\s+)?balance\b|\bwallet balance\b|\bfrom (your )?(\w+ )?wallet\b/i.test(raw)){ mode="Wallet";
+    /* The wallet SMS names no payee ("Your Apay Wallet balance is debited for INR 11.00"), so name the wallet. */
+    const wn=raw.match(/\b(apay|amazon pay|paytm|phonepe|mobikwik|freecharge)\s+wallet\b/i);
+    /* "Paid ₹50 to Ramesh from Paytm Wallet": the payee is Ramesh, not "Ramesh Wallet". */
+    if(wn&&p.merchant) p.merchant=p.merchant.replace(/\s+wallet$/i,"")||null;
+    if(wn&&(!p.merchant||/^apay$/i.test(p.merchant))) p.merchant=(/^(apay|amazon pay)$/i.test(wn[1])?"Amazon Pay":/^phonepe$/i.test(wn[1])?"PhonePe":wn[1][0].toUpperCase()+wn[1].slice(1).toLowerCase())+" wallet"; }
+  else if(!mode||mode==="Not said"||mode==="Online") mode=/credit card|debit card|\bcard\b/i.test(raw)?"Card":/upi|vpa|paid|sent|debited|a\/c|paytm|phonepe|gpay|google pay|amazon pay|bhim|cred/i.test(raw)?"UPI":"Not said";
+  const inc=p.type==="income";
+  /* v1.21: same amount went out and came in within 15 minutes = money moved between your own accounts. */
+  const xfer=S.tx.find(t=>!t.sample&&t.source==="auto"&&t.amount===p.amount&&t.type!==(inc?"income":"expense")&&Math.abs(new Date(t.date)-Date.now())<15*6e4);
+  /* v1.25: the Android app already paired this with money moving between your own accounts. */
+  let px=appPending().find(o=>o.xfer&&(capKey(o.text||"")===key||capKey(o.pair||"")===key||(Math.abs((+o.amt)-p.amount)<0.01&&Date.now()-o.at<15*6e4)));
+  /* v1.28: "To Amazon Pay" in a bank SMS can be a purchase or a wallet top-up. The SMS looks the same, so ask. */
+  const wm=inc?null:raw.match(/\bto\s+(amazon pay|paytm wallet|phonepe wallet|mobikwik|freecharge)\b/i);
+  const wal=wm?wm[1].replace(/\b\w/g,c=>c.toUpperCase()):null;
+  if(wal&&px) px=null;
+  /* This message is its own item in the list (a normal payment), so a transfer of the same amount is not it. */
+  const mine=appPending().find(o=>capKey(o.text||"")===key); if(mine&&!mine.xfer) px=null;
+  const dup=xfer?null:S.tx.find(t=>!t.sample&&t.amount===p.amount&&Math.abs(new Date(t.date)-Date.now())<30*6e4);
+  const sc=sheet(`<h3>${inc?"Money in. Log it?":"New payment. Log it?"}</h3>
+    <div class="capraw">${esc(raw)}</div>
+    ${dup?`<div class="capdup">You logged <b>${inr(dup.amount)}</b> for ${esc(dup.merchant||dup.category)} at ${new Date(dup.date).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}. The app alert and the bank SMS often come for the same payment.</div>`:""}
+    ${xfer?`<div class="capdup"><b>${inr(xfer.amount)}</b> ${xfer.type==="income"?"came in":"went out"} at ${new Date(xfer.date).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}, and this one ${inc?"came in":"went out"}. If both accounts are yours, it is a transfer, not a spend or income.</div>`:""}
+    ${noCur?`<div style="font-size:13.5px;color:var(--muted)">This alert has no amount. Type it, or skip.</div>`:""}
+    ${wal?`<div class="capdup">A payment to <b>${esc(wal)}</b> is either a purchase, or money added to your ${esc(wal)} balance. Money added counts as spent now. Anything you later log as paid from the balance moves out of it, so nothing counts twice.</div>
+    <div class="row"><button class="btn line" id="c-buy">A purchase</button><button class="btn line" id="c-load">Added to balance</button></div>`:""}
+    ${p.cur&&!S.fxConvert?`<div style="font-size:13.5px;color:var(--muted)">Paid in <b>${esc(p.cur)}</b>. Saved in ${esc(p.cur)}, with its own totals.</div>`:""}
+    ${p.cur&&S.fxConvert?`<div class="capdup">Paid in <b>${esc(p.cur)}</b>. Saycost saves ${fxShow(p.cur,p.amount)} and counts it in ₹ at your rate.</div>
+    <label class="field"><span>₹ for 1 ${esc(p.cur)}</span><input id="c-fx" inputmode="decimal" value="${fxRate(p.cur)||""}" placeholder="Checking today's rate…"></label>`:""}
+    <div class="grid2"><label class="field"><span>Amount${p.cur?` (${esc(p.cur)})`:""}</span><input id="c-amt" inputmode="decimal" value="${p.amount||""}" placeholder="Amount" style="font-size:20px;font-weight:800"></label>
+    <label class="field"><span>Note</span><input id="c-mer" value="${esc(p.merchant||"")}" placeholder="Shop, person or anything"></label></div>
+    <div class="grid2"><label class="field"><span>Category</span><select id="c-cat">${allCats().map(c=>`<option${c===p.category?" selected":""}>${esc(c)}</option>`).join("")}<option value="__new">＋ New category…</option></select></label>
+    <label class="field"><span>Paid by</span><select id="c-mode">${MODES.map(c=>`<option${c===mode?" selected":""}>${c}</option>`).join("")}</select></label></div>
+    ${px&&!xfer?`<div class="capdup">${px.pair?"Saycost matched this with money moving between your own accounts.":"This money went to your own name: another account of yours, or your wallet (Amazon Pay, Paytm). Either way it is not spending."}</div><button class="btn acc" id="c-px">${px.pair?"Transfer, not a spend":"My account or wallet, not a spend"}</button>${px.pair||inc?"":`<button class="btn line" id="c-pxw">Save as a wallet top-up</button>`}`:""}
+    ${xfer?`<button class="btn acc" id="c-xfer">Transfer between my accounts</button>`:""}
+    <button class="btn ${xfer||px?"line":"acc"}" id="c-save">${dup||xfer?"Save anyway":"Save"}</button>
+    <button class="btn line" id="c-skip">${dup?"Skip, already logged":"Not a spend, skip"}</button>`);
+  const seen=()=>{ S.capSeen=[key].concat(S.capSeen).slice(0,80); appDone(raw); };
+  if(p.cur&&S.fxConvert&&!fxRate(p.cur)) fxFetch(p.cur).then(r=>{ const i=$("#c-fx",sc); if(!i||i.value) return; if(r) i.value=r; else i.placeholder="Type the rate, like 88.5"; });
+  if(wal){ $("#c-buy",sc).onclick=()=>{ $("#c-cat",sc).value="Shopping"; const m=$("#c-mer",sc); if(!m.value) m.value=wal.replace(/ pay$/i,""); $("#c-buy",sc).classList.add("acc"); };
+    $("#c-load",sc).onclick=()=>{ const a=parseFloat(($("#c-amt",sc).value||"").replace(/[^0-9.]/g,""))||p.amount;
+      const t=topupEntry(a,daysAgo(p.date)>0?p.date:null,wal+" balance",raw);
+      seen(); save(); sc.remove(); kaasuPending(); S.period="day"; OFF=0; render(); topupToast(t); }; }
+  if(px&&!xfer&&$("#c-pxw",sc)) $("#c-pxw",sc).onclick=()=>{ const a=parseFloat(($("#c-amt",sc).value||"").replace(/[^0-9.]/g,""))||p.amount;
+      const t=topupEntry(a,daysAgo(p.date)>0?p.date:null,"Wallet top-up",raw);
+      try{KaasuApp.skip(px.id);}catch(_){} seen(); save(); sc.remove(); kaasuPending(); render(); topupToast(t); };
+  if(px&&!xfer) $("#c-px",sc).onclick=()=>{ try{KaasuApp.skip(px.id);}catch(_){} seen(); stat("xfer"); save(); sc.remove(); kaasuPending(); toast("Marked as a transfer.",[]); };
+  if(xfer) $("#c-xfer",sc).onclick=()=>{ trashIt([xfer]); seen(); stat("xfer"); save(); sc.remove(); render();
+    toast(`Marked as a transfer. Neither counts as spend or income.`,[["Undo",()=>{restore([xfer.id]);}]]); };
+  $("#c-save",sc).onclick=()=>{ const a=parseFloat(($("#c-amt",sc).value||"").replace(/[^0-9.]/g,"")); if(!(a>0)) return;
+    const t={id:uid(),date:daysAgo(p.date)>0?p.date:new Date().toISOString(),amount:a,type:inc?"income":"expense",category:$("#c-cat",sc).value,merchant:$("#c-mer",sc).value.trim()||null,mode:$("#c-mode",sc).value,note:raw.slice(0,160),source:"auto"};
+    if(/\blite\b/i.test(raw)) t.lite=true;
+    if(p.cur){ t.cur=p.cur; const r=parseFloat(($("#c-fx",sc)?.value||"").replace(/[^0-9.]/g,"")); if(r>0) setRate(p.cur,r); }
+    S.tx.push(t); seen(); stat("auto"); save(); sc.remove(); S.period="day"; OFF=0; render();
+    toast(`<b>${inc?"+":""}${money(t)}</b> · ${esc(t.category)}${t.merchant?` · ${esc(t.merchant)}`:""} · ${esc(t.mode)}`,[["Undo",()=>{S.tx=S.tx.filter(x=>x.id!==t.id);save();render();}],["Edit",()=>editSheet(t)]]); };
+  $("#c-skip",sc).onclick=()=>{ seen(); stat("autoSkip"); save(); sc.remove(); toast("Skipped.",[]); };
+}
+/* v1.22: UPI Lite sends no SMS per payment, only when it refills. With auto top-up, a refill is about what you
+   spent from Lite since the last refill. Saycost subtracts the Lite spends you logged and asks about the rest. */
+function liteSheet(raw){
+  const key=capKey(raw), m=raw.match(/\[kaasu-lite since=(\d+)\]/), amtM=raw.match(/(?:₹|\brs\.?|\binr)\s?([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+  const R=amtM?parseFloat(amtM[1].replace(/,/g,"")):0; const seen=()=>{ S.capSeen=[key].concat(S.capSeen||[]).slice(0,80); appDone(raw); save(); };
+  let since=m?+m[1]:S.liteAt; if(!m) S.liteAt=Date.now();
+  if(!(R>0)){ seen(); toast("UPI Lite update, no amount. Skipped.",[]); return; }
+  /* v1.40: the refill itself counts as spent. Lite spends you name move out of it. */
+  { const t=topupEntry(R,null,"UPI Lite",raw); seen(); save(); S.period="day"; OFF=0; render(); topupToast(t); return; }
+  const logged=S.tx.filter(t=>!t.sample&&t.type==="expense"&&(t.lite||/\blite\b/i.test(t.note||""))&&new Date(t.date)>=since).reduce((a,t)=>a+t.amount,0);
+  const left=Math.round((R-logged)*100)/100, from=new Date(since).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  if(left<=1){ seen(); toast(`UPI Lite refilled ${inr(R)}. All your Lite spends since ${from} are logged ✓`,[]); return; }
+  const sc=sheet(`<h3>UPI Lite: ${inr(left)} not logged</h3>
+    <div style="font-size:14.5px;line-height:1.5;color:var(--muted)">Lite refilled <b>${inr(R)}</b>. Since ${from} you logged <b>${inr(logged)}</b> from Lite. The rest went on Lite payments that sent no SMS.</div>
+    <div class="grid2"><label class="field"><span>Amount</span><input id="l-amt" inputmode="decimal" value="${left}" style="font-size:20px;font-weight:800"></label>
+    <label class="field"><span>Category</span><select id="l-cat">${allCats().map(c=>`<option${c==="Other"?" selected":""}>${esc(c)}</option>`).join("")}<option value="__new">＋ New category…</option></select></label></div>
+    <button class="btn acc" id="l-save">Log as one entry</button>
+    <button class="btn line" id="l-voice">Say what they were</button>
+    <button class="btn line" id="l-skip">Skip, I added this money myself</button>
+    <div style="font-size:12.5px;color:var(--muted)">Spends saved by voice count as Lite when you say “lite”, like “120 coffee upi lite”.</div>`);
+  $("#l-save",sc).onclick=()=>{ const a=parseFloat(($("#l-amt",sc).value||"").replace(/[^0-9.]/g,"")); if(!(a>0)) return;
+    const t={id:uid(),date:new Date().toISOString(),amount:a,type:"expense",category:$("#l-cat",sc).value,merchant:"UPI Lite spends",mode:"UPI",note:`UPI Lite spends since ${from}, not logged one by one`,source:"auto",lite:true};
+    S.tx.push(t); seen(); stat("auto"); stat("lite"); save(); sc.remove(); S.period="day"; OFF=0; render();
+    toast(`<b>${inr(a)}</b> · UPI Lite spends`,[["Undo",()=>{S.tx=S.tx.filter(x=>x.id!==t.id);save();render();}],["Edit",()=>editSheet(t)]]); };
+  $("#l-voice",sc).onclick=()=>{ seen(); sc.remove(); toast(`Say each Lite spend with “lite”. ${inr(left)} to cover.`,[]); try{ listen(); }catch(_){} };
+  $("#l-skip",sc).onclick=()=>{ seen(); stat("autoSkip"); save(); sc.remove(); toast("Skipped.",[]); };
+}
+/* ---------- v1.21: Saycost for Android helpers (window.KaasuApp exists only inside the app) ---------- */
+function appDone(raw){ try{ if(window.KaasuApp){ KaasuApp.done(raw); setTimeout(kaasuPending,50); } }catch(_){} }
+function appPending(){ try{ return JSON.parse(window.KaasuApp?KaasuApp.pending():"[]")||[]; }catch(_){ return []; } }
+/* v1.35: cards above Today. In the page flow, so toasts at the bottom never cover them. */
+const WALLETS=[["Paytm wallet",/paytm/i],["Amazon Pay wallet",/amazon|apay/i],["PhonePe wallet",/phonepe/i]];
+function nudges(){ const box=document.getElementById("nudges"); if(!box) return; let h="";
+  const L=window.KaasuApp?appPending():[]; if(L.length<(S.pendSeen||0)) S.pendSeen=L.length;
+  /* Payments to log: shown until you close it; comes back when a new one arrives. */
+  if(L.length && L.length>(S.pendSeen||0)) h+=`<div class="nudge" role="status"><span class="ni">${L.length>9?"9+":L.length}</span>
+    <span><b>${L.length===1?"1 payment":L.length+" payments"} to log</b><span class="s">From your bank SMS and payment apps.</span></span>
+    <span class="na"><button class="btn acc" id="nRev">Review</button><button class="nx" id="nPx" aria-label="Later">×</button></span></div>`;
+  /* Wallet check: weekly, once you pay from a wallet. */
+  const W=S.wallets||{}, now=Date.now(), usesWallet=S.tx.some(t=>!t.sample&&t.mode==="Wallet");
+  const due=Object.keys(W).length? Math.min(...Object.values(W).map(w=>w.at))<now-7*864e5 : usesWallet&&!S.walletNo;
+  if(false && due && !(S.walletSnooze>now)) h+=`<div class="nudge"><span class="ni">₹</span>
+    <span><b>Wallet check</b><span class="s">Paytm and some wallet payments send no SMS. Type your balance, Saycost finds what is missing.</span></span>
+    <span class="na"><button class="btn acc" id="nWal">Check</button><button class="nx" id="nWx" aria-label="Later">×</button></span></div>`;
+  box.innerHTML=h;
+  const r=$("#nRev",box); if(r) r.onclick=()=>{ S.pendSeen=0; save(); reviewSheet(); };
+  const x=$("#nPx",box); if(x) x.onclick=()=>{ S.pendSeen=L.length; const first=!S.pendHint; S.pendHint=1; save(); nudges();
+    const b=document.getElementById("kpend"); if(b){ b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
+    if(first) toast("They wait under the 🔔 at the top. You get one reminder in the evening.",[]); };
+  const w=$("#nWal",box); if(w) w.onclick=walletSheet;
+  const wx=$("#nWx",box); if(wx) wx.onclick=()=>{ S.walletSnooze=now+7*864e5; save(); nudges(); }; }
+function walletSheet(){ const W=S.wallets||{}; const names=WALLETS.map(w=>w[0]).concat(Object.keys(W).filter(k=>!WALLETS.some(w=>w[0]===k)));
+  const sc=sheet(`<h3>Wallet check</h3><div style="font-size:14px;color:var(--muted);line-height:1.5">Open Paytm or Amazon, see the wallet balance, type it here. Saycost compares it with what you added and what you logged, and shows what is missing.</div>
+    ${names.map((n,i)=>`<label class="field"><span>${esc(n)}${W[n]?` · last ${inr(W[n].bal)} on ${new Date(W[n].at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}`:""}</span><input data-w="${i}" inputmode="decimal" placeholder="Balance now, like 640"></label>`).join("")}
+    <button class="btn acc" id="w-go">Check</button><button class="btn line" id="w-no">${Object.keys(W).length?"Close":"I don't use wallets"}</button>`);
+  $("#w-no",sc).onclick=()=>{ if(!Object.keys(W).length) S.walletNo=1; S.walletSnooze=Date.now()+7*864e5; save(); sc.remove(); nudges(); };
+  $("#w-go",sc).onclick=()=>{ const out=[];
+    sc.querySelectorAll("[data-w]").forEach(inp=>{ const v=(inp.value||"").replace(/[^0-9.]/g,""); if(v==="") return; out.push([names[+inp.dataset.w],parseFloat(v)]); });
+    if(!out.length) return; sc.remove(); S.walletSnooze=0; walletResults(out); }; }
+function walletGap(name,bal){ const W=(S.wallets=S.wallets||{}), prev=W[name], key=(WALLETS.find(w=>w[0]===name)||[0,new RegExp(name.split(" ")[0],"i")])[1];
+  if(!prev) return {first:true};
+  const since=prev.at, txt=t=>[t.merchant,t.note,t.category].join(" ");
+  const added=S.tx.filter(t=>!t.sample&&t.type==="transfer"&&+new Date(t.date)>since&&key.test(txt(t))).reduce((a,t)=>a+t.amount,0);
+  const spent=S.tx.filter(t=>!t.sample&&t.type==="expense"&&t.mode==="Wallet"&&t.source!=="wallet"&&+new Date(t.date)>since&&key.test(txt(t))).reduce((a,t)=>a+t.amount,0);
+  return {gap:Math.round((prev.bal+added-spent-bal)*100)/100, since}; }
+function walletResults(list){ const W=(S.wallets=S.wallets||{}); const msgs=[]; let todo=[];
+  list.forEach(([n,b])=>{ const g=walletGap(n,b); if(g.first) msgs.push(`${n}: saved ${inr(b)}`); else if(g.gap>1) todo.push([n,g.gap,g.since]); else if(g.gap<-1) msgs.push(`${n}: ${inr(-g.gap)} more than expected (a top-up or refund Saycost did not see)`); else msgs.push(`${n}: all logged ✓`);
+    W[n]={bal:b,at:Date.now()}; });
+  save(); nudges();
+  const next=()=>{ const it=todo.shift(); if(!it){ if(msgs.length) toast(esc(msgs.join(" · ")),[]); return; } const [n,gap,since]=it, from=new Date(since).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const sc=sheet(`<h3>${inr(gap)} from ${esc(n)} not logged</h3><div style="font-size:14.5px;color:var(--muted);line-height:1.5">Since ${from}, your ${esc(n)} went down by more than you logged. These payments sent no SMS.</div>
+      <div class="grid2"><label class="field"><span>Amount</span><input id="wg-a" inputmode="decimal" value="${gap}" style="font-size:20px;font-weight:800"></label>
+      <label class="field"><span>Category</span><select id="wg-c">${allCats().map(c=>`<option${c==="Other"?" selected":""}>${esc(c)}</option>`).join("")}</select></label></div>
+      <button class="btn acc" id="wg-s">Log as one entry</button><button class="btn line" id="wg-v">Say what it was</button><button class="btn line" id="wg-x">Skip</button>`);
+    $("#wg-s",sc).onclick=()=>{ const a=parseFloat(($("#wg-a",sc).value||"").replace(/[^0-9.]/g,"")); if(!(a>0)) return;
+      S.tx.push({id:uid(),date:new Date().toISOString(),amount:a,type:"expense",category:$("#wg-c",sc).value,merchant:n,mode:"Wallet",note:`Wallet check: not logged since ${from}`,source:"wallet"});
+      stat("walletCheck"); save(); sc.remove(); S.period="day"; OFF=0; render(); toast(`<b>${inr(a)}</b> · ${esc(n)} · Wallet`,[]); setTimeout(next,600); };
+    $("#wg-v",sc).onclick=()=>{ sc.remove(); toast(`Say each one with “${esc(n.split(" ")[0].toLowerCase())} wallet”. ${inr(gap)} to cover.`,[]); try{ listen(); }catch(_){} };
+    $("#wg-x",sc).onclick=()=>{ sc.remove(); next(); }; };
+  next(); }
+function kaasuPending(){ if(!window.KaasuApp) return; const L=appPending(), b=document.getElementById("kpend"); if(!b) return;
+  /* The to-log count sits in the header like an inbox badge, so toasts at the bottom never cover it. */
+  b.hidden=!L.length; b.onclick=reviewSheet; b.querySelector(".badge").textContent=L.length>9?"9+":String(L.length);
+  b.setAttribute("aria-label",`${L.length} payment${L.length===1?"":"s"} to log`); nudges(); }
+window.kaasuPending=kaasuPending;
+function reviewSheet(){ const L=appPending().sort((a,b)=>b.at-a.at); S.pendSeen=L.length; save();
+  const when=ms=>new Date(ms).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+  const sc=sheet(`<h3>Payments to log</h3><div style="color:var(--muted);font-size:14px">Saycost caught these from your bank SMS and payment apps. Log each one or skip it.</div>
+    ${L.length?`<div style="display:grid;gap:8px">${L.map(o=>`<div class="pend"><span><b>${esc(o.title)}</b>${when(o.at)}</span>
+      <button class="btn line" data-s="${o.id}">${o.xfer?"Not a spend":"Skip"}</button><button class="btn acc" data-l="${o.id}">Log</button></div>`).join("")}</div>
+      <button class="btn line" id="r-all">Skip all</button>`:`<div class="card" style="text-align:center;color:var(--muted)">All caught up.</div>`}
+    <button class="btn line" id="r-x">Close</button>`);
+  sc.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ const o=L.find(x=>String(x.id)===b.dataset.l); sc.remove(); captureSheet(o.text); });
+  sc.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ try{KaasuApp.skip(+b.dataset.s);}catch(_){} stat("autoSkip"); save(); sc.remove(); kaasuPending(); reviewSheet(); });
+  if($("#r-all",sc)) $("#r-all",sc).onclick=()=>{ L.forEach(o=>{try{KaasuApp.skip(o.id);}catch(_){}}); sc.remove(); kaasuPending(); toast("All skipped.",[]); };
+  $("#r-x",sc).onclick=()=>sc.remove(); }
+function appAutoSheet(){ const n=appPending().length;
+  const sc=sheet(`<h3>Saycost logs payments for you</h3>
+    <div style="font-size:14.5px;line-height:1.5;color:var(--muted)">When a bank SMS or payment alert arrives, you get a notification: “₹538 · Amazon Pay”. Tap Log it, check, Save. Swipe it away and it waits here under Payments to log. One reminder comes around 8:30 pm if any are waiting.</div>
+    <div style="font-size:13px;line-height:1.5;color:var(--muted)">Same amount out of one account and into another within 10 minutes? Saycost asks once: “moved between your accounts?”<br>UPI Lite payments send no SMS and Paytm shows no alert, so Saycost cannot see them one by one. When Lite refills, Saycost shows the Lite spends you did not log. Or say them: “120 coffee upi lite”.<br>Nothing leaves your phone.</div>
+    <button class="btn acc" id="a-rev">Payments to log${n?` (${n})`:""}</button>
+    <button class="btn line" id="a-set">Permissions and setup</button>
+    <button class="btn line" id="a-try">Try it with a sample alert</button>
+    <button class="btn line" id="a-x">Close</button>`);
+  $("#a-rev",sc).onclick=()=>{sc.remove();reviewSheet();};
+  $("#a-set",sc).onclick=()=>{sc.remove();try{KaasuApp.setup();}catch(_){}};
+  $("#a-try",sc).onclick=()=>{ sc.remove(); captureSheet("You paid ₹250.00 to Ravi Kumar via Google Pay. UPI Ref 6291 · sample "+Date.now()); };
+  $("#a-x",sc).onclick=()=>sc.remove(); }
+/* Moving entries: Chrome copies them, the app pastes them. Nothing goes through a server. */
+function movePayload(){ return "KAASU-MOVE:"+JSON.stringify({v:1,at:Date.now(),tx:S.tx.filter(t=>!t.sample),trash:S.trash||[],capSeen:S.capSeen||[],cats:S.cats||[],pend:appPending()}); }
+/* v1.44: WebView cannot download a file by itself, so the Android app saves it through its own file picker. */
+function saveAs(name,mime,text){ if(window.KaasuApp&&KaasuApp.save){ KaasuApp.save(name,mime,text); return; }
+  if(window.KaasuApp){ toast("Update the Android app to save files.",[]); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:mime})); a.download=name; a.click(); }
+function backupNow(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); saveAs(`saycost-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.txt`,"text/plain",movePayload()); }
+window.toast=toast;
+window.kaasuRestore=t=>{ const n=moveIn(t); if(n<0){ toast("That file is not a Saycost backup.",[]); return; } document.querySelectorAll(".scrim").forEach(x=>x.remove()); toast(movedMsg(n),[]); };
+const movedMsg=n=>{ const w=moveIn.pend||0; return n||w?`${n} ${n===1?"entry":"entries"} brought in${w?`, and ${w} back on the to log list`:""}.`:"Everything in it is already here."; };
+function moveOutSheet(){ const n=S.tx.filter(t=>!t.sample).length, data=movePayload();
+  const sc=sheet(`<h3>Move entries to the Android app</h3>
+    <div style="font-size:14.5px;line-height:1.5;color:var(--muted)">Your ${n} entries live in this browser only. To bring them into the Saycost app on this phone:</div>
+    <ol class="steps"><li>Tap <b>Copy my entries</b>.</li><li>Open the Saycost app → Menu → <b>Bring entries in</b> → <b>Bring them in</b>.</li></ol>
+    <div style="font-size:13px;color:var(--muted)">Your entries here stay as they are. Nothing is sent anywhere.</div>
+    <button class="btn acc" id="o-copy">Copy my entries</button>
+    <button class="btn line" id="o-file">Save as a backup file</button>
+    <button class="btn line" id="o-x">Close</button>`);
+  $("#o-copy",sc).onclick=async()=>{ try{ await navigator.clipboard.writeText(data); toast(`${n} entries copied. Now open the Saycost app.`,[]); }catch(_){ const t=document.createElement("textarea"); t.value=data; document.body.appendChild(t); t.select(); try{document.execCommand("copy"); toast(`${n} entries copied. Now open the Saycost app.`,[]);}catch(e){ toast("Copy failed. Use Save as a backup file.",[]);} t.remove(); } };
+  $("#o-file",sc).onclick=()=>{ saveAs("saycost-backup.txt","text/plain",data); };
+  $("#o-x",sc).onclick=()=>sc.remove(); }
+function moveIn(text){ const m=String(text||"").trim().match(/KAASU-MOVE:([\s\S]+)$/); if(!m) return -1;
+  let d; try{ d=JSON.parse(m[1]); }catch(_){ return -1; } if(!d||!Array.isArray(d.tx)) return -1;
+  const have=new Set(S.tx.map(t=>t.id)), sig=t=>`${t.date}|${t.amount}|${t.type}|${t.category}`, sigs=new Set(S.tx.map(sig)); let added=0;
+  d.tx.forEach(t=>{ if(!t||!(t.amount>0)||have.has(t.id)||sigs.has(sig(t))) return; S.tx.push(t); have.add(t.id); sigs.add(sig(t)); added++; });
+  const th=new Set((S.trash||[]).map(t=>t.id)); (d.trash||[]).forEach(t=>{ if(t&&!th.has(t.id)&&!have.has(t.id)) S.trash.push(t); });
+  S.capSeen=Array.from(new Set((S.capSeen||[]).concat(d.capSeen||[]))).slice(0,200); (d.cats||[]).forEach(c=>{ if(typeof c==="string"&&c&&!(S.cats||[]).includes(c)&&!BoloParse.CATEGORIES.includes(c)) S.cats=(S.cats||[]).concat(c); });
+  moveIn.pend=0; if(Array.isArray(d.pend)&&d.pend.length&&window.KaasuApp&&KaasuApp.restorePending){ const seen=new Set(S.capSeen||[]); try{ moveIn.pend=KaasuApp.restorePending(JSON.stringify(d.pend.filter(o=>o&&o.text&&!seen.has(capKey(o.text))))); }catch(_){} kaasuPending(); }
+  save(); render(); return added; }
+function moveInSheet(){ let clip=""; try{ clip=window.KaasuApp?KaasuApp.clip():""; }catch(_){}
+  const ok=/^\s*KAASU-MOVE:/.test(clip);
+  const sc=sheet(`<h3>Bring entries in</h3>
+    <ol class="steps"><li><b>From Chrome:</b> open ghanesh.com/spend → Menu → <b>Move entries to the Android app</b> → <b>Copy my entries</b>. Come back and tap <b>Bring them in</b>.</li><li><b>From a backup:</b> tap <b>Choose a backup file</b>.</li></ol>
+    <div style="font-size:13.5px;color:var(--muted)">${ok?"✓ Your entries are copied and ready.":"Nothing copied yet. You can also paste a backup file's text below."}</div>
+    <textarea id="i-txt" rows="3" style="width:100%;border-radius:12px;border:1px solid var(--line,#ddd);padding:10px;font:13px/1.4 inherit" placeholder="Paste here">${ok?"":""}</textarea>
+    <button class="btn acc" id="i-go">Bring them in</button>
+    ${window.KaasuApp&&KaasuApp.open?`<button class="btn line" id="i-file">Choose a backup file</button>`:""}
+    <button class="btn line" id="i-x">Close</button>`);
+  $("#i-go",sc).onclick=()=>{ let t=$("#i-txt",sc).value.trim(); if(!t){ try{ t=window.KaasuApp?KaasuApp.clip():""; }catch(_){} }
+    const n=moveIn(t); if(n<0){ toast("Nothing to bring in. Copy your entries or choose a backup file.",[]); return; }
+    sc.remove(); toast(movedMsg(n),[]); };
+  if($("#i-file",sc)) $("#i-file",sc).onclick=()=>{ sc.remove(); KaasuApp.open(); };
+  $("#i-x",sc).onclick=()=>sc.remove(); }
+function autoSheet(){
+  if(window.KaasuApp){ appAutoSheet(); return; }
+  const url=location.origin+location.pathname.replace(/index\.html$/,"")+"?pay="; /* the site you're on, so a test copy gets its own link */
+  const sc=sheet(`<h3>Log payments without opening Saycost</h3>
+    ${/Android/i.test(navigator.userAgent)?`<div class="capdup"><b>Easier: the Saycost Android app.</b> It reads bank SMS by itself, so you skip all the steps below. <a href="saycost.apk" style="color:inherit;font-weight:800">Download Saycost for Android</a>. Then Menu → Move entries to the Android app.</div>`:""}
+    <div style="font-size:14.5px;line-height:1.5;color:var(--muted)">After every payment, Saycost pops up with the amount filled in. You check it and tap Save. It needs a free Android app called MacroDroid to pass payment alerts to Saycost.</div>
+    <ol class="steps">
+      <li>Install <b>MacroDroid</b> from the Play Store. Allow <b>Notification access</b> when it asks.</li>
+      <li>Add a macro. Trigger: <b>Notification → Notification received</b>. Pick GPay, PhonePe, Paytm, Amazon, CRED, your bank and card apps, and Messages. Text content: Contains, tick <b>Enable regular expression matching</b>, and paste <code>(?is).*(₹|rs\\.? ?[0-9]|inr ?[0-9]).*</code> Banks write the amount as ₹, Rs or INR.</li>
+      <li>Add an action: search for <b>Open website</b>. In the URL box, paste your link (tap <b>Copy your link</b> below):<br><code>${url}</code><br>Then tap the <b>…</b> button and pick the <b>notification title</b>, type a space, tap <b>…</b> again and pick the <b>notification text</b>. Many apps put the amount in the title. The URL ends like <code>?pay={notification_title} {notification}</code>. Keep “URL encode parameters” on. Save the macro.</li>
+      <li>Install Saycost on your home screen (↓ at the top), so the link opens the app.</li>
+      <li>Pay ₹1 to yourself or a friend. Saycost opens with “New payment. Log it?”</li>
+    </ol>
+    <div style="font-size:13px;line-height:1.5;color:var(--muted)">iPhone: Shortcuts → Automation → Message → contains “debited” → Open URL with the same link plus the message.<br>UPI Lite payments often send no SMS or alert, so log those by voice.<br>Nothing leaves your phone. Saycost skips the same alert twice and warns you when the app alert and the bank SMS are for one payment.</div>
+    <button class="btn acc" id="a-try">Try it with a sample alert</button>
+    <button class="btn line" id="a-copy">Copy your link</button>
+    <button class="btn line" id="a-x">Close</button>`);
+  $("#a-try",sc).onclick=()=>{ sc.remove(); captureSheet("You paid ₹250.00 to Ravi Kumar via Google Pay. UPI Ref 6291 · sample "+Date.now()); };
+  $("#a-copy",sc).onclick=()=>{ try{ navigator.clipboard.writeText(url); toast("Link copied.",[]); }catch(_){ toast(url,[]); } };
+  $("#a-x",sc).onclick=()=>sc.remove();
+}
+/* deep links: home-screen shortcuts and share target */
+try{ const q=new URLSearchParams(location.search);
+  const shared=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join(" ");
+  const pm=location.search.match(/[?&]pay=([\s\S]*)$/); let pay=""; if(pm){ try{ pay=decodeURIComponent(pm[1].replace(/\+/g," ")); }catch(_){ pay=pm[1]; } }
+  if(pay){ stat("fromAuto"); save(); setTimeout(()=>captureSheet(pay,true),200); } else if(shared) typeSheet(shared,true); else if(q.has("type")) typeSheet(); else if(q.has("mic")||(q.get("source")==="pwa"&&S.micOnOpen!==false&&localStorage.getItem("kaasu.onboarded"))) setTimeout(()=>listen(true),300);
+  if(q.has("review")) setTimeout(reviewSheet,250);
+  if(pay||shared||q.has("type")||q.has("mic")||q.has("source")||q.has("review")) history.replaceState(null,"",location.pathname);
+}catch(_){}
+setTimeout(kaasuPending,400); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) kaasuPending(); });
+</script>
+
+</body>
+</html>
