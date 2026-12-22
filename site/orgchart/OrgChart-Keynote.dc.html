@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Org Chart · Ghanesh RS</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="../present-sync.js?v=31oct"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" fill="#14120e"></rect>
+      <rect x="60" y="60" width="80" height="80" rx="16" fill="#33488f"></rect>
+      <text x="100" y="112" font-family="sans-serif" font-size="34" font-weight="700" fill="#faf8f4" text-anchor="middle">G</text>
+    </svg>
+  </template>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #14120e; }
+  </style>
+</helmet>
+
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+  <!-- 1. INTRO -->
+  <section data-label="Intro" data-speaker-notes="Hi, I&#x27;m Ghanesh. Product designer, 10+ years in enterprise SaaS.&#10;Today I&#x27;ll talk about one project from Eightfold AI: the Org Chart in Career Hub.&#10;I&#x27;ll focus less on visuals and more on the decisions behind them." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; background:#faf8f4; color:#1a1712;">
+    
+  <div style="flex:1; display:flex; alignItems:center;">
+      
+      <div style="flex: 1; display: flex; flexdirection: column; justifycontent: center; padding: 100px 70px 100px 120px; gap: 56px; flex-direction: column; width: 865px; height: 445px; padding-left: 220px; color: #000000">
+        <div style="display:flex; flexDirection:column; gap:20px;">
+          <div style="fontSize:68px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.1;">Ghanesh RS</div>
+          <div style="fontsize: 26px; fontweight: 500; color: #544f43; font-size: 24px; width: 861px">Product Designer &nbsp;·&nbsp; AI &nbsp;·&nbsp; Enterprise SaaS &nbsp;·&nbsp; 10+ Years Experience</div>
+        </div>
+        
+        <div style="display:flex; flexDirection:column; gap:20px;">
+          <div style="fontSize:24px; fontWeight:600; letterSpacing:0.12em; textTransform:uppercase; color:#a8a294;">Experience</div><div style="display:grid; gridTemplateColumns:repeat(2, minmax(240px,280px)); columnGap:80px; rowGap:40px;">
+            <div style="display:flex; flexDirection:column; gap:6px;">
+              <div style="fontSize:25px; fontWeight:700; color:#1a1712;">Jisr</div>
+              <div style="fontsize: 24px; fontweight: 500; color: #767676; font-size: 24px">HR &amp; Spend Management</div>
+            </div>
+            <div style="display:flex; flexDirection:column; gap:6px;">
+              <div style="fontSize:25px; fontWeight:700; color:#1a1712;">Eightfold AI</div>
+              <div style="fontsize: 24px; fontweight: 500; color: #767676; font-size: 24px; width: 385px; height: 25px">AI Talent Intelligence Platform</div>
+            </div>
+            <div style="display:flex; flexDirection:column; gap:6px;">
+              <div style="fontSize:25px; fontWeight:700; color:#1a1712;">ThoughtSpot</div>
+              <div style="fontsize: 24px; fontweight: 500; color: #767676; font-size: 24px; width: 319px; height: 28px">Analytics &amp; Business Intelligence</div>
+            </div>
+            <div style="display:flex; flexDirection:column; gap:6px;">
+              <div style="fontSize:25px; fontWeight:700; color:#1a1712;">Freshworks</div>
+              <div style="fontsize: 24px; fontweight: 500; color: #767676; font-size: 24px">Project Management &amp; CRM</div>
+            </div>
+          </div>
+          
+        </div>
+      </div><img src="assets/keynote/ghanesh-portrait.jpg" alt="Ghanesh RS portrait" style="width: 456px; height: 456px; borderradius: 50%; objectfit: cover; boxshadow: 0 30px 70px rgba(20,17,12,0.2); border: 6px solid #fff; outline: 1px solid rgba(20,17,12,0.08); border-radius: 3000px; padding-top: 0px"><div style="flex: 0.5; display: flex; alignitems: center; justifycontent: center; padding-right: 110px; height: 360px; width: 286px">
+        
+      </div>
+    </div></section>
+
+  <!-- 2. TITLE -->
+  <section data-label="Title" data-speaker-notes="This was early 2023 at Eightfold AI.&#10;The question was simple: how do we get more employees to use Career Hub?&#10;We found the answer inside an old feature everyone ignored: the Org Chart.&#10;So this is a story about growing engagement by fixing something that already existed." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#14120e; color:#faf8f4;">
+    <div style="flex:1; display:flex; flexDirection:column; justifyContent:center; padding:100px 70px 100px 120px; gap:32px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Eightfold AI · Career Hub</div>
+      <div style="fontSize:60px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.08; maxWidth:820px;">How we grew Career Hub engagement by reimagining a forgotten feature</div>
+      <div style="fontSize:24px; color:#b3ada0; maxWidth:600px; lineHeight:1.5;">Ghanesh RS · Principal Product Designer</div>
+    </div><div style="flex:1.15; position:relative; display:flex; alignItems:center; justifyContent:center; padding:70px 90px 70px 40px; background:#1a1712;">
+      
+    <img src="assets/keynote/cover-mini-profile.png" alt="Org chart cover, mini profile in context" style="width: 1020px; height: 678px; objectfit: contain; borderradius: 14px; boxshadow: 0 40px 90px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1)"></div>
+    
+  </section>
+
+  <!-- 2b. SETTING EXPECTATIONS -->
+  <section data-label="Setting Expectations" data-speaker-notes="Three things first. What I show is what shipped, not a concept.&#10;Scale was real. Some customers had 10,000+ employees, and that shaped the design.&#10;And there is a roadmap. I&#x27;ll call out what shipped, what came next, and what I&#x27;d do later." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#faf8f4; color:#1a1712; gap:36px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Setting expectations</div>
+    <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Three things before I walk through the work</div>
+    <div style="display:flex; gap:24px; marginTop:8px;">
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.06em;">This was the MVP</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#3a352b;">Everything I show is what actually shipped, not a concept.</div>
+      </div>
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.06em;">Scale was a real constraint</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#3a352b;">10,000+ employee orgs shaped the design, genuinely, not as an excuse.</div>
+      </div>
+      <div style="flex:1; background:#1a1712; borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.06em;">There's a roadmap</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#e8e4da;">I'll flag shipped vs. fast-follow vs. long-term vision as we go.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MY ROLE -->
+  <section data-label="My Role" data-speaker-notes="I was the only product designer, from research to final specs.&#10;I worked with the PM and engineers in India, and three partners in the US: research, content and design system.&#10;Each team wanted something different. My job was to get everyone solving the same problem." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:110px 120px; background:#faf8f4; color:#1a1712; gap:40px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">My role</div>
+    <div style="fontSize:50px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.18; maxWidth:1300px;">Lead Product Designer, strategy through spec, end to end</div>
+    <div style="display:flex; gap:24px; marginTop:8px;">
+      <div style="flex:1.3; background:#fff; border:1px solid rgba(33,29,23,0.08); borderRadius:20px; padding:36px 40px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.06em;">Owned</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#3a352b;">Discovery research → interaction design → prototyping → validation → engineering handoff</div>
+      </div>
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.08); borderRadius:20px; padding:36px 40px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.06em;">Partnered with</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#3a352b;">PM, UX research, content design, engineering</div>
+      </div>
+      <div style="flex:1; background:#1a1712; borderRadius:20px; padding:36px 40px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.06em;">Systems reach</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#e8e4da;">Drove adoption with the Design Systems team so patterns could scale beyond this feature</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. UNDERSTANDING CAREER HUB -->
+  <section data-label="Understanding Career Hub" data-speaker-notes="Quick context. Eightfold is an AI platform for hiring and growing talent.&#10;Career Hub is the employee side: learning, internal jobs, mentors, career paths.&#10;It is a product we sold to large companies. We used it ourselves too.&#10;The Org Chart was one small part of it, with a lot more potential than it showed." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#faf8f4; color:#1a1712;">
+    <div style="flex:1; display:flex; flexDirection:column; justifyContent:center; padding:100px 60px 100px 120px; gap:28px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Understanding Career Hub</div>
+      <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:640px;">One destination for growth, learning, jobs, mentors, and people</div>
+      <div style="fontSize:24px; color:#544f43; lineHeight:1.5; maxWidth:600px;">Org Chart was one part of that ecosystem, but it had far more potential than it was delivering.</div>
+      <div style="display:flex; flexDirection:column; gap:10px; marginTop:12px;">
+        <div style="display:flex; alignItems:center; gap:14px;"><span style="width:40px; height:40px; borderRadius:99px; background:#33488f; color:#fff; fontSize:24px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">1</span><span style="fontSize:24px; color:#3a352b;">Learning &amp; skill goals</span></div>
+        <div style="display:flex; alignItems:center; gap:14px;"><span style="width:40px; height:40px; borderRadius:99px; background:#33488f; color:#fff; fontSize:24px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">2</span><span style="fontSize:24px; color:#3a352b;">Internal jobs</span></div>
+        <div style="display:flex; alignItems:center; gap:14px;"><span style="width:40px; height:40px; borderRadius:99px; background:#33488f; color:#fff; fontSize:24px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">3</span><span style="fontSize:24px; color:#3a352b;">Mentoring</span></div>
+        <div style="display:flex; alignItems:center; gap:14px;"><span style="width:40px; height:40px; borderRadius:99px; background:#33488f; color:#fff; fontSize:24px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">4</span><span style="fontSize:24px; color:#3a352b;">Career paths</span></div>
+        <div style="display:flex; alignItems:center; gap:14px;"><span style="width:40px; height:40px; borderRadius:99px; background:#b3452f; color:#fff; fontSize:24px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">5</span><span style="fontSize:24px; fontWeight:700; color:#1a1712;">Org Chart, today's focus</span></div>
+      </div>
+    </div><div style="flex:1.3; position:relative; background:#1a1712; overflow:hidden; display:flex; alignItems:center; justifyContent:center;">
+      <video src="assets/keynote/eightfold-homepage.mp4" autoPlay="true" muted="true" loop="true" playsInline="true" style="width: 998px; height: 1058px; objectfit: cover; opacity: 0.95"></video>
+    </div>
+    
+  </section>
+
+  <!-- 5. BUSINESS OPPORTUNITY -->
+  <section data-label="Business Opportunity" data-speaker-notes="Data showed people were not coming back to Career Hub. So we tried two bets, and I designed both in parallel.&#10;Bet one, build something new: Kudos, a way to thank and recognise colleagues. Happy, motivated people come back more.&#10;Bet two, fix something people already knew: the Org Chart. Kudos lost engineering time and did not ship, but its UI patterns went into our design system." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:70px 120px; background:#faf8f4; color:#1a1712; gap:26px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Business opportunity</div>
+    <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.15; maxWidth:1500px;">Two bets to grow engagement. I designed both, in parallel.</div>
+    <div style="display:flex; gap:24px; alignItems:stretch;">
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:32px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:22px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.08em;">Bet A · Build something new</div>
+        <div style="fontSize:34px; fontWeight:800; color:#1a1712;">Kudos</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.45;">Peer recognition inside Career Hub. Thank a colleague with a badge. Better morale and motivation bring people back.</div>
+        <div style="height:300px; borderRadius:12px; overflow:hidden; border:1px solid rgba(33,29,23,0.12); background:#eee;"><img src="assets/keynote/kudos-view-panel.png" alt="Kudos: the kudos received panel" style="width:100%; height:100%; object-fit:cover; object-position:50% 0%; display:block;"></div>
+        <div style="alignSelf:flex-start; fontSize:20px; fontWeight:700; padding:8px 14px; borderRadius:99px; background:#f1ede4; color:#5a5446;">Did not ship. Its UI patterns went into the design system.</div>
+      </div>
+      <div style="flex:1; background:#1a1712; border:2px solid #33488f; borderRadius:20px; padding:32px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:22px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.08em;">Bet B · Reimagine what exists</div>
+        <div style="fontSize:34px; fontWeight:800; color:#faf8f4;">Org Chart</div>
+        <div style="fontSize:24px; color:#c9c3b5; lineHeight:1.45;">People already knew it. Strong intent, poor experience. A faster path to engagement.</div>
+        <div style="height:300px; borderRadius:12px; overflow:hidden; border:1px solid rgba(33,29,23,0.12); background:#eee;"><img src="assets/keynote/final-mini-profile.png" alt="The redesigned Org Chart with the mini profile" style="width:100%; height:100%; object-fit:cover; object-position:0% 30%; display:block;"></div>
+        <div style="alignSelf:flex-start; fontSize:20px; fontWeight:700; padding:8px 14px; borderRadius:99px; background:#33488f; color:#fff;">Shipped. This is today's story.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REFRAMING THE OPPORTUNITY -->
+  <section data-label="Reframing the Opportunity" data-speaker-notes="Before designing anything, I got product, research and engineering to agree on one problem.&#10;People were not asking who reports to whom. They were asking who can help me, who is hiring, where do I fit.&#10;So the Org Chart could become the door to people, jobs and growth." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#1a1712; color:#faf8f4; gap:36px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">How we framed the opportunity</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.22; maxWidth:1400px;">Could Org Chart become the navigation layer that connects people, opportunity, and growth?</div>
+    <div style="display:flex; gap:1px; background:rgba(255,255,255,0.1); borderRadius:16px; overflow:hidden; marginTop:8px;">
+      <div style="background:#1a1712; padding:32px 34px; flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.08em;">Business</div>
+        <div style="fontSize:24px; lineHeight:1.6; color:#e8e4da;">Increase repeat visits<br>Improve discoverability<br>Increase profile use<br>Promote internal jobs</div>
+      </div>
+      <div style="background:#1a1712; padding:32px 34px; flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.08em;">Users</div>
+        <div style="fontSize:24px; lineHeight:1.6; color:#e8e4da;">Understand people<br>Find mentors<br>Discover opportunities<br>Navigate careers</div>
+      </div>
+      <div style="background:#1a1712; padding:32px 34px; flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.08em;">Product opportunity</div>
+        <div style="fontSize:24px; lineHeight:1.6; color:#e8e4da;">
+
+
+
+<span style="text-wrap-mode: initial;">Discover people</span><br><span style="text-wrap-mode: initial;">Connect opportunities</span><br><span style="text-wrap-mode: initial;">Drive engagement</span><br><span style="text-wrap-mode: initial;">Increase retention</span></div>
+      </div>
+    </div>
+    <div style="fontSize:24px; fontWeight:600; color:#faf8f4; marginTop:8px; maxWidth:1300px; lineHeight:1.5;">The opportunity wasn't redesigning an Org Chart, it was transforming an underutilized feature into an entry point for employee discovery.</div>
+  </section>
+
+  <section data-label="Why People Come Back" data-speaker-notes="The fair doubt: teams change once or twice a year. So why open this every week?&#10;Because structure is not the question. People are. Who is this new person, who can cover for someone, who is hiring.&#10;Those answers change every week. So every card had to lead somewhere: a profile, a mentor, an open role.&#10;We were also seeing it already. People opened the old chart even when it was hidden in a popup.&#10;One line if pushed: the chart is the way in, not the destination." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:70px 110px; background:#faf8f4; color:#1a1712; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Why would anyone come back?</div><div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1500px;">Teams rarely change. Questions about people come up every day.</div><div style="display:flex; gap:22px; marginTop:8px;"><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:14px;"><div style="fontSize:30px; fontWeight:800; color:#33488f;">New hire</div><div style="fontSize:26px; lineHeight:1.45;">Who is who?<br>Who do I ask for help?</div></div><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:14px;"><div style="fontSize:30px; fontWeight:800; color:#33488f;">Anyone</div><div style="fontSize:26px; lineHeight:1.45;">Someone new joined the team.<br>Who are they?</div></div><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:14px;"><div style="fontSize:30px; fontWeight:800; color:#33488f;">Manager</div><div style="fontSize:26px; lineHeight:1.45;">Someone is out.<br>Who can step in?</div></div><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:14px;"><div style="fontSize:30px; fontWeight:800; color:#33488f;">Ready for a move</div><div style="fontSize:26px; lineHeight:1.45;">Which teams are hiring?<br>Who runs them?</div></div></div><div style="fontSize:28px; fontWeight:600; lineHeight:1.5; maxWidth:1500px;">So every card leads somewhere: a profile, a mentor, an open role.</div>
+  </section>
+
+  <!-- 7. UNDERSTANDING THE EXISTING EXPERIENCE -->
+  <section data-label="Understanding the Existing Experience" data-speaker-notes="This is what we started with. It began as a hackathon project and never grew up.&#10;It was a small link buried in the profile. It opened a popup. Every click reloaded it with a spinner.&#10;No search, almost no context.&#10;We did not throw it away. Engineering kept the tree library. We changed everything around it." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#faf8f4; color:#1a1712; gap:36px;">
+    <div style="display:flex; flexDirection:column; gap:18px; maxWidth:1100px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#b3452f;">The existing experience</div>
+      <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2;">A hackathon project, buried three clicks deep</div>
+    </div>
+    <div style="display:flex; alignItems:center; gap:20px;">
+      <div style="flex:1; display:flex; flexDirection:column; gap:14px;">
+        <div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 16px 40px rgba(20,17,12,0.12);">
+          <img src="assets/keynote/old-oc1-widget.png" alt="Org chart entry point buried in the profile page" style="width:100%; display:block;">
+        </div>
+        <div style="display:flex; flexDirection:column; gap:4px;">
+          <div style="fontSize:24px; fontWeight:700;">1. Buried in the Profile</div>
+          <div style="fontSize:24px; color:#767676; lineHeight:1.4;">A small text link, easy to miss and disconnected from context.</div>
+        </div>
+      </div>
+      <div style="fontSize:32px; color:#c9c2b4; flexShrink:0;">→</div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:14px;">
+        <div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 16px 40px rgba(20,17,12,0.12);">
+          <img src="assets/keynote/old-oc3-loading.png" alt="Org chart popup stuck on a loading spinner" style="width:100%; display:block;">
+        </div>
+        <div style="display:flex; flexDirection:column; gap:4px;">
+          <div style="fontSize:24px; fontWeight:700;">2. A popup, and a wait</div>
+          <div style="fontSize:24px; color:#767676; lineHeight:1.4;">Every click opened a new modal and a fresh loading spinner.</div>
+        </div>
+      </div>
+      <div style="fontSize:32px; color:#c9c2b4; flexShrink:0;">→</div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:14px;">
+        <div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 16px 40px rgba(20,17,12,0.12);">
+          <img src="assets/keynote/old-oc2-popup.png" alt="Org chart popup showing only a shallow, cramped hierarchy" style="width:100%; display:block;">
+        </div>
+        <div style="display:flex; flexDirection:column; gap:4px;">
+          <div style="fontSize:24px; fontWeight:700;">3. Shallow, dismissable, dead-end</div>
+          <div style="fontSize:24px; color:#767676; lineHeight:1.4;">No search, little context, and one click away from disappearing.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7b. EVERY CLICK INTERRUPTED THE FLOW -->
+  <section data-label="Every Click Interrupted the Flow" data-speaker-notes="Watch this. Every click takes you away and you lose your place.&#10;The problem was not how it looked. It was how it worked.&#10;The numbers matched: under 5% used it monthly, 65% left right away, about 20 seconds per visit." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#1a1712; color:#faf8f4;">
+    <div style="flex:0.85; display:flex; flexDirection:column; justifyContent:center; padding:100px 40px 100px 120px; gap:24px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#e08b6f;">In practice</div>
+      <div style="fontSize:38px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:560px; color:#faf8f4;">Every click interrupted the flow</div>
+      <div style="fontSize:26px; color:#c9c2b4; lineHeight:1.55; maxWidth:520px;">The interaction model, not the visual design, was what kept the Org Chart from delivering the value employees expected from Career Hub.</div>
+    </div>
+    <div style="flex:1.5; position:relative; overflow:hidden; display:flex; alignItems:center; justifyContent:center;">
+      <video src="assets/keynote/old-org-chart.mp4" autoPlay="true" muted="true" loop="true" playsInline="true" style="width:88%; borderRadius:14px; boxShadow:0 30px 80px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1);"></video>
+    </div>
+  </section>
+
+  <!-- 8. TARGET AUDIENCE & RESEARCH -->
+  <section data-label="Target Audience and Research Insights" data-speaker-notes="We used three sources: product data, customer interviews at EY, Amgen and Eightfold, and usability sessions.&#10;Employees wanted to find the right people. Managers wanted a quick view of their team.&#10;Same gap for both: finding people.&#10;We also ran five sessions on the new chart. People wanted to contact someone from the chart, and to search by team. Two misread the stacked layout." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#f1ede4; color:#1a1712;">
+    <div style="flex:0.8; display:flex; flexDirection:column; justifyContent:center; padding:100px 40px 100px 120px; gap:22px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">AUDIENCE &amp; KEY RESEARCH INSIGHTS</div>
+      <div style="fontSize:38px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:560px;">Different goals, shared challenges</div>
+      <div style="background:#fff; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">Employees</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.5;">Connect with peers, understand team structure, simple &amp; intuitive UI</div>
+      </div>
+      <div style="background:#fff; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">Managers</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.5;">Team insights at a glance, easy org updates, customizable views</div>
+      </div>
+    </div>
+    <div style="flex:1.4; position:relative; background:#fff; overflow:hidden; display:flex; alignItems:center; justifyContent:center; padding:40px;">
+      <img src="assets/keynote/research-insights.png" alt="Research insights: usage stats and employee quotes" style="maxWidth:100%; maxHeight:100%; objectFit:contain; borderRadius:12px;">
+    </div>
+  </section>
+
+  <!-- 9. DESIGN PRINCIPLES -->
+  
+
+  <!-- 10. EXPLORING DESIGN DIRECTIONS -->
+  <section data-label="Exploring Design Directions" data-speaker-notes="Four directions. Same chart, four containers. I compared them on clarity, context and density.&#10;Popup: familiar and cheap. But one stray click closes it.&#10;Sliding panel: you keep the page behind it. But wide teams run off the edge.&#10;Side panel: great detail on one person. But always there, so the chart gets squeezed.&#10;Full screen: wide teams fit. The cost is that you leave the page, so we needed a clear close.&#10;The side panel did not die. It became the mini profile. Pause here and ask if they want to click through them.&#10;These are rebuilt as working screens. Say so if asked." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:56px 80px; background:#faf8f4; color:#1a1712; gap:22px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Exploring interaction models</div><div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1500px;">Same chart, four containers. Three rejected.</div><div style="display:flex; gap:20px; marginTop:4px;"><div style="flex:1; background:#fff; color:#1a1712; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:18px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/dir-popup.jpg" alt="Popup direction" style="width:100%; display:block; aspectRatio:1600/1034; objectFit:cover;"></div><div style="fontSize:30px; fontWeight:800;">Popup</div><div style="fontSize:24px; lineHeight:1.4; color:#1a6b4f; fontWeight:600; minHeight:68px;">+ Familiar. Least to build.</div><div style="fontSize:24px; lineHeight:1.4; color:#a83c27; fontWeight:600; minHeight:102px;">− A stray click closes it. Every click breaks the flow.</div><div style="fontSize:24px; fontWeight:700;">Rejected</div></div><div style="flex:1; background:#fff; color:#1a1712; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:18px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/dir-slide.jpg" alt="Sliding panel direction" style="width:100%; display:block; aspectRatio:1600/1034; objectFit:cover;"></div><div style="fontSize:30px; fontWeight:800;">Sliding panel</div><div style="fontSize:24px; lineHeight:1.4; color:#1a6b4f; fontWeight:600; minHeight:68px;">+ The page stays visible.</div><div style="fontSize:24px; lineHeight:1.4; color:#a83c27; fontWeight:600; minHeight:102px;">− Too narrow. Wide teams run off the edge.</div><div style="fontSize:24px; fontWeight:700;">Rejected</div></div><div style="flex:1; background:#fff; color:#1a1712; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:18px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/dir-side.jpg" alt="Side panel direction" style="width:100%; display:block; aspectRatio:1600/1034; objectFit:cover;"></div><div style="fontSize:30px; fontWeight:800;">Side panel</div><div style="fontSize:24px; lineHeight:1.4; color:#1a6b4f; fontWeight:600; minHeight:68px;">+ Most detail on one person.</div><div style="fontSize:24px; lineHeight:1.4; color:#a83c27; fontWeight:600; minHeight:102px;">− Always there. Takes space from the chart.</div><div style="fontSize:24px; fontWeight:700;">Became the mini profile</div></div><div style="flex:1; background:#1a1712; color:#faf8f4; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:18px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/dir-full.jpg" alt="Full screen direction" style="width:100%; display:block; aspectRatio:1600/1034; objectFit:cover;"></div><div style="fontSize:30px; fontWeight:800;">Full screen</div><div style="fontSize:24px; lineHeight:1.4; color:#8fd6b4; fontWeight:600; minHeight:68px;">+ Wide teams fit. Room for later views.</div><div style="fontSize:24px; lineHeight:1.4; color:#f0a693; fontWeight:600; minHeight:102px;">− You leave the page. Needs a clear way back.</div><div style="fontSize:24px; fontWeight:700;">Shipped</div></div></div>
+  </section>
+
+  <!-- 11. CROSS-FUNCTIONAL TRADE-OFFS -->
+  <section data-label="Cross-functional Trade-offs" data-speaker-notes="Our first idea put lots of detail on every person card. Product loved it.&#10;Engineering said it would make the page slow for big companies. So we tested it with a 12,000-employee customer&#x27;s real data. It was slow.&#10;That test, not an opinion, settled it: keep the cards light, show detail somewhere else." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#1a1712; color:#faf8f4; gap:40px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Cross-functional trade-offs</div>
+    <div style="fontSize:40px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1400px;">Feedback from Initial explorations</div>
+    <div style="display:flex; gap:32px; alignItems:center; flex:1; minHeight:0;">
+      <div style="flex:1.1; height:100%; borderRadius:16px; overflow:hidden; border:1px solid rgba(157,176,232,0.25); display:flex; alignItems:center; justifyContent:center; background:#0f0d09;">
+        
+      <img src="./first-iteration-focus-mrmc4z1v-d8wy.png" alt="First iteration concept mockup" style="objectfit: contain; width: 100%"></div>
+      <div style="flex:0.85; display:flex; flexDirection:column; gap:0; alignItems:center; justifyContent:center;">
+        <div style="width:100%; background:#241f18; borderRadius:16px; padding:22px 24px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.06em;">Initial concept</div>
+          <div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Rich detail on every node</div>
+        </div>
+        <div style="fontSize:26px; color:#8a8474; padding:6px 0;">↓</div>
+        <div style="width:100%; background:#241f18; borderRadius:16px; padding:22px 24px; display:flex; flexDirection:column; gap:6px; border:1px solid rgba(179,69,47,0.4);">
+          <div style="fontSize:24px; fontWeight:700; color:#e0a08f; textTransform:uppercase; letterSpacing:0.06em;">TECHNICAL CONSTRAINTS</div>
+          <div style="fontSize:24px; color:#e8e4da; lineHeight:1.5;">Performance<br>Large datasets<br>API complexity</div>
+        </div>
+        <div style="fontSize:26px; color:#8a8474; padding:6px 0;">↓</div>
+        <div style="width:100%; background:#33488f; borderRadius:16px; padding:22px 24px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#cdd8f7; textTransform:uppercase; letterSpacing:0.06em;">Key insight</div>
+          <div style="fontSize:24px; fontWeight:700; color:#fff; lineHeight:1.4;">Move detail out of the tree, not out of the experience.</div>
+        </div>
+      </div>
+    </div><div style="fontSize:24px; fontWeight:700; color:#cdd8f7; textTransform:uppercase; letterSpacing:0.06em;">INITIAL CONCEPT (BRD)</div>
+  </section>
+
+  <!-- 11b. FIRST ITERATION → SHIPPED -->
+  
+
+  <!-- 12. DESIGNING FOR ENTERPRISE SCALE -->
+  <section data-label="Designing for Enterprise Scale" data-speaker-notes="This was the toughest discussion. Product wanted more detail. Engineering wanted speed.&#10;Under deadline, engineering wanted to cut entry points completely.&#10;I suggested a middle path: ship the core now and add the heavier pieces in later releases, like the manager and HR view." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#1a1712; color:#faf8f4; gap:40px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Designing for enterprise scale</div>
+    <div style="fontSize:48px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Turning a Product-vs-Engineering standoff into five shared principles</div>
+    <div style="display:flex; alignItems:center; gap:24px; marginTop:8px;">
+      <div style="fontSize:26px; fontWeight:600; color:#e8e4da; background:#241f18; borderRadius:99px; padding:16px 30px;">Cross-functional review</div>
+      <div style="fontSize:28px; color:#8a8474;">→</div>
+      <div style="fontSize:26px; fontWeight:600; color:#e0a08f; background:#241f18; borderRadius:99px; padding:16px 30px; border:1px solid rgba(179,69,47,0.4);">Enterprise constraints</div>
+      <div style="fontSize:28px; color:#8a8474;">→</div>
+      <div style="fontSize:26px; fontWeight:700; color:#fff; background:#33488f; borderRadius:99px; padding:16px 30px;">Five design principles</div>
+    </div>
+    <div style="display:grid; gridTemplateColumns:repeat(5, 1fr); gap:16px; marginTop:8px;">
+      <div style="background:#241f18; borderRadius:16px; padding:24px 18px; textAlign:center; fontSize:24px; fontWeight:600;">Performance</div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px 18px; textAlign:center; fontSize:24px; fontWeight:600;">Progressive disclosure</div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px 18px; textAlign:center; fontSize:24px; fontWeight:600;">Context preservation</div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px 18px; textAlign:center; fontSize:24px; fontWeight:600;">Discoverability</div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px 18px; textAlign:center; fontSize:24px; fontWeight:600;">Accessibility</div>
+    </div>
+  </section><section data-label="Design Principles" data-speaker-notes="From that discussion we got five simple rules.&#10;Can people find it? Do they keep their place? Is detail shown only when needed? Will it work for big companies? Can other teams reuse it?&#10;Whenever we argued, we checked these five instead of arguing about screens." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#f1ede4; color:#1a1712; gap:40px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Translating vision into design principles</div>
+    <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Five principles that guided every decision</div>
+    <div style="display:grid; gridTemplateColumns: repeat(5, 1fr); gap:20px; marginTop:8px;">
+      <div style="background:#fff; borderRadius:18px; padding:30px 24px; display:flex; flexDirection:column; gap:14px; minHeight:200px;"><div style="width:40px; height:40px; borderRadius:10px; background:#33488f;"></div><div style="fontSize:24px; fontWeight:700; lineHeight:1.35;">Discoverability</div><div style="fontSize:24px; color:#615c4e; lineHeight:1.5;">Meet users where they are</div></div>
+      <div style="background:#fff; borderRadius:18px; padding:30px 24px; display:flex; flexDirection:column; gap:14px; minHeight:200px;"><div style="width:40px; height:40px; borderRadius:10px; background:#33488f;"></div><div style="fontSize:24px; fontWeight:700; lineHeight:1.35;">Context</div><div style="fontSize:24px; color:#615c4e; lineHeight:1.5;">Never lose your place</div></div>
+      <div style="background:#fff; borderRadius:18px; padding:30px 24px; display:flex; flexDirection:column; gap:14px; minHeight:200px;"><div style="width:40px; height:40px; borderRadius:10px; background:#33488f;"></div><div style="fontSize:24px; fontWeight:700; lineHeight:1.35;">Progressive disclosure</div><div style="fontSize:24px; color:#615c4e; lineHeight:1.5;">Reveal detail on demand</div></div>
+      <div style="background:#fff; borderRadius:18px; padding:30px 24px; display:flex; flexDirection:column; gap:14px; minHeight:200px;"><div style="width:40px; height:40px; borderRadius:10px; background:#33488f;"></div><div style="fontSize:24px; fontWeight:700; lineHeight:1.35;">Scalability</div><div style="fontSize:24px; color:#615c4e; lineHeight:1.5;">Support enterprise organizations</div></div>
+      <div style="background:#fff; borderRadius:18px; padding:30px 24px; display:flex; flexDirection:column; gap:14px; minHeight:200px;"><div style="width:40px; height:40px; borderRadius:10px; background:#33488f;"></div><div style="fontSize:24px; fontWeight:700; lineHeight:1.35;">Reusability</div><div style="fontSize:24px; color:#615c4e; lineHeight:1.5;">Build patterns, not pages</div></div>
+    </div>
+    <div style="fontSize:24px; fontWeight:600; color:#8a8474; letterSpacing:0.04em; marginTop:4px;">Decision framework used throughout the project.</div>
+  </section>
+
+  <!-- 13. THE EXPERIENCE WE DESIGNED -->
+  <section data-label="Before and After" data-speaker-notes="Here is the result. On the left, the default view, with search to find anyone.&#10;On the right, click a person and their mini profile opens beside the chart.&#10;The chart never goes away." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:64px 90px; background:#faf8f4; color:#1a1712; gap:24px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">The redesigned experience</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">From default view to rich context, in one click</div>
+    <div style="display:flex; gap:28px; marginTop:4px; alignItems:flex-start;">
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="fontSize:24px; fontWeight:600; color:#8a8474; textTransform:uppercase; letterSpacing:0.06em;">Default view</div>
+        <div style="position:relative; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 20px 50px rgba(20,17,12,0.14);">
+          <img src="assets/keynote/final-default-view.png" alt="Default org chart view showing the hierarchy tree" style="width:100%; display:block;">
+          <div style="position: absolute; top: 59px; left: 230px; background: rgba(51,72,143,0.95); color: #fff; fontsize: 24px; fontweight: 700; borderradius: 8px; padding: 8px 14px">Search finds anyone instantly</div>
+          <div style="position: absolute; top: 368px; background: rgba(51,72,143,0.95); color: #fff; fontsize: 24px; fontweight: 700; borderradius: 8px; padding: 8px 14px; left: 543px">Hiring &amp; project context at a glance</div>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="fontSize:24px; fontWeight:600; color:#33488f; textTransform:uppercase; letterSpacing:0.06em;">Mini Profile expanded</div>
+        <div style="position:relative; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 20px 50px rgba(20,17,12,0.14);">
+          <img src="assets/keynote/final-mini-profile.png" alt="Mini profile panel expanded alongside the org chart" style="width:100%; display:block;">
+          <div style="position: absolute; top: 140px; background: rgba(179,69,47,0.95); color: #fff; fontsize: 24px; fontweight: 700; borderradius: 8px; padding: 8px 14px; left: 189px">Hierarchy stays visible on the left</div>
+          <div style="position: absolute; background: rgba(179,69,47,0.95); color: #fff; fontsize: 24px; fontweight: 700; borderradius: 8px; padding: 8px 14px; left: 411px; top: 528px">Highlights add context without a click</div>
+        </div>
+      </div>
+    </div>
+  </section><section data-label="The Experience We Designed" data-speaker-notes="Why it works: you see three levels of the org by default, not everything at once.&#10;More detail comes only when you ask for it.&#10;Each part answers a question from research: who is this, who do they work with, are they hiring." style="font-family:Inter,sans-serif; height:100%; display:flex; background:#faf8f4; color:#1a1712;">
+    <div style="flex:0.9; display:flex; flex-direction:column; justify-content:center; padding:70px 36px 70px 110px; gap:22px;">
+      <div style="font-size:24px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#33488f;">WHY IT WORKS</div>
+      <div style="font-size:40px; font-weight:800; letter-spacing:-0.02em; line-height:1.2; max-width:600px;">Clarity without sacrificing capability</div>
+      <div style="font-size:22px; color:#544f43; line-height:1.5; max-width:560px;">Three levels of hierarchy by default, deeper context only on demand.</div>
+      <div style="display:flex; flex-direction:column; gap:14px; margin-top:6px;"><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">1</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Full screen</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">Room for big orgs. No popup to close by mistake.</div></div></div><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">2</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Search</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">Jump straight to anyone.</div></div></div><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">3</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Three levels by default</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">Enough context, no clutter.</div></div></div><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">4</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Expand or collapse</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">Open a team only when you need it.</div></div></div><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">5</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Selected highlight</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">You always see where you are.</div></div></div><div style="display:flex; gap:16px; align-items:flex-start;"><div style="flex:0 0 40px; height:40px; border-radius:50%; background:#33488f; color:#fff; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;">6</div><div><div style="font-size:23px; font-weight:700; color:#1a1712;">Mini profile</div><div style="font-size:20px; color:#615c4e; line-height:1.35;">Details beside the chart. You never lose your place.</div></div></div></div>
+    </div>
+    <div style="flex:1.55; position:relative; background:#1a1712; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+      <div style="position:relative; width:92%; aspect-ratio:1547/1053;">
+        <img src="./cover-img-mrmcz6lu-cf82.png" alt="Final org chart experience" style="width:100%; height:100%; object-fit:contain; border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+        <div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:52%; top:5%;">1</div><div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:26%; top:12.5%;">2</div><div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:20%; top:33%;">3</div><div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:50%; top:84%;">4</div><div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:34%; top:52%;">5</div><div style="position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#33488f; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.35); left:67%; top:17%;">6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. THE MINI PROFILE IN CONTEXT -->
+  <section data-label="The Mini Profile" data-speaker-notes="This was the big idea. Before, clicking Open Profile took you out of the chart.&#10;Now a mini profile sits next to the chart. Click anyone and it updates. The chart stays put.&#10;This turned a once-a-month lookup into something people used every day." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#faf8f4; color:#1a1712;">
+    
+    <div style="flex:0.75; display:flex; flexDirection:column; justifyContent:center; padding:100px 40px 100px 120px; gap:24px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">The breakthrough</div>
+      <div style="fontSize:38px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:520px;">Rich employee context without leaving the hierarchy</div>
+      <blockquote></blockquote><p style="width: 411px; font-size: 24px; color: #424242">Rich employee details appear instantly while the hierarchy remains visible, making exploration continuous instead of disruptive.</p><p></p>
+    </div><div style="flex:1.5; position:relative; background:#f1ede4; overflow:hidden; display:flex; alignItems:center; justifyContent:center; gap:24px; padding:40px;">
+      <div style="flex:0.28; display:flex; flexDirection:column; gap:14px;">
+        <div style="borderRadius:12px; overflow:hidden; border:1px solid rgba(33,29,23,0.12); boxShadow:0 12px 30px rgba(20,17,12,0.15); opacity:0.85;">
+          <img src="./screenshot-2026-07-15-at-11-56-53-pm-mrmews8s-9596.png" alt="Old org chart requiring a separate Profile page" style="width:100%; display:block;">
+        </div>
+        <div style="fontSize:24px; color:#7a7466; lineHeight:1.5; fontWeight:600;">Old experience:<br>Click employee → Leave org chart → Lose context</div>
+      </div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:14px; alignSelf:center;">
+        <div style="position:relative; aspectRatio:1547/1053;">
+          <img src="assets/keynote/cover-mini-profile.png" alt="Mini profile shown in context with the org chart" style="width:100%; height:100%; objectFit:contain; borderRadius:16px; boxShadow:0 30px 80px rgba(20,17,12,0.22); border:1px solid rgba(33,29,23,0.1);">
+          <div style="position:absolute; top:0; right:0; width:34%; height:100%; border:3px solid #b3452f; borderRadius:0 14px 14px 0; boxSizing:border-box;"></div>
+          <div style="position: absolute; top: 6%; right: 6%; background: rgba(179, 69, 47, 0.95); color: rgb(255, 255, 255); font-size: 24px; font-weight: 700; border-radius: 8px; padding: 8px 14px;">Profile updates independently</div><div style="position: absolute; top: 168px; background: rgba(179, 69, 47, 0.95); color: rgb(255, 255, 255); font-size: 24px; font-weight: 700; border-radius: 8px; padding: 8px 14px; left: 113px">Hierarchy stays visible</div>
+        </div>
+        <div style="fontSize:24px; color:#1a1712; lineHeight:1.5; fontWeight:600; textAlign:center;">Redesign: Click employee → Mini Profile updates → Continue exploring</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="The Hardest Design Problem" data-speaker-notes="If they ask what was hardest, this is the answer. Design first, not stakeholders.&#10;The problem: show more about a person without losing the team.&#10;First try, rich cards. Slow with 12,000 people. So detail moved into a panel.&#10;Then the open panel hid the peers. We looked at two fixes: shrink the peers, like ChartHop does, or stack them in two columns.&#10;We stacked them. Names stay readable.&#10;Be honest about the cost: in our sessions two people could not tell who the stacked people reported to. I would test a clearer line today." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:70px 110px; background:#1a1712; color:#faf8f4; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">The hardest part</div><div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1500px;">Show more about a person without losing the team.</div><div style="display:flex; gap:22px; marginTop:8px;"><div style="flex:1; background:#26221a; borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:16px;"><div style="fontSize:32px; fontWeight:800;">1. Rich cards</div><div style="fontSize:26px; lineHeight:1.45; color:#e8e4da; minHeight:114px;">Contact, mentoring, hiring and status on every person.</div><div style="fontSize:26px; lineHeight:1.4; fontWeight:700; color:#f0a693;">Slow with 12,000 people loaded.</div></div><div style="flex:1; background:#26221a; borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:16px;"><div style="fontSize:32px; fontWeight:800;">2. Detail in a panel</div><div style="fontSize:26px; lineHeight:1.45; color:#e8e4da; minHeight:114px;">Cards stay light. Click for the rest.</div><div style="fontSize:26px; lineHeight:1.4; fontWeight:700; color:#f0a693;">The panel hid the peers.</div></div><div style="flex:1; background:#26221a; borderRadius:20px; padding:32px 30px; display:flex; flexDirection:column; gap:16px;"><div style="fontSize:32px; fontWeight:800;">3. Stack the peers</div><div style="fontSize:26px; lineHeight:1.45; color:#e8e4da; minHeight:114px;">Two columns on one shared line, so the panel fits.</div><div style="fontSize:26px; lineHeight:1.4; fontWeight:700; color:#f0a693;">Two people misread who reports to whom.</div></div></div><div style="fontSize:28px; fontWeight:600; lineHeight:1.5;">Each fix created the next problem. The third is still my open question.</div>
+  </section>
+
+  <section data-label="The Card and the Count" data-speaker-notes="Two questions I always get, so I answer them first.&#10;Why is the number on the line? It is a button. It says how many people open, at the spot where they open. Total reports is a different number: everyone below.&#10;Next to the name it reads as a label. Fair point that it is small. I would test it with a bigger target.&#10;In the later manager view I did move counts onto the card, because managers compare numbers.&#10;Why do cards look empty? They hold hiring and team size. A company without that data sees a name and a title. I designed for the full card and under-designed the thin one.&#10;What I would do now: let the card fit its content, and add team or department. Users asked for that." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:56px 90px; background:#faf8f4; color:#1a1712; gap:22px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">The card, up close</div><div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1500px;">Two counts, two jobs. And one thing I would change.</div><div style="display:flex; gap:22px; marginTop:4px;"><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:20px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/card-shipped.jpg" alt="Count on the line" style="width:100%; height:330px; display:block; objectFit:cover; objectPosition:top;"></div><div style="display:flex; justifyContent:space-between; alignItems:center; gap:12px;"><div style="fontSize:30px; fontWeight:800;">Count on the line</div><div style="fontSize:24px; fontWeight:700; color:#33488f; textAlign:right;">Shipped</div></div><div style="fontSize:26px; lineHeight:1.45; color:#4f4a40;">It is a button. 5 direct reports open right here. “Total reports: 9” is everyone below.</div></div><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:20px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/card-thin.jpg" alt="Thin data" style="width:100%; height:330px; display:block; objectFit:cover; objectPosition:top;"></div><div style="display:flex; justifyContent:space-between; alignItems:center; gap:12px;"><div style="fontSize:30px; fontWeight:800;">Thin data</div><div style="fontSize:24px; fontWeight:700; color:#33488f; textAlign:right;">The weak spot</div></div><div style="fontSize:26px; lineHeight:1.45; color:#4f4a40;">Fixed height keeps rows aligned. With no hiring or team data, it looks empty.</div></div><div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.12); borderRadius:20px; padding:20px; display:flex; flexDirection:column; gap:14px;"><div style="borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.14);"><img src="assets/options/card-fitted.jpg" alt="Fits its content" style="width:100%; height:330px; display:block; objectFit:cover; objectPosition:top;"></div><div style="display:flex; justifyContent:space-between; alignItems:center; gap:12px;"><div style="fontSize:30px; fontWeight:800;">Fits its content</div><div style="fontSize:24px; fontWeight:700; color:#33488f; textAlign:right;">What I would do now</div></div><div style="fontSize:26px; lineHeight:1.45; color:#4f4a40;">Shorter cards, more people on screen. Team size sits beside the title.</div></div></div>
+  </section>
+
+  <section data-label="Live Prototype" data-speaker-notes="Click View org chart. Then tell it as a story: I am Jammie, head of design.&#10;I see my manager, my peers and my team. Three levels.&#10;Click Ashlynn. She is hiring. Click View positions, and I am in the job marketplace. Click back, my place is kept.&#10;Search Regan. The chart opens the path to him.&#10;Press plus to see who is above.&#10;Tabs at the top: four directions, the card options, the manager view.&#10;Rebuilt from my final designs with example people. The arrow keys still move the slides." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:66px 60px 36px; background:#faf8f4; color:#1a1712; gap:0px;">
+    <div style="flex:1; borderRadius:18px; overflow:hidden; border:1px solid rgba(33,29,23,0.2); background:#fff; display:flex;"><iframe src="prototype.html" title="Org Chart prototype" loading="lazy" style="border:0; width:100%; height:100%; flex:1;"></iframe></div>
+  </section>
+
+  <!-- 15. DESIGN SYSTEM EVOLUTION -->
+  <section data-label="Improving Discoverability" data-speaker-notes="Most people did not even know the Org Chart existed.&#10;So we added doors in from four places: the profile, people cards, search results and the mini profile.&#10;A great feature is useless if nobody finds it." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:70px 100px; background:#f1ede4; color:#1a1712; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Improving discoverability</div>
+    <div style="fontSize:42px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Meeting users where they already were</div>
+    <div style="display:flex; gap:20px; marginTop:4px;">
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="background:#fff; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 12px 30px rgba(20,17,12,0.1); height:290px; display:flex; alignItems:center; justifyContent:center; padding:18px;"><img src="assets/keynote/touchpoint-widget.png" alt="Organization widget on profile page" style="maxHeight:100%; maxWidth:100%; objectFit:contain;"></div>
+        <div style="fontSize:24px; fontWeight:600; color:#3a352b;">Profile widget</div>
+      </div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="background:#fff; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 12px 30px rgba(20,17,12,0.1); height:290px; display:flex; alignItems:center; justifyContent:center; padding:18px;"><img src="assets/keynote/touchpoint-people-card.png" alt="People card" style="maxHeight:100%; maxWidth:100%; objectFit:contain;"></div>
+        <div style="fontSize:24px; fontWeight:600; color:#3a352b;">People card</div>
+      </div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="background:#fff; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 12px 30px rgba(20,17,12,0.1); height:290px; display:flex; alignItems:center; justifyContent:center; padding:18px;"><img src="./screenshot-2026-07-15-at-7-42-41-pm-mrm5v5u7-ogex.png" alt="People search results" style="maxheight: 100%; maxwidth: 100%; objectfit: contain; width: 100%; aspect-ratio: 2154 / 1698; height: 100%" width="2154" height="1698"></div>
+        <div style="fontSize:24px; fontWeight:600; color:#3a352b;">Search results</div>
+      </div>
+      <div style="flex:1; display:flex; flexDirection:column; gap:12px;">
+        <div style="background:#fff; borderRadius:16px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 12px 30px rgba(20,17,12,0.1); height:290px; display:flex; alignItems:center; justifyContent:center; padding:18px;"><img src="assets/keynote/touchpoint-miniprofile.png" alt="Mini profile entry point" style="maxHeight:100%; maxWidth:100%; objectFit:contain;"></div>
+        <div style="fontSize:24px; fontWeight:600; color:#3a352b;">Mini profile panel</div>
+      </div>
+    </div>
+  </section><section data-label="Edge Cases" data-speaker-notes="We also designed the tricky cases before engineering started.&#10;No manager, very big teams, long names, empty search, people outside the hierarchy.&#10;This saved a lot of rework later." style="fontFamily:Inter,sans-serif; height:100%; display:flex; background:#f1ede4; color:#1a1712;">
+    <div style="flex:0.8; display:flex; flexDirection:column; justifyContent:center; padding:100px 40px 100px 120px; gap:26px;">
+      <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Edge cases</div>
+      <div style="fontSize:40px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:520px;">Designing beyond the happy path</div>
+      <div style="display:flex; flexDirection:column; gap:10px; marginTop:4px;">
+        <div style="fontSize:24px; padding:10px 0; color:#3a352b; borderBottom:1px solid rgba(33,29,23,0.1);">No manager</div>
+        <div style="fontSize:24px; padding:10px 0; color:#3a352b; borderBottom:1px solid rgba(33,29,23,0.1);">Very large teams</div>
+        <div style="fontSize:24px; padding:10px 0; color:#3a352b; borderBottom:1px solid rgba(33,29,23,0.1);">Long names</div>
+        <div style="fontSize:24px; padding:10px 0; color:#3a352b; borderBottom:1px solid rgba(33,29,23,0.1);">Empty search results</div>
+        <div style="fontSize:24px; padding:10px 0; color:#3a352b;">User outside the hierarchy</div>
+      </div>
+    </div><div style="flex:1.3; display:flex; gap:20px; padding:60px 60px 60px 20px; alignItems:center;">
+      <div style="flex:1; borderRadius:14px; overflow:hidden; border:1px solid rgba(33,29,23,0.1); boxShadow:0 16px 40px rgba(20,17,12,0.14);"><img src="./edge-cases-mrm5yo09-7xxe.png" alt="Edge case: has peers and reports" style="width: 1304px; display: block; height: 651px"></div>
+      
+    </div>
+    
+  </section><section data-label="Design System Evolution" data-speaker-notes="The bigger win was beyond the Org Chart.&#10;With the design system team, we turned the side panel into a reusable component.&#10;Role Architecture is a good example: a tree of roles. Click a role and the same panel shows its details, without leaving the tree.&#10;Admin, Mentorship and Kudos reused it for the same reason: context without losing your place." style="font-family:Inter,sans-serif; height:100%; display:flex; background:#1a1712; color:#faf8f4;">
+    <div style="flex:0.8; display:flex; flex-direction:column; justify-content:center; padding:80px 24px 80px 110px; gap:22px;">
+      <div style="font-size:24px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#9db0e8;">Design system evolution</div>
+      <div style="font-size:40px; font-weight:800; letter-spacing:-0.02em; line-height:1.2; max-width:620px;">From one feature to a platform capability</div>
+      <div style="display:flex; flex-direction:column;"><div style="padding:8px 0;"><div style="font-size:24px; font-weight:700; color:#faf8f4;">Org Chart</div><div style="font-size:19px; color:#bdb6a6; line-height:1.4; max-width:520px;">The side panel was built so people keep their place.</div></div><div style="font-size:22px; color:#8a8474; padding-left:10px;">↓</div><div style="padding:8px 0;"><div style="font-size:24px; font-weight:700; color:#9db0e8;">Design system component</div><div style="font-size:19px; color:#bdb6a6; line-height:1.4; max-width:520px;">Made reusable with the design system team.</div></div><div style="font-size:22px; color:#8a8474; padding-left:10px;">↓</div><div style="padding:8px 0;"><div style="font-size:24px; font-weight:700; color:#faf8f4;">Role Architecture</div><div style="font-size:19px; color:#bdb6a6; line-height:1.4; max-width:520px;">A tree of roles. Click a role and the same panel shows its details, without leaving the tree.</div></div><div style="font-size:22px; color:#8a8474; padding-left:10px;">↓</div><div style="padding:8px 0;"><div style="font-size:24px; font-weight:700; color:#faf8f4;">Admin · Mentorship · Kudos</div><div style="font-size:19px; color:#bdb6a6; line-height:1.4; max-width:520px;">Reused it for the same need: context without losing your place.</div></div></div>
+    </div><div style="flex:1.5; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; background:#14120e;">
+      <img src="assets/keynote/evolution-org-chart.png" alt="The same side panel in the Org Chart and in Role Architecture" style="max-height:80%; max-width:94%; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.4);">
+      <div style="font-size:19px; color:#bdb6a6;">Back: Org Chart with the mini profile. Front: Role Architecture with the same panel.</div>
+    </div>
+  </section>
+
+  <!-- 16. IMPROVING DISCOVERABILITY -->
+  
+
+  <!-- 17. BEFORE & AFTER -->
+  
+
+  <!-- 18. EDGE CASES -->
+  
+
+  <!-- 19. MEASURING SUCCESS -->
+  <section data-label="Measuring Success" data-speaker-notes="Say all the numbers out loud, slowly.&#10;Six weeks after launch: visits up 500%. Click rate went from 9.1% to 29.4%.&#10;Average visit time went from 28 seconds to 1 minute 15. Bookmarks up 15%, profile updates up 11%.&#10;It became the most used feature in Career Hub. An Amgen user told us they use it almost every day." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#1a1712; color:#faf8f4; gap:32px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Impact highlights (6 weeks post-launch)</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">From a hidden popup to Career Hub's most used feature</div>
+    <div style="display:flex; gap:32px; alignItems:stretch; marginTop:4px;">
+      <div style="flex:1; display:flex; flexDirection:column; gap:24px;">
+        <div style="background:#241f18; border:1px solid rgba(157,176,232,0.3); borderRadius:20px; padding:28px 30px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; color:#e8e4da;">Number of visits since launch</div>
+          <div style="fontSize:64px; fontWeight:800; color:#fff;">500%</div>
+        </div>
+        <div style="fontSize:22px; color:#b3ada0; lineHeight:1.4; background:#241f18; borderRadius:14px; padding:14px 18px;">Before: under 5% monthly use · 65% bounced · 20 s average visit</div>
+        <div style="display:flex; flexDirection:column; gap:14px;">
+          <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">• CTR jumped from 9.1% → 29.4%</div>
+          <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">• Avg. session time grew 28s → 1m15s</div>
+          <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">• 15% more bookmark adds</div>
+          <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">• 11% more profile updates</div>
+        </div>
+        <div style="fontSize:24px; color:#8a8474; fontStyle:italic; lineHeight:1.4;">Note: Metrics tracked via internal dashboards (Mixpanel), in-app events, clickstream data, and daily active usage logs post-launch.</div>
+      </div>
+      <div style="flex:1; background:#12102f; borderRadius:20px; padding:24px; display:flex; flexDirection:column; gap:16px;">
+        <div style="background:#fff; borderRadius:14px; padding:18px 20px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#1a1712;">👍 Positive feedback</div>
+          <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">"I love how easily I can navigate the large org charts now. It's so much smoother and more intuitive than before." EY customer</div>
+        </div>
+        <div style="background:#fff; borderRadius:14px; padding:18px 20px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#1a1712;">✨ Usability</div>
+          <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">"I'm impressed with how user-friendly the org chart is. It's straightforward and easy to understand, even for a first-time user." EF New hire</div>
+        </div>
+        <div style="background:#fff; borderRadius:14px; padding:18px 20px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#1a1712;">👥 Engagement</div>
+          <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">"I find myself using the org chart almost every day now for various tasks. It's really improved how we collaborate and keep our profiles updated." Amgen user</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20. LOOKING BEYOND MVP -->
+  <section data-label="Looking Beyond MVP" data-speaker-notes="Once the basics worked, we asked what else this could do.&#10;A manager and HR view, and an AI copilot. These came from the BRD roadmap.&#10;We kept them out of the first release on purpose, to stay focused." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#faf8f4; color:#1a1712; gap:32px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">BEYOND THE MVP</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Designing with the future in mind</div>
+    <div style="display:flex; gap:20px; marginTop:4px; alignItems:stretch;">
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:16px; display:flex; flexDirection:column; gap:14px; boxShadow:0 24px 48px rgba(20,17,12,0.22);">
+        <div style="borderRadius:12px; overflow:hidden; height:480px;">
+          <img src="assets/keynote/future-manager-hrbp.png" alt="Manager and HRBP view concept, team and workforce planning insights" style="width:100%; height:100%; objectFit:cover; objectPosition:top;">
+        </div>
+        <div style="fontSize:24px; fontWeight:700; color:#3a352b; textAlign:center;">Manager &amp; HRBP view</div>
+      </div>
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:20px; padding:16px; display:flex; flexDirection:column; gap:14px; boxShadow:0 24px 48px rgba(20,17,12,0.22);">
+        <div style="borderRadius:12px; overflow:hidden; height:480px;">
+          <img src="assets/keynote/future-ai-copilot-v2.png" alt="AI Copilot concept, proactive organizational insights" style="width:100%; height:100%; objectFit:cover; objectPosition:top;">
+        </div>
+        <div style="fontSize:24px; fontWeight:700; color:#3a352b; textAlign:center;">AI Copilot</div>
+      </div>
+    </div>
+    <div style="background:#f1ede4; borderRadius:16px; padding:24px 28px; marginTop:4px;">
+      <div style="fontSize:24px; fontWeight:700; color:#33488f; textTransform:uppercase; letterSpacing:0.06em; marginBottom:8px;">Real roadmap, from the BRD</div>
+      <div style="fontSize:24px; color:#3a352b; lineHeight:1.5;">Fast follow: custom views &amp; filters, deeper CareerHub integrations. Explicitly out of scope: mobile org chart, to keep the MVP lean.</div>
+    </div>
+  </section>
+
+  <!-- 20b. WHAT WE CHOSE NOT TO BUILD -->
+  <section data-label="What We Chose Not To Build" data-speaker-notes="What we chose not to build matters too.&#10;Full detail on every card: moved to the mini profile. Custom views per team: made into a reusable panel.&#10;Mobile: left out on purpose, because most people used it on desktop." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#1a1712; color:#faf8f4; gap:32px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Prioritization, made visible</div>
+    <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">What we chose not to build, and why</div>
+    <div style="display:grid; gridTemplateColumns:repeat(2,1fr); gap:20px; marginTop:4px;">
+      <div style="background:#241f18; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#e0a08f;">Full inline profile detail</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Deferred, moved to on-demand mini profile after render-cost benchmarking.</div>
+      </div>
+      <div style="background:#241f18; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#e0a08f;">Freeform custom views per team</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Fast-follow, generalized into a reusable side-panel component, not a one-off.</div>
+      </div>
+      <div style="background:#241f18; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#e0a08f;">Org-wide instant search</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Scoped instead, kept hierarchy visible so people never lost their place.</div>
+      </div>
+      <div style="background:#241f18; borderRadius:16px; padding:26px 28px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#e0a08f;">Mobile org chart</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Explicitly out of scope, usage patterns didn't justify it for this release.</div>
+      </div>
+    </div>
+    <div style="fontSize:24px; fontWeight:600; color:#9db0e8; marginTop:4px;">Not gaps, trade-offs made on purpose, with a reason attached to each one.</div>
+  </section>
+
+  <!-- 20c. IF I WERE SOLVING THIS TODAY -->
+  <section data-label="If I Were Solving This Today" data-speaker-notes="If I did this today, I would not redesign an org chart. I&#x27;d redesign how people find people.&#10;The chart becomes one view. Skills, projects and who-works-with-whom become the real map.&#10;Then smart search and AI suggestions sit on top." style="font-family:Inter,sans-serif; height:100%; display:flex; flex-direction:column; justify-content:center; padding:70px 110px; background:#faf8f4; color:#1a1712; gap:22px;">
+    <div style="font-size:24px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#33488f;">Looking back</div>
+    <div style="font-size:44px; font-weight:800; letter-spacing:-0.02em; line-height:1.2;">If I were solving this today</div>
+    <div style="font-size:24px; color:#544f43; line-height:1.5; max-width:1500px;">I'd redesign how people find people, not the Org Chart. The chart becomes one view inside a richer people graph.</div>
+    <div style="display:flex; gap:48px; align-items:center; margin-top:6px;">
+      <div style="flex:0.8; display:flex; flex-direction:column;"><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">Organization map.</span> <span style="font-size:21px; color:#615c4e;">The old tree, kept as one lens.</span></div><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">People graph.</span> <span style="font-size:21px; color:#615c4e;">Skills, projects and relationships, not just reporting lines.</span></div><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">Semantic search.</span> <span style="font-size:21px; color:#615c4e;">"Who's worked on enterprise onboarding?"</span></div><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">AI discovery.</span> <span style="font-size:21px; color:#615c4e;">Suggests the right connection before you search.</span></div><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">Skills graph.</span> <span style="font-size:21px; color:#615c4e;">Mentors and moves matched to real work, not titles.</span></div><div style="padding:10px 0; border-bottom:1px solid rgba(33,29,23,0.1);"><span style="font-size:22px; font-weight:700; color:#33488f;">Cross-team visibility.</span> <span style="font-size:21px; color:#615c4e;">One team's constraints made clear to another.</span></div></div>
+      <div style="flex:1; display:flex; justify-content:center;"><svg viewBox="0 0 880 600" width="880" height="600" style="max-width:100%; height:auto;" font-family="Inter,sans-serif">
+  <rect x="0" y="0" width="880" height="600" rx="22" fill="#fff" stroke="rgba(33,29,23,0.12)"/>
+  <text x="40" y="54" font-size="20" font-weight="700" fill="#8a8474" letter-spacing="2">THEN: A TREE</text>
+  <g stroke="#c9c3b5" stroke-width="3" fill="none"><path d="M140 110 V150 M80 150 H200 M80 150 V185 M200 150 V185 M80 225 V255 M40 255 H120 M40 255 V280 M120 255 V280"/></g>
+  <g fill="#f1ede4" stroke="#c9c3b5" stroke-width="2"><rect x="100" y="80" width="80" height="34" rx="8"/><rect x="40" y="185" width="80" height="40" rx="8"/><rect x="160" y="185" width="80" height="40" rx="8"/><rect x="10" y="280" width="60" height="30" rx="6"/><rect x="90" y="280" width="60" height="30" rx="6"/></g>
+  <text x="140" y="370" text-anchor="middle" font-size="19" fill="#8a8474">Who reports to whom</text>
+  <path d="M270 210 H330" stroke="#33488f" stroke-width="4" marker-end="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33488f"/></marker></defs>
+  <text x="370" y="54" font-size="20" font-weight="700" fill="#33488f" letter-spacing="2">NOW: A PEOPLE GRAPH</text>
+  <rect x="370" y="76" width="470" height="50" rx="25" fill="#f4f6fd" stroke="#33488f" stroke-width="2"/>
+  <text x="396" y="108" font-size="19" fill="#33488f">⌕  Who's worked on enterprise onboarding?</text>
+  <g stroke="#9db0e8" stroke-width="3"><line x1="605" y1="330" x2="470" y2="200"/><line x1="605" y1="330" x2="760" y2="200"/><line x1="605" y1="330" x2="440" y2="430"/><line x1="605" y1="330" x2="780" y2="430"/><line x1="605" y1="330" x2="605" y2="520"/><line x1="470" y2="200" x2="760" y1="200" stroke-dasharray="6 8"/></g>
+  <circle cx="605" cy="330" r="54" fill="#33488f"/><text x="605" y="338" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">You</text>
+  <g font-size="18" font-weight="700">
+    <rect x="395" y="175" width="150" height="50" rx="25" fill="#e9edfa"/><text x="470" y="207" text-anchor="middle" fill="#33488f">Teammate</text>
+    <rect x="685" y="175" width="150" height="50" rx="25" fill="#e9edfa"/><text x="760" y="207" text-anchor="middle" fill="#33488f">Project</text>
+    <rect x="365" y="405" width="150" height="50" rx="25" fill="#fff4d6"/><text x="440" y="437" text-anchor="middle" fill="#7a5a00">Skill</text>
+    <rect x="705" y="405" width="150" height="50" rx="25" fill="#e3f5ec"/><text x="780" y="437" text-anchor="middle" fill="#1f6b45">Mentor</text>
+    <rect x="530" y="495" width="150" height="50" rx="25" fill="#fde8e8"/><text x="605" y="527" text-anchor="middle" fill="#9a2f2f">Open role</text>
+  </g>
+  <text x="440" y="585" font-size="17" fill="#8a8474">Concept. Not built.</text>
+</svg></div>
+    </div>
+  </section>
+
+  <!-- 20d. FUTURE VISION -->
+  <section data-label="Future Vision" data-speaker-notes="This is where I&#x27;d take it next, as one product, not a wish list.&#10;An AI summary of team health, early signs someone may leave, mentor and job suggestions.&#10;And simple questions like: who should I loop in on this?" style="font-family:Inter,sans-serif; height:100%; display:flex; flex-direction:column; justify-content:center; padding:70px 110px; background:#1a1712; color:#faf8f4; gap:24px;">
+    <div style="font-size:24px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#9db0e8;">Where I'd take this next</div>
+    <div style="font-size:44px; font-weight:800; letter-spacing:-0.02em; line-height:1.2;">An AI-first vision for employee discovery</div>
+    <div style="display:flex; gap:48px; align-items:center;">
+      <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:12px;"><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">AI org overview</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Reads structure and health like a good HRBP.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Team health and risk</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Early signs of attrition.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Skill gaps</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Capability vs. need, for leaders.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Internal mobility</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Roles recommended, not searched for.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Mentor discovery</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Matched on real work, not titles.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Relationship graph</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Who actually works with whom.</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Ask in plain words</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">"Who should I loop in on this?"</div></div><div style="background:#241f18; border-radius:14px; padding:14px 16px;"><div style="font-size:20px; font-weight:700; color:#9db0e8;">Succession planning</div><div style="font-size:18px; color:#e8e4da; line-height:1.35;">Same graph, not a spreadsheet.</div></div></div>
+      <div style="flex:0 0 auto;"><div style="background:#f7f4ed; border-radius:22px; padding:26px; display:flex; flex-direction:column; gap:14px; box-shadow:0 30px 80px rgba(0,0,0,0.45); width:640px;">
+        <div style="font-size:15px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8a8474;">Concept · not built</div>
+        <div style="background:#fff; border:2px solid #33488f; border-radius:999px; padding:14px 20px; font-size:20px; color:#33488f;">✦ Who should I loop in on the onboarding redesign?</div>
+        <div style="font-size:16px; color:#615c4e;">Suggested from shared projects, skills and recent work:</div>
+        <div style="display:flex; gap:14px; align-items:center; background:#fff; border-radius:14px; padding:14px 16px; border:1px solid #e3ddcf;"><div style="flex:0 0 46px; height:46px; border-radius:50%; background:#d9def3;"></div><div><div style="font-size:19px; font-weight:700; color:#1a1712;">A product designer, onboarding team</div><div style="font-size:16px; color:#615c4e;">Worked on the last onboarding project</div></div></div>
+        <div style="display:flex; gap:14px; align-items:center; background:#fff; border-radius:14px; padding:14px 16px; border:1px solid #e3ddcf;"><div style="flex:0 0 46px; height:46px; border-radius:50%; background:#d9def3;"></div><div><div style="font-size:19px; font-weight:700; color:#1a1712;">An engineering manager, identity team</div><div style="font-size:16px; color:#615c4e;">Owns the sign-up service</div></div></div>
+        <div style="display:flex; gap:14px; align-items:center; background:#fff; border-radius:14px; padding:14px 16px; border:1px solid #e3ddcf;"><div style="flex:0 0 46px; height:46px; border-radius:50%; background:#d9def3;"></div><div><div style="font-size:19px; font-weight:700; color:#1a1712;">A content designer</div><div style="font-size:16px; color:#615c4e;">Wrote the current onboarding copy</div></div></div>
+        <div style="display:flex; gap:10px;"><span style="background:#33488f; color:#fff; border-radius:999px; padding:8px 14px; font-size:16px; font-weight:700;">Open in Org Chart</span><span style="background:#e9edfa; color:#33488f; border-radius:999px; padding:8px 14px; font-size:16px; font-weight:700;">Why these people?</span></div>
+      </div></div>
+    </div>
+    <div style="font-size:22px; font-weight:600; color:#9db0e8;">One graph underneath everything, not a pile of point features.</div>
+  </section>
+
+  <!-- 21. REFLECTION -->
+  <section data-label="Reflection" data-speaker-notes="Three lessons. Design for the platform, not only the feature.&#10;Constraints can make the design simpler and better.&#10;When teams disagree, bring evidence: a test, a prototype, real data." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:100px 120px; background:#1a1712; color:#faf8f4; gap:40px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Reflection</div>
+    <div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">What this project taught me</div>
+    <div style="display:flex; gap:24px; marginTop:8px;">
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:40px; display:flex; flexDirection:column; gap:16px;">
+        <div style="fontSize:44px; fontWeight:800; color:#9db0e8;">01</div>
+        <div style="fontSize:26px; fontWeight:700; color:#faf8f4; lineHeight:1.3;">Design for the platform, not just the feature</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.55;">The biggest win wasn't the Org Chart itself, it was creating a reusable interaction pattern other teams could build on.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:40px; display:flex; flexDirection:column; gap:16px;">
+        <div style="fontSize:44px; fontWeight:800; color:#9db0e8;">02</div>
+        <div style="fontSize:26px; fontWeight:700; color:#faf8f4; lineHeight:1.3;">Constraints can lead to better solutions</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.55;">Engineering constraints pushed us toward a simpler, more scalable experience instead of a more complex solution.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:40px; display:flex; flexDirection:column; gap:16px;">
+        <div style="fontSize:44px; fontWeight:800; color:#9db0e8;">03</div>
+        <div style="fontSize:26px; fontWeight:700; color:#faf8f4; lineHeight:1.3;">The best products are built together&nbsp;</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.55;">The strongest ideas came from close collaboration across Product, Engineering, Research, Content and Design Systems.</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.55;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22. THANK YOU -->
+  <section data-label="Thank You" data-speaker-notes="Thank you. Happy to go deeper on any part." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; alignItems:center; justifyContent:center; background:#14120e; color:#faf8f4; gap:24px;">
+    <div style="fontSize:72px; fontWeight:800; letterSpacing:-0.02em;">Thank you.</div>
+    <div style="fontSize:28px; color:#b3ada0; lineHeight:1.5; maxWidth:600px; textAlign:center;">I'm happy to dive deeper into any aspect of the project.</div>
+  </section>
+
+  <!-- APPENDIX DIVIDER -->
+  <section data-label="Appendix" data-speaker-notes="Backup slides. Only open these if someone asks." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; alignItems:center; justifyContent:center; background:#0f0d0a; color:#faf8f4; gap:20px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.2em; textTransform:uppercase; color:#9db0e8;">Appendix</div>
+    <div style="fontSize:60px; fontWeight:800; letterSpacing:-0.02em; textAlign:center;">Backup material</div>
+    <div style="fontSize:26px; color:#8a8474; maxWidth:700px; textAlign:center; lineHeight:1.5;">Deeper detail on research, competitors, rejected directions, trade-offs and metrics, for follow-up questions only.</div>
+  </section>
+
+  <!-- A0a. TOUGH QUESTIONS 1 -->
+  
+
+  <!-- A0b. TOUGH QUESTIONS 2 -->
+  
+
+  <!-- A0c. WHY THIS PROJECT -->
+  
+
+  <!-- A1. RESEARCH DEEP DIVE -->
+  <section data-label="Research Deep Dive" data-speaker-notes="Research had three parts: product data, interviews with EY, Amgen and Eightfold users, and UX research help.&#10;We did synthesis together with product and research.&#10;The key insight: people wanted to know who to work with, who is hiring, who can help." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#faf8f4; color:#1a1712; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Research Deep Dive</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">How we built conviction before designing</div>
+    <div style="display:flex; gap:32px; marginTop:8px; alignItems:stretch;">
+      <div style="flex:1; display:grid; gridTemplateColumns:repeat(2,1fr); gap:18px;">
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Research methods</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Mixed-method: analytics review, moderated interviews, usability testing on prototypes.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">UX Research collaboration</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Partnered with UX Research from framing through synthesis, not brought in after the fact.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Product analytics</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Usage data showed Org Chart was a hidden, rarely-returned-to feature with high drop-off per click.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Customer interviews</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Employees and managers across EY, Amgen and EF walked us through real tasks, not opinions.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Research synthesis</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Shared affinity mapping with Product and Research turned raw notes into a single problem framing.</div>
+        </div>
+        <div style="background:#33488f; borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:8px;">
+          <div style="fontSize:24px; fontWeight:700; color:#fff;">Key insight</div>
+          <div style="fontSize:24px; color:#dbe3f7; lineHeight:1.4;">Employees weren't after reporting lines, they wanted "who do I work with, who's hiring, who can help me."</div>
+        </div>
+      </div>
+      <div style="flex: 0.62; borderradius: 20px; overflow: hidden; boxshadow: 0 24px 48px rgba(20,17,12,0.18); position: static">
+        
+      <img src="assets/keynote/research-insights.png" alt="Research insights summary" style="width: 100%; objectfit: cover"></div>
+    </div>
+  </section>
+
+  <!-- A2. JOBS TO BE DONE -->
+  <section data-label="Jobs To Be Done" data-speaker-notes="Three roles, three jobs. Employees need quick answers about people.&#10;Managers need an accurate team view. HR needs the full picture for planning.&#10;That&#x27;s why one nice chart was not enough." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#1a1712; color:#faf8f4; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Appendix · Jobs To Be Done</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Mapping personas to goals</div>
+    <div style="display:flex; gap:24px; marginTop:8px;">
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:32px; display:flex; flexDirection:column; gap:18px;">
+        <div style="fontSize:26px; fontWeight:800; color:#9db0e8;">Employee</div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Goal</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Understand org structure and connect with key teammates.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Pain point</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">No search, no context, every click left the page.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Expected outcome</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Find anyone instantly, see enough to act, without losing place.</div></div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:32px; display:flex; flexDirection:column; gap:18px;">
+        <div style="fontSize:26px; fontWeight:800; color:#9db0e8;">Manager</div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Goal</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Keep team structure and roles accurate and visible.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Pain point</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">No dedicated team view, no way to act on what they saw.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Expected outcome</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Team-scoped insight and light-touch actions from the same view.</div></div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:32px; display:flex; flexDirection:column; gap:18px;">
+        <div style="fontSize:26px; fontWeight:800; color:#9db0e8;">HRBP</div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Goal</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Complete, reliable view to support planning and development.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Pain point</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Data too shallow and structure too rigid for workforce planning.</div></div>
+        <div><div style="fontSize:24px; fontWeight:700; color:#faf8f4;">Expected outcome</div><div style="fontSize:24px; color:#b3ada0; lineHeight:1.45;">Deeper context on demand without slowing the org-wide view.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A3. COMPETITIVE ANALYSIS -->
+  <section data-label="Competitive Analysis" data-speaker-notes="We studied Workday, Darwinbox, ChartHop, Paylocity, Gloat, plus Ancestry for visual ideas.&#10;We looked for patterns to learn, and traps to avoid.&#10;What we took: show more only when asked." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#faf8f4; color:#1a1712; gap:24px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Competitive Analysis</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">What we learned, not a feature checklist</div>
+    <div style="display:flex; gap:20px;">
+      <div style="flex:1; borderRadius:16px; overflow:hidden; boxShadow:0 16px 32px rgba(20,17,12,0.16);"><img src="assets/keynote/competitor-charthop.png" alt="ChartHop, rich data display reference" style="width:100%; height:180px; objectFit:cover;"></div>
+      <div style="flex:1; borderRadius:16px; overflow:hidden; boxShadow:0 16px 32px rgba(20,17,12,0.16);"><img src="assets/keynote/competitor-paylocity.png" alt="Paylocity, simplicity and clarity reference" style="width:100%; height:180px; objectFit:cover;"></div>
+      <div style="flex:1.4; background:#f1ede4; borderRadius:16px; padding:18px 22px; display:flex; flexDirection:column; justifyContent:center;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">Reviewed</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Workday, Darwinbox, ChartHop, Paylocity, Gloat, plus Ancestry &amp; Ackmee for visual references.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:24px; marginTop:4px;">
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:26px; display:flex; flexDirection:column; gap:10px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">What we learned</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.45;">Progressive disclosure, custom views by role, and self-service profile updates all reduce friction at scale.</div>
+      </div>
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:26px; display:flex; flexDirection:column; gap:10px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">What we avoided copying</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.45;">Dense HR-tool dashboards and heavy customization frameworks that don't fit how Career Hub is actually used.</div>
+      </div>
+      <div style="flex:1; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:26px; display:flex; flexDirection:column; gap:10px;">
+        <div style="fontSize:24px; fontWeight:700; color:#33488f;">What influenced our thinking</div>
+        <div style="fontSize:24px; color:#544f43; lineHeight:1.45;">Rich-but-optional profile data and responsive layouts that hold up across devices and org sizes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A4. DESIGN EXPLORATION -->
+  <section data-label="Design Exploration" data-speaker-notes="We tried four directions: popup, side panel, sliding drawer, full screen.&#10;Each failed in one way, and each taught us something we kept.&#10;Full screen won because the chart and details both fit, even for big companies." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:80px 120px; background:#1a1712; color:#faf8f4; gap:24px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Appendix · Design Exploration</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Four directions considered before full screen won</div>
+    <div style="display:grid; gridTemplateColumns:repeat(4,1fr); gap:20px; marginTop:4px;">
+      <div style="background:#241f18; borderRadius:16px; padding:14px; display:flex; flexDirection:column; gap:10px;">
+        <div style="borderRadius:10px; overflow:hidden; height:200px;"><img src="assets/options/dir-popup.jpg" alt="Popup exploration" style="width:100%; height:100%; objectFit:cover; objectPosition:top;"></div>
+        <div style="fontSize:24px; fontWeight:700;">Popup</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.4;">Rejected, still too shallow, broke flow on every click.</div>
+      </div>
+      <div style="background:#241f18; borderRadius:16px; padding:14px; display:flex; flexDirection:column; gap:10px;">
+        <div style="borderRadius:10px; overflow:hidden; height:200px;"><img src="assets/options/dir-side.jpg" alt="Side panel exploration" style="width:100%; height:100%; objectFit:cover; objectPosition:top;"></div>
+        <div style="fontSize:24px; fontWeight:700;">Side panel</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.4;">Rejected, competed with hierarchy for space on wide trees.</div>
+      </div>
+      <div style="background:#241f18; borderRadius:16px; padding:14px; display:flex; flexDirection:column; gap:10px;">
+        <div style="borderRadius:10px; overflow:hidden; height:200px;"><img src="assets/options/dir-slide.jpg" alt="Sliding drawer exploration" style="width:100%; height:100%; objectFit:cover; objectPosition:top;"></div>
+        <div style="fontSize:24px; fontWeight:700;">Sliding drawer</div>
+        <div style="fontSize:24px; color:#b3ada0; lineHeight:1.4;">Rejected, extra motion cost without added clarity.</div>
+      </div>
+      <div style="background:#33488f; borderRadius:16px; padding:14px; display:flex; flexDirection:column; gap:10px;">
+        <div style="borderRadius:10px; overflow:hidden; height:200px;"><img src="assets/options/dir-full.jpg" alt="Full screen exploration, winning direction" style="width:100%; height:100%; objectFit:cover; objectPosition:top;"></div>
+        <div style="fontSize:24px; fontWeight:700; color:#fff;">Full screen, shipped</div>
+        <div style="fontSize:24px; color:#dbe3f7; lineHeight:1.4;">Hierarchy and rich context coexist; scales to enterprise orgs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A5. ENGINEERING TRADE-OFFS -->
+  <section data-label="Engineering Trade-offs" data-speaker-notes="Three big trade-offs. Full detail on every card was too slow at 10,000+ people, so it moved to the mini profile.&#10;Custom views became a reusable panel. Search was scoped so the chart stays visible.&#10;One senior engineer called the reusable panel scope creep. I asked for a week, built a working prototype, and we agreed." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:80px 120px; background:#faf8f4; color:#1a1712; gap:24px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Engineering Trade-offs</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Decision matrix: vision, constraint, response, outcome</div>
+    <div style="display:flex; flexDirection:column; gap:14px; marginTop:8px;">
+      <div style="display:grid; gridTemplateColumns:1fr 1fr 1fr 1fr; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#8a8474; textTransform:uppercase; letterSpacing:0.06em;">Original vision</div>
+        <div style="fontSize:24px; fontWeight:700; color:#8a8474; textTransform:uppercase; letterSpacing:0.06em;">Engineering concern</div>
+        <div style="fontSize:24px; fontWeight:700; color:#8a8474; textTransform:uppercase; letterSpacing:0.06em;">Design response</div>
+        <div style="fontSize:24px; fontWeight:700; color:#8a8474; textTransform:uppercase; letterSpacing:0.06em;">Final outcome</div>
+      </div>
+      <div style="display:grid; gridTemplateColumns:1fr 1fr 1fr 1fr; gap:14px; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px;">
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Full profile detail inline on every card</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Render/payload cost at 10k+ employee orgs</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Detail moved to on-demand mini profile</div>
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; lineHeight:1.4;">Lightweight cards, full context one click away</div>
+      </div>
+      <div style="display:grid; gridTemplateColumns:1fr 1fr 1fr 1fr; gap:14px; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px;">
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Freeform custom views per team</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Rigid design system constrained layout flexibility</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Generalized into a reusable side-panel component</div>
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; lineHeight:1.4;">Pattern reused across Career Hub tools</div>
+      </div>
+      <div style="display:grid; gridTemplateColumns:1fr 1fr 1fr 1fr; gap:14px; background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px;">
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Instant org-wide search everywhere</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Slow performance on very large orgs</div>
+        <div style="fontSize:24px; color:#3a352b; lineHeight:1.4;">Scoped search, hierarchy stays visible</div>
+        <div style="fontSize:24px; fontWeight:700; color:#33488f; lineHeight:1.4;">Fast navigation without losing your place</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="Build and Handoff" data-speaker-notes="Early 2023. I worked in Figma. No AI tools then.&#10;We did not start from zero. Engineering kept the tree library and we changed everything around it.&#10;The full screen page and the side panel were new to the design system. A design system engineer worked with the front end to fit them in.&#10;Type and colour came from Octuple, on purpose. My choices were about meaning.&#10;I was the only product designer on it." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:70px 110px; background:#faf8f4; color:#1a1712; gap:28px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Build and handoff</div><div style="fontSize:46px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1500px;">How it got built</div><div style="display:grid; gridTemplateColumns:repeat(3,1fr); gap:20px;"><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">When</div><div style="fontSize:26px; lineHeight:1.45;">Early 2023. Before AI design tools were part of my work.</div></div><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">Tools</div><div style="fontSize:26px; lineHeight:1.45;">Figma for flows, prototype and specs.</div></div><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">Built on</div><div style="fontSize:26px; lineHeight:1.45;">The existing tree library. It drew vertical trees with lines centred on each card.</div></div><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">New in the design system</div><div style="fontSize:26px; lineHeight:1.45;">Full screen page and side panel, with a design system engineer.</div></div><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">Type and colour</div><div style="fontSize:26px; lineHeight:1.45;">From Octuple. I decided meaning: teal opens a team, blue marks where you are.</div></div><div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:18px; padding:28px; display:flex; flexDirection:column; gap:10px;"><div style="fontSize:26px; fontWeight:800; color:#33488f;">Team</div><div style="fontSize:26px; lineHeight:1.45;">One designer. PM and engineers in India. Research, content and design system partners in the US.</div></div></div>
+  </section>
+
+  <!-- A6. SUCCESS METRICS -->
+  <section data-label="Success Metrics" data-speaker-notes="The main goal was Career Hub engagement, not just Org Chart clicks.&#10;We watched click rate and visit time, then the six-week numbers in Mixpanel.&#10;If asked about the 3.2x and 40% in early documents: those were early estimates. The six-week Mixpanel numbers are the real ones.&#10;If asked what drove the 500%: the new layout and the new entry points shipped together, so I can&#x27;t split the lift. My read: entry points brought people in, the mini profile kept them there. That fits click rate and visit time both going up." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:80px 120px; background:#1a1712; color:#faf8f4; gap:22px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Appendix · Success Metrics</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">How success was actually measured</div>
+    <div style="display:flex; gap:20px;">
+      <div style="flex:1; background:#33488f; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#fff;">North Star</div>
+        <div style="fontSize:24px; color:#dbe3f7; lineHeight:1.4;">Broader Career Hub engagement, not Org Chart usage alone.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8;">Leading indicators</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Click-through rate, average session time.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8;">Success metrics (6wk)</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">500% visit growth, CTR 9.1%→29.4%.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8;">Downstream signals</div>
+        <div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Feature adoption, repeat usage, profile exploration.</div>
+      </div>
+    </div>
+    <div style="background:#241f18; border:1px solid rgba(157,176,232,0.3); borderRadius:16px; padding:24px 28px; marginTop:4px;">
+      <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.06em; marginBottom:6px;">Known inconsistency &amp; recommendation</div>
+      <div style="fontSize:24px; color:#e8e4da; lineHeight:1.5;">The BRD's directional figures ("40% jump," "3.2× engagement") predate launch; the 6-week Mixpanel dashboard reports the measured 500%/29.4% figures above. Treat the Mixpanel post-launch dashboard as the single source of truth, it's measured, not projected.</div>
+    </div>
+  </section>
+
+  <!-- A7. PLATFORM EVOLUTION -->
+  <section data-label="Platform Evolution" data-speaker-notes="The mini profile did not stay a one-off. It&#x27;s built on our Octuple design system.&#10;Now Admin, Mentorship and Kudos reuse it.&#10;Any team that needs quick context without leaving the page gets it for free." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:90px 120px; background:#faf8f4; color:#1a1712; gap:26px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Platform Evolution</div>
+    <div style="fontSize:44px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">From one feature to a reusable platform capability</div>
+    <div style="display: flex; gap: 32px; alignitems: stretch; align-items: center">
+      <div style="flex:1; display:flex; flexDirection:column; gap:16px;">
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Design system</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Built on Octuple DS, modular, accessible, scalable by default.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Role architecture</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">One shell, role-aware depth, Employee, Manager and HRBP see different detail from the same pattern.</div>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#33488f;">Reusable interaction pattern</div>
+          <div style="fontSize:24px; color:#544f43; lineHeight:1.4;">The mini-profile side panel now powers Admin, Mentorship and Kudos.</div>
+        </div>
+        <div style="background:#33488f; borderRadius:16px; padding:22px; display:flex; flexDirection:column; gap:6px;">
+          <div style="fontSize:24px; fontWeight:700; color:#fff;">Why it mattered strategically</div>
+          <div style="fontSize:24px; color:#dbe3f7; lineHeight:1.4;">One project's ROI now compounds, every future "context without losing your place" need ships faster.</div>
+        </div>
+      </div><img src="./gemini_generated_image_h54cz8h54cz8h54c-mrnb7k6h-t9lw.png" alt="Design system alignment, Octuple DS reuse" style="height: 426px; objectfit: cover; width: 629px; border-width: 1px; border-style: solid; border-color: #000000">
+      
+        
+      
+    </div>
+  </section>
+  <section data-label="Tough Questions I've Been Asked (1 of 2)" data-speaker-notes="If asked why an older project: my recent contract was in a reorg and did not ship, so I picked work I owned end to end.&#10;Why full screen: we tried a sliding panel first. It got cramped on wide org trees.&#10;Why not filters: the real problem was losing your place, not finding data." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:80px 120px; background:#faf8f4; color:#1a1712; gap:22px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#33488f;">Appendix · Tough Questions (1 of 2)</div>
+    <div style="fontSize:42px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Questions I've been asked, and how I answer them</div>
+    <div style="display:grid; gridTemplateColumns:repeat(2,1fr); gap:18px; marginTop:4px;">
+      <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#33488f;">"Why present an older project, not your latest work?"</div><div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Transparency over spin, chose full ownership over an unfinished outcome.</div></div>
+      <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#33488f;">"Why full screen, not a slide-over?"</div><div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Tested against real 10k+ org data; slide-over broke down on wide trees.</div></div>
+      <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#33488f;">"Isn't this a once-a-month tool at best?"</div><div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Reframed to daily questions, 500% visit growth is the evidence.</div></div>
+      <div style="background:#fff; border:1px solid rgba(33,29,23,0.1); borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#33488f;">"Why not LinkedIn's People page or filters?"</div><div style="fontSize:24px; color:#544f43; lineHeight:1.4;">Real problem was losing context, not finding data, filters don't fix that.</div></div>
+    </div>
+  </section>
+  <section data-label="Tough Questions I've Been Asked (2 of 2)" data-speaker-notes="When engineering says no, I bring evidence and a way forward, like the 12,000-employee test.&#10;When teams disagree, I ask what the problem really needs. Sometimes I&#x27;m the one who changes my mind.&#10;AI came after the basics worked, not first." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:80px 120px; background:#1a1712; color:#faf8f4; gap:22px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Appendix · Tough Questions (2 of 2)</div>
+    <div style="fontSize:42px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Conflict, pushback, and self-awareness</div>
+    <div style="display:grid; gridTemplateColumns:repeat(2,1fr); gap:18px; marginTop:4px;">
+      <div style="background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#9db0e8;">"How do you push back when Engineering says no?"</div><div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Bring evidence and a working path forward, not just an objection.</div></div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#9db0e8;">"How do you handle Product vs. Engineering disagreement?"</div><div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Reframe to the shared goal, and change my own mind when the data says to.</div></div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#9db0e8;">"Why AI, isn't that just a trend?"</div><div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Earned after validating the core interaction; one graph, not bolted-on features.</div></div>
+      <div style="background:#241f18; borderRadius:16px; padding:24px; display:flex; flexDirection:column; gap:8px;"><div style="fontSize:24px; fontWeight:700; color:#9db0e8;">"What would you do differently today?"</div><div style="fontSize:24px; color:#e8e4da; lineHeight:1.4;">Redesign Employee Discovery, not the chart, and push the principles framework earlier.</div></div>
+    </div>
+  </section>
+  <section data-label="Why This Project" data-speaker-notes="Only if asked: my last contract sat inside a reorg. The PM changed twice and nothing shipped.&#10;This project I owned from start to launch.&#10;The screens are a few years old. The way I think is how I work today." style="fontFamily:Inter,sans-serif; height:100%; display:flex; flexDirection:column; justifyContent:center; padding:110px 120px; background:#14120e; color:#faf8f4; gap:36px;">
+    <div style="fontSize:24px; fontWeight:600; letterSpacing:0.14em; textTransform:uppercase; color:#9db0e8;">Appendix · If asked</div>
+    <div style="fontSize:48px; fontWeight:800; letterSpacing:-0.02em; lineHeight:1.2; maxWidth:1300px;">Why this project, not my latest one</div>
+    <div style="display:flex; gap:24px; marginTop:8px;">
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#e0a08f; textTransform:uppercase; letterSpacing:0.06em;">Most recent work</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#e8e4da;">A contract inside an org restructure, PM ownership changed twice, priorities shifted, no stable shipped outcome.</div>
+      </div>
+      <div style="flex:1; background:#241f18; borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#9db0e8; textTransform:uppercase; letterSpacing:0.06em;">This project instead</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#e8e4da;">Full ownership, start to shipped impact, how I frame problems, negotiate trade-offs, defend a direction.</div>
+      </div>
+      <div style="flex:1; background:#33488f; borderRadius:20px; padding:36px; display:flex; flexDirection:column; gap:14px;">
+        <div style="fontSize:24px; fontWeight:700; color:#fff; textTransform:uppercase; letterSpacing:0.06em;">What stays constant</div>
+        <div style="fontSize:24px; lineHeight:1.5; color:#dbe3f7;">The UI is a couple years old. The decision-making is how I work today.</div>
+      </div>
+    </div>
+  </section>
+</x-import>
+<script>
+(() => {
+  const deck = () => document.querySelector('deck-stage');
+  const slides = () => [...document.querySelectorAll('deck-stage > section')];
+  let started = Date.now(); const DUR = 1800;
+  const state = () => { const S = slides(); if (!S.length) return { idle: true };
+    const cur = document.querySelector('[data-deck-active]'); const i = Math.max(0, S.indexOf(cur)); const s = S[i], n = S[i + 1];
+    return { deck: 'org', deckName: 'Org Chart', index: i, total: S.length, titles: S.map((x, j) => x.dataset.label || `Slide ${j + 1}`), title: s.dataset.label || `Slide ${i + 1}`, notes: s.dataset.speakerNotes || '', nextTitle: n ? (n.dataset.label || `Slide ${i + 2}`) : 'End', startedAt: started, duration: DUR }; };
+  PresentSync.init({ getState: state, onNav: d => { const k = deck(); if (k) d > 0 ? k.next() : k.prev(); }, onGoto: n => { const k = deck(); if (k) k.goTo(n); }, onRestart: () => { started = Date.now(); const k = deck(); if (k) k.goTo(0); setTimeout(PresentSync.send, 50); } });
+  document.addEventListener('slidechange', () => setTimeout(PresentSync.send, 0));
+  const bar = document.createElement('div');
+  bar.innerHTML = '<button id="pHub" title="Back to the hub (H)">H Hub</button><span id="pTime">30:00</span><span style="opacity:.6">N notes · F full screen · click a screenshot to zoom</span>';
+  bar.style.cssText = 'position:fixed;z-index:999999;top:12px;right:16px;display:flex;gap:12px;align-items:center;font:13px Inter,system-ui,sans-serif;color:#fff;background:rgba(20,18,14,.7);padding:6px 10px;border-radius:10px';
+  document.body.appendChild(bar);
+  const hb = bar.querySelector('#pHub'); hb.style.cssText = 'padding:6px 10px;border:1px solid #555;border-radius:8px;background:#17181c;color:#fff;cursor:pointer'; hb.onclick = () => location.href = '../present.html';
+  const tick = () => { const l = Math.max(0, DUR - Math.floor((Date.now() - started) / 1000)); bar.querySelector('#pTime').textContent = `${String(Math.floor(l / 60)).padStart(2, '0')}:${String(l % 60).padStart(2, '0')}`; setTimeout(tick, 500); }; tick();
+  /* Arrow keys pressed inside the live prototype still move the slides. */
+  addEventListener('message', e => { const k = e.data && e.data.protoKey, d = deck(); if (!k || !d) return; window.focus(); if (k === 'ArrowRight' || k === 'PageDown') d.next(); if (k === 'ArrowLeft' || k === 'PageUp') d.prev(); });
+  /* Click any screenshot to see it full screen. Click again or press Esc to close. */
+  const zoom = document.createElement('div');
+  zoom.style.cssText = 'position:fixed;inset:0;z-index:1000000;background:rgba(8,8,10,.92);display:none;place-items:center;cursor:zoom-out;padding:24px';
+  zoom.innerHTML = '<img style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.6)">';
+  document.body.appendChild(zoom);
+  const closeZoom = () => { zoom.style.display = 'none'; };
+  zoom.onclick = closeZoom;
+  document.addEventListener('click', e => { const im = e.target.closest && e.target.closest('deck-stage section img'); if (!im) return; e.preventDefault(); e.stopPropagation(); zoom.firstChild.src = im.currentSrc || im.src; zoom.style.display = 'grid'; }, true);
+  const css = document.createElement('style'); css.textContent = 'deck-stage section img{cursor:zoom-in}'; document.head.appendChild(css);
+  addEventListener('keydown', e => { const k = e.key.toLowerCase();
+    if (zoom.style.display === 'grid') { if (k === 'escape' || k === 'arrowright' || k === 'arrowleft') { closeZoom(); e.preventDefault(); e.stopPropagation(); } return; }
+    if (k === 'h') { e.preventDefault(); location.href = '../present.html'; }
+    if (k === 'n') { e.preventDefault(); PresentSync.openNotes(); }
+    if (k === 'f') { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } }, true);
+})();
+
+</script>
+</x-dc>
+</body>
+</html>

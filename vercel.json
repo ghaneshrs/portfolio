@@ -1,0 +1,67 @@
+{
+  "cleanUrls": false,
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/Home.dc",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Home.dc.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/kural",
+      "destination": "/kural2/",
+      "permanent": false
+    },
+    {
+      "source": "/kural/",
+      "destination": "/kural2/",
+      "permanent": false
+    },
+    {
+      "source": "/spend",
+      "destination": "/spend/",
+      "permanent": true
+    },
+    {
+      "source": "/spend.html",
+      "destination": "/spend/",
+      "permanent": true
+    },
+    {
+      "source": "/kaasu",
+      "destination": "/kaasu.html",
+      "permanent": true
+    },
+    {
+      "source": "/kural2",
+      "destination": "/kural2/",
+      "permanent": true
+    },
+    {
+      "source": "/beatsnap",
+      "destination": "/beatsnap.html",
+      "permanent": false
+    },
+    {
+      "source": "/beatsnap/",
+      "destination": "/beatsnap.html",
+      "permanent": false
+    },
+    {
+      "source": "/hub",
+      "destination": "/present.html",
+      "permanent": false
+    },
+    {
+      "source": "/hub/",
+      "destination": "/present.html",
+      "permanent": false
+    }
+  ]
+}
