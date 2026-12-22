@@ -70,7 +70,7 @@
       if (m.fresh) last = '';
       if (dirty || !last || Date.now() - fullAt > 1000) { dirty = false; fullAt = Date.now(); var s = copy(t.doc), k = JSON.stringify(s); if (k !== last) { last = k; r.snap = s; } }
     }
-    var v = t.video || (t.doc && deepVideo(t.doc)); if (v) r.video = { paused: v.paused, t: v.currentTime, d: v.duration || 0 };
+    var v = t.video || (t.doc && deepVideo(t.doc)); if (v) r.video = { paused: v.paused, t: v.currentTime, d: v.duration || 0, rate: v.playbackRate, src: v.currentSrc, poster: v.poster };
     ch.postMessage(r);
   }
   function deepVideo(doc){

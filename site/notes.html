@@ -19,6 +19,8 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
 .frame .ph{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font-weight:700;color:#cacbd2;font-size:clamp(12px,2vw,26px)}
 .box.a .frame{border:2px solid var(--accent)}
 .right{display:flex;flex-direction:column;min-height:0;gap:12px}
+.tabs{display:flex;gap:8px;flex:none}.tabs button{font-size:14px;padding:8px 14px}.tabs button[aria-selected=true]{background:var(--accent);color:#17181c;border-color:var(--accent);font-weight:700}.qs{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}.qs input{font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid #404149;background:#0b0c0f;color:var(--text)}.qs input:focus{outline:2px solid var(--accent)}.ql{flex:1;overflow:auto;display:grid;gap:10px;align-content:start;padding-right:8px}.qi{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;display:grid;gap:8px;font-size:17px;line-height:1.45}.qi b{color:var(--accent);font-weight:600}.qi p{margin:0}.qi button{justify-self:start;font-size:14px;padding:7px 12px}.qi.here{border-color:var(--accent)}.none{color:var(--muted)}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14151a}
 .script{flex:1;overflow:auto;font-size:clamp(18px,2.1vw,26px);line-height:1.5;padding-right:10px}
 .script p{margin:0 0 .55em}.script .say{margin-top:8px}.part{margin-top:18px;padding:14px 18px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.78em}.part .lbl{margin-bottom:8px}.part.scr{border-color:#6b5a1c}.part b{color:var(--accent);font-weight:600}
 .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -49,7 +51,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
   </div>
   <div class="body" id="body"><div class="wait">Open a deck in the other window. This window follows it.</div></div>
   <div>
-    <div class="ctl" id="ctl" style="margin-bottom:10px"><button class="big" id="back">← Back</button><button class="big" id="fwd">Next →</button><span class="hint">← → or Space to move · R to restart · P to play a video · Esc to close · click a slide to jump</span></div>
+    <div class="ctl" id="ctl" style="margin-bottom:10px"><button class="big" id="back">← Back</button><button class="big" id="fwd">Next →</button><span class="hint">← → or Space to move · R to restart · P to play a video · Q for questions · Esc to close · click a slide to jump</span></div>
     <div class="strip" id="strip" aria-label="All slides"></div>
   </div>
 </main>
@@ -73,6 +75,24 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
     if (parts.ask.length) out += '<div class="part"><div class="lbl">Only if they ask</div>' + parts.ask.map(function(l){ var q = l.indexOf('? '); return '<p>' + (q > 0 ? '<b>' + esc(l.slice(0, q + 1)) + '</b> ' + esc(l.slice(q + 2)) : esc(l)) + '</p>'; }).join('') + '</div>';
     return out;
   }
+  /* Every IF ASKED line in the deck, in one list, with a button that shows the right slide. */
+  var tab = 'say', find = '';
+  function asks(){
+    var out = []; (st.all || []).forEach(function(n, i){ var p = n.split('\nIF ASKED\n')[1]; if (p) p.split('\n').forEach(function(l){ var q = l.indexOf('? '); if (q > 0) out.push({ i: i, q: l.slice(0, q + 1), a: l.slice(q + 2) }); }); }); return out;
+  }
+  function panel(){
+    var P = $('panel'); if (!P) return;
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t === tab); b.onclick = function(){ tab = b.dataset.t; panel(); }; });
+    if (tab === 'say') { P.innerHTML = '<div class="script">' + script(st.notes) + '</div>'; return; }
+    P.innerHTML = '<div class="qs"><input id="find" type="search" placeholder="Type a word: team, year, handoff, hardest…" aria-label="Find a question"><div class="ql" id="ql"></div></div>';
+    var f = $('find'); f.value = find; f.oninput = function(){ find = f.value; list(); }; f.onkeydown = function(e){ e.stopPropagation(); if (e.key === 'Escape') { find = f.value = ''; list(); f.blur(); } else if (e.key === 'Enter') { var b = $('ql').querySelector('button'); if (b) b.click(); } }; list();
+  }
+  function list(){
+    var w = find.toLowerCase().split(/\s+/).filter(Boolean), L = asks().filter(function(x){ var s = (x.q + ' ' + x.a + ' ' + title(x.i)).toLowerCase(); return w.every(function(k){ return s.indexOf(k) > -1; }); });
+    if (w.length) L.sort(function(a, b){ var h = function(x){ return w.filter(function(k){ return x.q.toLowerCase().indexOf(k) > -1; }).length; }; return h(b) - h(a); });
+    $('ql').innerHTML = L.map(function(x){ return '<div class="qi' + (x.i === st.index ? ' here' : '') + '"><b>' + esc(x.q) + '</b><p>' + esc(x.a) + '</p><button data-i="' + x.i + '">' + (x.i === st.index ? 'On screen now' : 'Show slide ' + (x.i + 1) + ': ' + esc(title(x.i))) + '</button></div>'; }).join('') || '<p class="none">No question with that word. Try a shorter one.</p>';
+    $('ql').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ if (+b.dataset.i !== st.index) go(+b.dataset.i); }; });
+  }
   function send(m){ if (host) m.to = host; ch.postMessage(m); }
   function nav(dir){ send({ type: 'nav', dir: dir }); }
   function go(i){ send({ type: 'goto', index: i }); }
@@ -88,7 +108,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
     if (bk !== bodyKey) { bodyKey = bk; $('body').className = 'body'; $('body').innerHTML =
       '<div class="shots"><div class="box a"><div class="lbl"><span id="nowl">Now on screen</span></div><div class="view" id="view">' + shot(st.deck, i, st.title) + '</div>' + dock() + '</div>' +
       (n > -1 ? '<div class="box b"><div class="lbl">Next <b>' + esc(st.nextTitle) + '</b></div>' + shot(st.deck, n, st.nextTitle) + '</div>' : '<div class="box b"><div class="lbl">Last slide</div></div>') + '</div>' +
-      '<div class="right"><div class="script">' + script(st.notes) + '</div></div>'; R.reset(); }
+      '<div class="right"><div class="tabs" role="tablist"><button role="tab" data-t="say">This slide</button><button role="tab" data-t="ask">Questions they may ask (' + asks().length + ')</button></div><div id="panel" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>'; panel(); R.reset(); }
     var key = st.deck + ':' + st.total;
     if (key !== stripKey) {
       stripKey = key; var h = '';
@@ -165,6 +185,14 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
       d.querySelectorAll('video').forEach(function(v){ v.muted = true; var t = +v.getAttribute('data-vt'); if (Math.abs(v.currentTime - t) > 1.2) v.currentTime = t; if (v.getAttribute('data-vp') === '1') v.pause(); else if (v.paused) v.play().catch(function(){}); });
       f.__xy = s; f.contentWindow.scrollTo({ left: s.sx, top: s.sy, behavior: 'instant' });
     }
+    /* The film on their screen also runs here, without sound, so you can follow it. */
+    function film(v){
+      var f = $('view').querySelector('.frame'), e = f && f.querySelector('.vid'); if (!f) return;
+      if (!e || e.dataset.s !== v.src) { if (e) e.remove(); e = document.createElement('video'); e.className = 'vid'; e.muted = true; e.playsInline = true; e.preload = 'auto'; e.dataset.s = v.src; e.src = v.src; if (v.poster) e.poster = v.poster; f.insertBefore(e, f.querySelector('.pt')); }
+      if (e.readyState < 1) return; if (e.playbackRate !== v.rate) e.playbackRate = v.rate;
+      if (Math.abs(e.currentTime - v.t) > (v.paused ? .05 : .35) && !e.seeking) e.currentTime = v.t + (v.paused ? 0 : .08);
+      if (v.paused) { if (!e.paused) e.pause(); } else if (e.paused) e.play().catch(function(){});
+    }
     function field(f){
       var el = $('fld'), key = f ? f.tag + f.type + f.label + (f.options ? f.options.length : '') : ''; if (!el) return;
       if (key !== fKey) {
@@ -182,6 +210,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
       if (m.kind !== kind) { kind = m.kind; if (live && !box) build(); else if (!live && box && kind !== 'loading') { bodyKey = ''; render(); return; } }
       $('nowl').textContent = live ? (m.kind === 'page' ? 'Their screen. Scroll, click and type here' : 'Live app. Click and type here, they see it') : m.kind === 'video' ? 'Now on screen. Click the picture to play or pause' : 'Now on screen. Move over it to point';
       $('cov').hidden = !m.hidden; $('med').hidden = !m.video; if (m.video) $('mp').textContent = m.video.paused ? 'Play' : 'Pause';
+      if (m.kind === 'video' && m.video && m.video.src) film(m.video);
       if (!live || !box) return;
       if (m.snap) { fresh = false; if (W !== m.w || H !== m.h || !fr.style.width) size(m.w, m.h); paint(fr, m.snap); }
       pad.style.cursor = m.cur || 'default'; field(m.field);
@@ -209,6 +238,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
   addEventListener('keydown', function(e){
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
     if (R.padFocus() && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); R.rc({ k: 'key', key: e.key }); return; }
+    if ((e.key === 'q' || e.key === 'Q') && st && !st.page) { e.preventDefault(); tab = tab === 'ask' ? 'say' : 'ask'; panel(); if (tab === 'ask') $('find').focus(); return; }
     if (e.key === 'p' || e.key === 'P') { e.preventDefault(); R.play(); return; }
     if (st && st.page) { var H = innerHeight * .8, d = { ArrowDown: 90, ArrowUp: -90, PageDown: H, ' ': H, PageUp: -H, Home: -1e6, End: 1e6 }[e.key]; if (d) { e.preventDefault(); R.rc({ k: 'wheel', x: 5, y: 200, dx: 0, dy: d }); } else if (e.key === 'Escape') window.close(); return; }
     if (['ArrowRight','PageDown',' '].indexOf(e.key) > -1) { e.preventDefault(); nav(1); }

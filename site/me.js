@@ -8,7 +8,7 @@
     if(localStorage.getItem(K)!=='1')return;
   }catch(e){return;}
   /* N opens the presenter notes on any case study page. The notes window can then drive this page. */
-  if(window.top===window&&!window.PresentSync&&!document.querySelector('script[src*="present-sync"]')){var s=document.createElement('script');s.src='/present-sync.js?v=23dec2';s.onload=function(){if(window.PresentSync)PresentSync.page()};document.head.appendChild(s);}
+  if(window.top===window&&!window.PresentSync&&!document.querySelector('script[src*="present-sync"]')){var s=document.createElement('script');s.src='/present-sync.js?v=23dec3';s.onload=function(){if(window.PresentSync)PresentSync.page()};document.head.appendChild(s);}
   function add(){
     if(document.getElementById('me-hub'))return;
     var a=document.createElement('a');
