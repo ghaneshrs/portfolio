@@ -1,100 +1,94 @@
 WEBVTT
 
-00:00:01.100 --> 00:00:03.640
-It is a spending diary that you talk to.
+00:00:01.000 --> 00:00:02.910
+So, this is Saycost.
 
-00:00:04.140 --> 00:00:06.270
+00:00:02.960 --> 00:00:04.640
+You just... talk to it.
+
+00:00:05.190 --> 00:00:07.030
 It started with a cup of chai.
 
-00:00:06.360 --> 00:00:11.590
-I paid ₹60 in cash, and told myself I would log it later.
+00:00:07.080 --> 00:00:09.937
+I paid ₹60, in cash, and told myself,
 
-00:00:11.680 --> 00:00:12.860
+00:00:09.937 --> 00:00:12.040
+yeah, I'll log it later.
+
+00:00:12.140 --> 00:00:13.140
 I never did.
 
-00:00:13.360 --> 00:00:16.980
-Cash is still more than half of what Indian homes spend.
+00:00:13.690 --> 00:00:16.970
+Cash is still over half of what Indian homes spend,
 
-00:00:17.070 --> 00:00:20.130
-Apps that read bank messages miss all of it.
+00:00:17.040 --> 00:00:20.060
+and apps that read bank messages miss all of it.
 
-00:00:20.630 --> 00:00:22.913
-So I thought, what if you could say it,
+00:00:20.610 --> 00:00:22.450
+So, what if I could just say it?
 
-00:00:22.913 --> 00:00:24.860
-like you would tell a friend?
-
-00:00:24.950 --> 00:00:27.410
+00:00:22.950 --> 00:00:25.150
 "700 for auto, cash."
 
-00:00:27.500 --> 00:00:30.030
-The form fills in while you speak.
+00:00:25.700 --> 00:00:27.080
+That's it. Saved.
 
-00:00:30.030 --> 00:00:32.290
-And that's it, it is saved.
+00:00:27.630 --> 00:00:29.290
+Got it wrong? Undo.
 
-00:00:32.790 --> 00:00:36.220
-If something is wrong, you can undo it, or edit it.
+00:00:29.740 --> 00:00:31.300
+Can't talk? Just type.
 
-00:00:36.310 --> 00:00:40.120
-And if you cannot speak, you can type, or tap a few tags.
+00:00:32.350 --> 00:00:33.720
+Then my dad tried it.
 
-00:00:40.620 --> 00:00:41.736
-Then my dad tried it,
+00:00:33.780 --> 00:00:36.410
+He paused to think, and the mic cut him off.
 
-00:00:41.736 --> 00:00:44.430
-and the mic cut him off while he was thinking.
+00:00:36.500 --> 00:00:38.270
+So now it waits.
 
-00:00:44.520 --> 00:00:47.750
-So now, it keeps listening until you tap Done.
+00:00:38.320 --> 00:00:40.690
+It gets Tamil and Hindi numbers too.
 
-00:00:47.840 --> 00:00:50.860
-It also understands Tamil and Hindi numbers.
+00:00:41.240 --> 00:00:43.530
+Then I forgot to log for two days.
 
-00:00:51.360 --> 00:00:54.240
-One time, I forgot to log for two days.
+00:00:43.580 --> 00:00:47.017
+So now, an Android app reads the bank message and asks,
 
-00:00:54.330 --> 00:00:55.970
-So I made an Android app.
+00:00:47.017 --> 00:00:48.330
+want to log this?
 
-00:00:56.060 --> 00:00:58.861
-It reads the bank message on the phone,
+00:00:48.680 --> 00:00:49.590
+One tap.
 
-00:00:58.861 --> 00:01:01.087
-and asks if you want to log it.
+00:00:50.440 --> 00:00:51.760
+Wallets were tricky.
 
-00:01:01.087 --> 00:01:03.060
-One tap, and it is done.
+00:00:51.830 --> 00:00:54.012
+Small payments often send no message,
 
-00:01:03.560 --> 00:01:04.926
-Wallets were harder,
+00:00:54.012 --> 00:00:55.560
+but adding money does.
 
-00:01:04.926 --> 00:01:08.180
-because many small payments send no message.
+00:00:55.610 --> 00:00:56.690
+So I count that.
 
-00:01:08.270 --> 00:01:12.570
-So now, money you add to a wallet counts as spent.
+00:00:57.240 --> 00:00:59.760
+In the US, my dollars stayed dollars.
 
-00:01:13.320 --> 00:01:17.100
-And when I was in the US, my dollars stayed in dollars.
+00:01:00.510 --> 00:01:03.220
+Every week, it tells me where my money went.
 
-00:01:17.600 --> 00:01:19.089
-At the end of the week,
+00:01:03.520 --> 00:01:04.620
+No account.
 
-00:01:19.089 --> 00:01:22.640
-it tells you where your money went, in plain words.
-
-00:01:22.730 --> 00:01:25.740
-There is no account, and your entries stay on your phone.
-
-00:01:26.240 --> 00:01:28.740
+00:01:05.170 --> 00:01:07.370
 I designed it, and built it with Claude.
 
-00:01:28.830 --> 00:01:31.016
-Next, I will watch five people use it,
+00:01:07.500 --> 00:01:09.780
+Next, I'll watch five people use it.
 
-00:01:31.016 --> 00:01:33.050
-and then run a seven day diary.
-
-00:01:33.140 --> 00:01:34.420
-Thank you for watching.
+00:01:10.130 --> 00:01:11.230
+Thanks for watching.
