@@ -905,15 +905,15 @@
 (() => {
   const deck = () => document.querySelector('deck-stage');
   const all = () => [...document.querySelectorAll('deck-stage > section')];
-  /* 15 minute version (29 Dec): ?short=1 skips every slide that is not in KEEP. The deck engine steps over data-deck-skip. */
-  const SHORT = new URLSearchParams(location.search).has('short'), KEEP = ["Title", "My Role", "Business Opportunity", "Understanding the Existing Experience", "Target Audience and Research Insights", "Exploring Design Directions", "Before and After", "The Hardest Design Problem", "Why the Tree Goes Sideways", "The Card and the Count", "Live Prototype", "What I Kept, Changed, Added", "Measuring Success", "Reflection", "Thank You"];
+  /* 20 minute version (29 Dec): ?short=1 skips every slide that is not in KEEP. The deck engine steps over data-deck-skip. */
+  const SHORT = new URLSearchParams(location.search).has('short'), KEEP = ["Title", "My Role", "Business Opportunity", "Why People Come Back", "Understanding the Existing Experience", "Target Audience and Research Insights", "Exploring Design Directions", "Cross-functional Trade-offs", "Before and After", "The Experience We Designed", "The Hardest Design Problem", "Why the Tree Goes Sideways", "The Card and the Count", "Live Prototype", "What I Kept, Changed, Added", "Design System Evolution", "Measuring Success", "Reflection", "Thank You"];
   const trim = () => { if (SHORT) all().forEach(x => { if (!KEEP.includes(x.dataset.label) && !x.hasAttribute('data-deck-skip')) x.setAttribute('data-deck-skip', ''); }); };
   const slides = () => { trim(); return all().filter(x => !SHORT || KEEP.includes(x.dataset.label)); };
   [0, 300, 900, 2000].forEach(t => setTimeout(() => { trim(); const c = document.querySelector('[data-deck-active]'); if (SHORT && c && c.hasAttribute('data-deck-skip')) { const k = deck(); if (k) k.goTo(all().indexOf(slides()[0])); } }, t));
-  let started = Date.now(); const DUR = new URLSearchParams(location.search).has('short') ? 900 : 1800;
+  let started = Date.now(); const DUR = new URLSearchParams(location.search).has('short') ? 1200 : 1800;
   const state = () => { const S = slides(); if (!S.length) return { idle: true };
     const cur = document.querySelector('[data-deck-active]'); const i = Math.max(0, S.indexOf(cur)); const s = S[i], n = S[i + 1];
-    return { deck: 'org', deckName: SHORT ? 'Org Chart, 15 min' : 'Org Chart', nums: S.map(x => all().indexOf(x)), index: i, total: S.length, titles: S.map((x, j) => x.dataset.label || `Slide ${j + 1}`), title: s.dataset.label || `Slide ${i + 1}`, notes: s.dataset.speakerNotes || '', all: S.map(x => x.dataset.speakerNotes || ''), nextTitle: n ? (n.dataset.label || `Slide ${i + 2}`) : 'End', startedAt: started, duration: DUR }; };
+    return { deck: 'org', deckName: SHORT ? 'Org Chart, 20 min' : 'Org Chart', nums: S.map(x => all().indexOf(x)), index: i, total: S.length, titles: S.map((x, j) => x.dataset.label || `Slide ${j + 1}`), title: s.dataset.label || `Slide ${i + 1}`, notes: s.dataset.speakerNotes || '', all: S.map(x => x.dataset.speakerNotes || ''), nextTitle: n ? (n.dataset.label || `Slide ${i + 2}`) : 'End', startedAt: started, duration: DUR }; };
   PresentSync.init({ getState: state, onNav: d => { const k = deck(); if (k) d > 0 ? k.next() : k.prev(); }, onGoto: n => { const k = deck(); if (k) k.goTo(all().indexOf(slides()[n])); }, onRestart: () => { started = Date.now(); const k = deck(); if (k) k.goTo(all().indexOf(slides()[0])); setTimeout(PresentSync.send, 50); } });
   document.addEventListener('slidechange', () => setTimeout(PresentSync.send, 0));
   const bar = document.createElement('div');
