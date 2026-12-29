@@ -57,7 +57,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
 </main>
 <script>
 (function(){
-  var ch = new BroadcastChannel('ghanesh-present'), st = null, stripKey = '', host = '', bodyKey = '';
+  var ch = new BroadcastChannel('ghanesh-present'), st = null, stripKey = '', host = '', bodyKey = '', notesKey = '';
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var pad = function(n){ return String(n).padStart(2, '0'); };
@@ -108,7 +108,8 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
     if (bk !== bodyKey) { bodyKey = bk; $('body').className = 'body'; $('body').innerHTML =
       '<div class="shots"><div class="box a"><div class="lbl"><span id="nowl">Now on screen</span></div><div class="view" id="view">' + shot(st.deck, i, st.title) + '</div>' + dock() + '</div>' +
       (n > -1 ? '<div class="box b"><div class="lbl">Next <b>' + esc(st.nextTitle) + '</b></div>' + shot(st.deck, n, st.nextTitle) + '</div>' : '<div class="box b"><div class="lbl">Last slide</div></div>') + '</div>' +
-      '<div class="right"><div class="tabs" role="tablist"><button role="tab" data-t="say">This slide</button><button role="tab" data-t="ask">Questions they may ask (' + asks().length + ')</button></div><div id="panel" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>'; panel(); R.reset(); }
+      '<div class="right"><div class="tabs" role="tablist"><button role="tab" data-t="say">This slide</button><button role="tab" data-t="ask">Questions they may ask (' + asks().length + ')</button></div><div id="panel" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>'; panel(); R.reset(); notesKey = st.notes; }
+    else if (st.notes !== notesKey) { notesKey = st.notes; if (tab === 'say') panel(); } /* 29 Dec: prototype tabs change the notes without changing the slide */
     var key = st.deck + ':' + st.total + ':' + (st.nums || []).length;
     if (key !== stripKey) {
       stripKey = key; var h = '';
