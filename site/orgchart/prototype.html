@@ -187,6 +187,35 @@ main{flex:1;position:relative;min-height:0}
  .mp{position:absolute;inset:auto 0 0 0;width:100%;height:62%;z-index:7;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
  .big .hold{transform:none;margin:0 0 14px}
 }
+
+/* home, matched to the real Career Hub layout */
+.hm header .on{color:var(--blue);font-weight:600;box-shadow:0 19px 0 -16px var(--ink)}
+.hm header .sr{margin-left:auto;border:1px solid #aeb4c0;border-radius:99px;padding:6px 16px;font-size:13px;color:var(--mid)}
+.hm .wrap{max-width:1240px;width:100%;margin:0 auto;padding:0 24px 48px;box-sizing:border-box}
+.ban{position:relative;height:180px}.ban>svg{position:absolute;inset:0;width:100%;height:100%}
+.hi{position:relative;display:flex;gap:24px;align-items:center;height:100%;padding:0 48px;box-sizing:border-box}.hi h1{font-size:28px;font-weight:700;color:#fff}.hi p{color:#fff}.hi .av{border:2px solid #fff;box-sizing:content-box}
+.hm .wrap .g{display:grid;grid-template-columns:272px minmax(0,1fr);gap:32px;padding:24px 0 0;align-items:start}
+.lc,.rcol{display:grid;gap:20px;min-width:0}.rcol{gap:32px}
+.hm .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hm h3{font-size:17px;font-weight:600}.hm u{text-decoration:none;background:#cfe9fb;border-radius:5px;padding:1px 6px;font-size:12px;font-weight:500}
+.gh{background:#f1f2f5;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tk{background:#eff0f5}.tk .gh{background:#fff}.as{margin:12px 0}.as span,.act p span{text-decoration:underline;color:var(--blue)}
+.hm mark{background:#f1f58f;border-radius:4px;padding:2px 6px;font-size:12px}.hm mark.cr{background:#d5d8df}
+.act p{display:flex;justify-content:space-between;margin:12px 0 0}
+.ai{background:linear-gradient(135deg,#f1eeff,#e6f8fd)}.ai small{color:var(--mid)}.ai h3{margin:4px 0}.ai p{color:var(--mid);font-size:14px;margin:0 0 14px}.ai button{background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px;font-weight:600;font-size:14px}
+.gm>p{color:var(--mid);margin:2px 0 18px}.gms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gmc{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:212px;box-sizing:border-box}.gmc h4{font-size:16px;font-weight:600}.gmc p{font-size:13.5px}.gmc small{font-size:12px}.gmc b{font-weight:600}.gmc u{background:rgba(255,255,255,.65)}
+.pr{background:#bdb9f7}.co{background:#a5f4fb}.cn{background:#e1f2fd}.ex{margin-top:auto;background:#fff;border-radius:99px;text-align:center;padding:8px;font-weight:600;font-size:13.5px}
+.ln{height:2px;background:#2f78ab;margin:18px 0 12px;text-align:center}.ln span{position:relative;top:-11px;background:#a9d8f7;border-radius:4px;padding:2px 8px;font-size:12.5px}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tgs i{font-style:normal;font-size:12px;border:1px solid #b9bec9;border-radius:5px;padding:2px 7px;background:#fff}
+.rcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.rc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.rc .top{position:relative;height:92px}.pat{width:100%;height:100%;display:block}
+.Project .top{background:#a09bf0}.Course .top{background:#76e6ee}.Job .top{background:#f6e443}
+.rc em{position:absolute;left:12px;top:0;font-style:normal;font-size:12px;font-weight:600;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:0 0 7px 7px}
+.rc .bd{padding:14px 16px 16px}.rc h4{font-size:15.5px;font-weight:600}.rc p{font-size:13px;color:var(--mid)}.who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mid);margin-top:14px}
+@media(max-width:1000px){.gms,.rcs{grid-template-columns:minmax(0,1fr)}.hm .wrap .g{grid-template-columns:minmax(0,1fr)}.hm .wrap{padding:0 16px 32px}.hi{padding:0 20px}.hm header .sr{display:none}}
+.hm h4{margin:0}.hm .rc p,.hm .gmc p{margin:2px 0}.hm .wrap .g{grid-template-columns:296px minmax(0,1fr)}.hm mark{white-space:nowrap;font-size:11.5px}.tk small{white-space:nowrap;font-size:12px}
+@media(max-width:1000px){.hm .wrap .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -337,9 +366,26 @@ const market=p=>{const s=document.createElement('div');s.id='sheet';s.innerHTML=
 const $=i=>document.getElementById(i);
 /* ---------- view 1: original design ---------- */
 {const j=P.jam,g=ids=>`<div class="stack">${ids.map(i=>av(P[i],36)).join('')}</div>`;
-$('home').innerHTML=`<header><b>Career Hub</b><span>Home</span><span>Career navigator</span><span>Marketplace</span><span>People</span></header><div class="hero">${av(j,72)}<div><h1>Hi Jammie</h1><p style="color:var(--mid)">Welcome to your Career Hub</p></div></div>
-<div class="g"><div class="p"><div class="hd"><h3>Organization</h3><button class="go" id="go">View org chart</button></div><div class="lab" style="margin-top:0">Manager</div><div class="row">${av(P.mak,40)}<span><b>Makenna Stanton</b><small>Head of product</small></span></div><div class="lab">Direct reports 2</div>${g(['pai','eme'])}<small style="color:var(--mid)">Paityn and Emery</small><div class="lab">Peers 4</div>${g(['cha','ash','wil','joc'])}<small style="color:var(--mid)">Charlie, Ashlynn, Wilson and Jocelyn</small></div>
-<div><h3 style="font-size:18px;font-weight:600;margin:4px 0 12px">Recommended for you</h3><div class="jobs">${[['Mentor','Tatiana Workman','Shares your interest in leadership'],['Role','Group product designer','Matches 4 of your skills'],['Course','Leading design teams','For your next career goal'],['Project','Onboarding refresh','Needs research skills']].map(x=>`<div class="job"><small style="color:var(--blue);font-weight:600">${x[0]}</small><h3 style="font-size:16px;font-weight:600">${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div></div></div>`}
+const tg=a=>`<div class="tgs">${a.map(x=>`<i>${x}</i>`).join('')}</div>`,
+ph=(k,ic2)=>`<svg class="pat" viewBox="0 0 220 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[[18,20,-20],[70,58,15],[118,16,-12],[166,60,20],[196,14,-18],[24,74,10]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) rotate(${q[2]})" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2">${ic2}</g>`).join('')}</svg>`,
+G={Project:'<path d="M0 0v18h20M5 4h9M8 9h9M5 14h7"/>',Course:'<path d="M10 3C7 0 3 0 0 1v14c3-1 7-1 10 2 3-3 7-3 10-2V1c-3-1-7-1-10 2v14"/>',Job:'<path d="M0 5h20v12H0zM6 5V1h8v4"/>'},
+cd=(k,t,m,sk,who)=>`<article class="rc ${k}"><div class="top">${ph(k,G[k])}<em>${k}</em></div><div class="bd"><h4>${t}</h4><p>${m}</p>${tg(sk)}${who?`<div class="who">${av(P[who],24)}<span>${esc(P[who].n)}</span></div>`:''}</div></article>`,
+sec=(t,sk,c,btn)=>`<section class="rs"><div class="hd"><h3>${t}</h3><span class="gh">${btn}</span></div>${sk?tg(sk):''}<div class="rcs">${c.join('')}</div></section>`;
+$('home').innerHTML=`<header><b>Career Hub</b><span class="on">Home</span><span>Goals</span><span>Career Navigator</span><span>Marketplace ▾</span><span>My Activity ▾</span><span>People</span><span class="sr">Search for project, job, name or keyword</span>${av(j,32)}</header>
+<div class="wrap"><div class="ban"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H920L0 180Z" fill="#4781ad"/><path d="M0 0H920L500 82Z" fill="#2f78ab"/><path d="M1000 0V162L500 82L920 0Z" fill="#89caf5"/></svg><div class="hi">${av(j,72)}<div><h1>Hi Jammie</h1><p>Welcome to your Career Hub</p></div></div></div>
+<div class="g"><div class="lc">
+<div class="p tk"><div class="hd"><h3>My Tasks <u>1</u></h3><span class="gh">View all tasks</span></div><p class="as">→ <span>Assess core skills</span></p><div class="hd"><mark>Builds growth opportunities</mark><small>16/17 skills</small></div></div>
+<div class="p"><div class="hd"><h3>Organization</h3><button class="go" id="go">View org chart</button></div><div class="lab" style="margin-top:0">Manager</div><div class="row">${av(P.mak,40)}<span><b>Makenna Stanton</b><small>Head of product</small></span></div><div class="lab">Direct reports 2</div>${g(['pai','eme'])}<small style="color:var(--mid)">Paityn and Emery</small><div class="lab">Peers 4</div>${g(['cha','ash','wil','joc'])}<small style="color:var(--mid)">Charlie, Ashlynn, Wilson and Jocelyn</small></div>
+<div class="p ai" id="aiCard"><small>Future vision. Concept, not built.</small><h3>AI Team Insights</h3><p>Ask about your team in plain words.</p><button id="goAI">Open the AI prototype</button></div>
+<div class="p act"><h3>My activity</h3><p><span>Project Applications</span><u>0</u></p><p><span>Job Applications</span><u>1</u></p><p><span>Referrals</span><u>0</u></p></div></div>
+<div class="rcol"><section class="p gm"><h3>Get more from Career Hub</h3><p>Explore the many ways you can grow here</p><div class="gms">
+<div class="gmc pr"><h4>Projects <u>107</u></h4><p>Get hands-on experience</p><small>Recommended for you</small><b>Onboarding refresh</b>${tg(['Research','Figma'])}<span class="ex">Explore Projects</span></div>
+<div class="gmc co"><h4>Courses <u>8402</u></h4><p>Build the skills you want</p><small>Recommended for you</small><b>Leading design teams</b>${tg(['Leadership','Coaching'])}<span class="ex">Explore Courses</span></div>
+<div class="gmc cn"><h4>Career Navigator</h4><p>Check out your potential career paths</p><div class="ln"><span>3 steps away</span></div><div class="hd"><small>Head of design<br><mark class="cr">Current role</mark></small><small>VP of design</small></div><span class="ex">Explore Career Navigator</span></div></div></section>
+${sec('Achieve your skill goals',['Leadership','Strategic Planning','Research','Figma','Prototyping'],[cd('Project','Onboarding refresh','No end date',['Research','Figma'],'ash'),cd('Project','Design system audit','5 hours/week',['Figma','Prototyping'],'wil'),cd('Course','Leading design teams','Advanced · 24 hours',['Leadership','Coaching'])],'Update Goals')}
+${sec('Recommended jobs',null,[cd('Job','Group product designer','Full time · Design',['Figma','Leadership'],'ash'),cd('Job','Design director','Full time · Design',['Leadership','Research'],'mak'),cd('Job','Lead UX researcher','Full time · Research',['Research'],'cha')],'See All')}
+</div></div></div>`;
+$('goAI').onclick=()=>{setHash('future');go('future')};if(location.hostname.endsWith('claudeusercontent.com'))$('aiCard').remove();}
 let main1,notesOn=0;
 const NT=[['search','Search jumps straight to a person and opens the path to them.'],['up','Plus shows the manager above. You move up one level at a time.'],['pill','The count is also the button. It shows direct reports and opens that team on the line.'],['tot','Total reports is a different number: everyone under this person.'],['hire','Hiring shows on the card, so people find open roles while browsing.'],['sel','Blue marks where you are. The mini profile opens beside the chart, so you never lose your place.']];
 const dots=()=>{const c=main1;document.querySelectorAll('#chart .nt').forEach(n=>n.remove());if(!notesOn)return;const q={search:c.el.querySelector('.srch'),up:c.pl.querySelector('.up'),pill:c.pl.querySelector('.pill'),tot:c.pl.querySelector('.tot'),hire:c.pl.querySelector('.hire'),sel:c.pl.querySelector('.card.sel')};
