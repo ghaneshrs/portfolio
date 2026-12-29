@@ -63,7 +63,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
   var pad = function(n){ return String(n).padStart(2, '0'); };
   /* Slide pictures live in assets/thumbs/<deck>/NN.jpg. If one is missing we show the slide title. */
   function shot(deck, i, title){
-    return '<div class="frame"><div class="ph">' + esc(title || ('Slide ' + (i + 1))) + '</div><img loading="lazy" alt="" src="assets/thumbs/' + deck + '/' + pad(i + 1) + '.jpg" onerror="this.remove()"></div>';
+    return '<div class="frame"><div class="ph">' + esc(title || ('Slide ' + (i + 1))) + '</div><img loading="lazy" alt="" src="assets/thumbs/' + deck + '/' + pad((st && st.nums ? st.nums[i] : i) + 1) + '.jpg" onerror="this.remove()"></div>';
   }
   /* Notes have up to three parts: what to say, ON SCREEN (what to click), IF ASKED (keep for questions). */
   function script(n){
@@ -109,7 +109,7 @@ button:hover,button:focus-visible{outline:3px solid var(--accent);outline-offset
       '<div class="shots"><div class="box a"><div class="lbl"><span id="nowl">Now on screen</span></div><div class="view" id="view">' + shot(st.deck, i, st.title) + '</div>' + dock() + '</div>' +
       (n > -1 ? '<div class="box b"><div class="lbl">Next <b>' + esc(st.nextTitle) + '</b></div>' + shot(st.deck, n, st.nextTitle) + '</div>' : '<div class="box b"><div class="lbl">Last slide</div></div>') + '</div>' +
       '<div class="right"><div class="tabs" role="tablist"><button role="tab" data-t="say">This slide</button><button role="tab" data-t="ask">Questions they may ask (' + asks().length + ')</button></div><div id="panel" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>'; panel(); R.reset(); }
-    var key = st.deck + ':' + st.total;
+    var key = st.deck + ':' + st.total + ':' + (st.nums || []).length;
     if (key !== stripKey) {
       stripKey = key; var h = '';
       for (var k = 0; k < st.total; k++) h += '<button class="th" data-i="' + k + '" title="' + esc((k + 1) + '. ' + title(k)) + '"><span>' + (k + 1) + '</span>' + shot(st.deck, k, title(k)) + '</button>';
