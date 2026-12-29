@@ -66,3 +66,6 @@ html:fullscreen .rail{display:none}html:fullscreen .slide.with-rail{left:0}html:
 .slop{height:100%;box-sizing:border-box;padding:3.2cqw 4cqw;display:grid;grid-template-rows:auto 1fr;gap:2cqw;align-content:center}.slop h1{font-size:3cqw;line-height:1.15;margin:0}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;align-content:start}.sg h3{margin:0 0 1cqw;font-size:1.7cqw;color:#1a1b20}.sg figure{margin:0 0 1.4cqw}.sg img{display:block;width:100%;height:auto;border-radius:1cqw;border:.25cqw solid #d9a88f}.sg .new img{border-color:#7cc4a4}.sg figcaption{margin-top:.6cqw;font-size:1.3cqw;line-height:1.35;color:#8a3b12}.sg .new figcaption{color:#11714c}
 .chk{margin:0 0 18px;max-width:1100px;border:1px solid #33343b;border-radius:16px;background:#17181d;color:#c9cad1;font-size:15px}.chk summary{cursor:pointer;padding:16px 20px;font-weight:700;color:#fff}.chk>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 28px;padding:4px 20px 20px}.chk p{margin:0;line-height:1.5}.chk b{display:block;color:#fff}.chk h3{margin:0;padding:14px 20px 10px;font-size:15px;color:#fff;border-top:1px solid #33343b}
+
+/* 29 Dec: presenter controls hidden unless C is pressed */
+body:not(.show-ctl) .hub-button,body:not(.show-ctl) .help,body:not(.show-ctl) .bar{display:none!important}

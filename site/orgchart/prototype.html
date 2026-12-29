@@ -440,12 +440,13 @@ const cap={design:'Rebuilt by Ghanesh RS from his final designs. Example people.
 if(location.hostname.endsWith('claudeusercontent.com'))$('futTab').remove();
 const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
 const go=h=>{const v=h==='chart'||h==='home'?'design':cap[h]?h:'design';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['design','directions','card','manager','future'].forEach(i=>$(i).hidden=i!==v);$('cap').textContent=cap[v];document.querySelectorAll('main>.toast,#sheet').forEach(x=>x.remove());
- if(h==='chart')openChart();if(v==='directions')drawDir();if(v==='card')drawLab();if(v==='manager'){drawMgr();mg.fit(0)}if(v==='future'&&!$('future').firstChild){const f=document.createElement('iframe');f.src='../OrgChart-AITeamInsights.dc.html';f.title='AI Team Insights concept';f.style.cssText='flex:1;width:100%;height:100%;border:0';$('future').append(f)}};
+ if(h==='chart')openChart();if(v==='directions')drawDir();if(v==='card')drawLab();if(v==='manager'){drawMgr();mg.fit(0)}if(parent!==window)try{parent.postMessage({protoTab:v},'*')}catch(_){}
+ if(v==='future'&&!$('future').firstChild){const f=document.createElement('iframe');f.src='../OrgChart-AITeamInsights.dc.html';f.title='AI Team Insights concept';f.style.cssText='flex:1;width:100%;height:100%;border:0';$('future').append(f)}};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setHash(b.dataset.v);go(b.dataset.v)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1)||'design');
 /* inside the slide deck: pass the deck keys up so the presenter is never stuck */
-if(parent!==window)addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){e.preventDefault();try{parent.postMessage({protoKey:e.key},'*')}catch(_){}}});
+if(parent!==window)addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('#sheet')){try{parent.postMessage({protoKey:'Escape'},'*')}catch(_){}return}if(e.target.closest('input'))return;if(['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){e.preventDefault();try{parent.postMessage({protoKey:e.key},'*')}catch(_){}}});
 }
 </script>
 </body>

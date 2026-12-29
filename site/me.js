@@ -14,8 +14,10 @@
     var a=document.createElement('a');
     a.id='me-hub';a.href='/present.html';a.title='Case study hub (only you see this)';
     a.textContent='▶ Hub';
-    a.setAttribute('style','position:fixed;left:14px;bottom:14px;z-index:2147483000;background:#211d17;color:#faf8f4;font:600 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.92');
+    a.setAttribute('style','display:none;position:fixed;left:14px;bottom:14px;z-index:2147483000;background:#211d17;color:#faf8f4;font:600 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.92');
     document.body.appendChild(a);
   }
   if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  /* 29 Dec: the pill stays hidden so visitors and audiences never see it. C shows or hides it. */
+  addEventListener('keydown',function(e){if(e.key.toLowerCase()!=='c'||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(input|textarea|select)$/i.test(t.tagName)))return;var a=document.getElementById('me-hub');if(a)a.style.display=a.style.display==='none'?'':'none';});
 })();
